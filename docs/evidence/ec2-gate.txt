@@ -1,0 +1,11 @@
+EC2 deployment validation | UTC
+Tue Dec 22 07:42:30 UTC 2026
+Staging test: one extra, untracked file in frontend/
+DEPLOYMENT BLOCKED: Missing or unexpected release files
+Installed release: verify the current GitHub main push, both jobs and the file tree
+PASS: 174d2308b9538a8995bbc6afa8504ec678552102 / Actions run 51000349091 / 50 deployment files verified
+Expiry timer
+active
+gtd-capstone-frontend-1 Up About an hour (healthy)
+gtd-capstone-backend-php-1 Up About an hour (healthy)
+gtd-capstone-ml-service-1 Up About an hour (healthy)

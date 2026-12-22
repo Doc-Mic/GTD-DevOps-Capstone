@@ -1,11 +1,13 @@
-✓ main Full stack E2E · 50985884872
-Triggered via push about 3 minutes ago
+✓ main Full stack E2E · 51000349091
+Triggered via push about 14 minutes ago
 
 JOBS
-✓ integration in 3m14s (ID 157404692507)
+✓ integration in 1m53s (ID 157451702690)
   ✓ Set up job
   ✓ Run actions/checkout@v6
   ✓ Run actions/setup-python@v6
+  ✓ Test deployment denial and verify the historical sample
+  ✓ Validate the EC2 variant and its production server
   ✓ Launch the complete application
   ✓ Verify research calculations
   ✓ Verify PHP, Angular host, sessions and saved comparisons
@@ -19,9 +21,9 @@ JOBS
   ✓ Post Run actions/setup-python@v6
   ✓ Post Run actions/checkout@v6
   ✓ Complete job
-✓ deployment-gate in 4s (ID 157406360735)
+✓ deployment-gate in 2s (ID 157452735880)
   ✓ Set up job
-  ✓ Record tested revision
+  ✓ Confirm successful integration for the EC2 verifier
   ✓ Complete job
 
 ARTIFACTS
@@ -29,4 +31,4 @@ ansible-recaps
 research-comparison
 
 For more information about a job, try: gh run view --job=<job-id>
-View this run on GitHub: https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/50985884872
+View this run on GitHub: https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/51000349091

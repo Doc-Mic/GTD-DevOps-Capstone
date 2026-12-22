@@ -133,19 +133,25 @@ For a **licensed historical** stack, run python tests/verify_release.py instead.
 
 Development uses feature branches, develop and main. The two path filters isolate service-specific failures. The integration job tests all three tiers and its dependent deployment gate cannot run after a failed assertion. The EC2 [publisher](deploy/ec2/publish.sh) calls a [release verifier](deploy/ec2/verify_gate.py) before building or starting any containers. It checks the latest push run for the exact main commit, requires both jobs to have passed and matches the source files to the GitHub tree. Missing results, API failure or changed files stop the manual release. The tests cover these rejection paths.
 
-The following captures show the official GitHub CLI output for the same main revision, 265c8f6. Each title links to the hosted log. The terminal text is also archived for accessibility.
+The three GitHub Actions screenshots below show [revision 174d230](https://github.com/Doc-Mic/GTD-DevOps-Capstone/commit/174d2308b9538a8995bbc6afa8504ec678552102). The service workflows were dispatched independently on the same revision for comparison. The push to main triggered the combined workflow. The screenshots link to the corresponding runs.
 
-### [PHP backend CI](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/50985884615)
+### [PHP backend CI · run 51000360734](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/51000360734)
 
-![GitHub CLI output for PHP](docs/evidence/backend-ci.png)
+[![PHP backend CI on GitHub Actions](docs/evidence/backend-ci.png)](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/51000360734)
 
-### [Angular frontend CI](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/50985884718)
+[Job log summary](docs/evidence/backend-ci.txt)
 
-![GitHub CLI output for Angular](docs/evidence/frontend-ci.png)
+### [Angular frontend CI · run 51000363852](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/51000363852)
 
-### [Full stack E2E](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/50985884872)
+[![Angular frontend CI on GitHub Actions](docs/evidence/frontend-ci.png)](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/51000363852)
 
-![GitHub CLI output for combined E2E](docs/evidence/integration-e2e.png)
+[Job log summary](docs/evidence/frontend-ci.txt)
+
+### [Full stack E2E · run 51000349091](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/51000349091)
+
+[![Full stack E2E on GitHub Actions](docs/evidence/integration-e2e.png)](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/51000349091)
+
+[Job log summary](docs/evidence/integration-e2e.txt)
 
 [Live dashboard screenshot](docs/evidence/historical-dashboard.png) · [PHP health response](docs/evidence/php.png) · [Hosted browser test](docs/evidence/comparison.png)
 
@@ -183,6 +189,18 @@ The instance received only the 24 required fields from the authorized archive vi
 Five requests per route after one warm-up gave median times to response headers of **180.6 ms** for PHP health and **1137.3 ms** for the full held-out selection. These are client-side measurements including network delay. They are not throughput or concurrency tests.
 
 [Public verification](docs/evidence/ec2-release.txt) · [Timings](docs/evidence/ec2-latency.json) · [Container status and timers](docs/evidence/ec2-host.txt) · [EC2 Ansible run 1](docs/evidence/ec2-ansible-1.txt) · [Run 2](docs/evidence/ec2-ansible-2.txt)
+
+The [EC2 release check](docs/evidence/ec2-gate.txt) rejected an isolated staging copy containing an extra file, then verified the installed 50-file release against GitHub. The running services stayed healthy during this test.
+
+**EC2 console · inbound rules**
+
+The SSH source is masked for privacy. The /32 rule allows one administrator address. The web ports are public.
+
+![AWS console showing the security group inbound rules](docs/evidence/ec2-console.png)
+
+**Public browser verification**
+
+![Chrome showing the EC2 address, the historical totals and all three holdout scores](docs/evidence/ec2-browser.png)
 
 ![AWS CLI instance, security group, encrypted disk and termination behavior. Administrator IP redacted.](docs/evidence/ec2-infrastructure.png)
 
