@@ -12,6 +12,12 @@ final class AnalysisTest extends TestCase
             Analysis::filters(['startYear'=>'2000','endYear'=>2002,'region'=>' North ']));
     }
 
+    public function testEvaluationUsesOnlyServerApprovedFields(): void
+    {
+        $input = ['startYear'=>1970, 'endYear'=>2017, 'region'=>null, 'model'=>['accuracy'=>1]];
+        self::assertSame(['startYear'=>1970, 'endYear'=>2017, 'region'=>''], Analysis::filters($input));
+    }
+
     public function testReversedYears(): void
     {
         $this->expectException(InvalidArgumentException::class);
