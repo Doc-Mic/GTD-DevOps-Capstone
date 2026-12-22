@@ -1,14 +1,16 @@
 import { DecimalPipe } from '@angular/common';
+import { ResearchComponent } from './research';
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { rangeError, yearRange } from './filters';
 import { Subscription } from 'rxjs';
 import { Dashboard, Filters, Metadata } from './dashboard-data';
 import { TrendChartComponent } from './trend-chart';
 
 @Component({
   selector: 'app-root',
-  imports: [DecimalPipe, FormsModule, TrendChartComponent],
+  imports: [DecimalPipe, FormsModule, TrendChartComponent, ResearchComponent],
   templateUrl: './dashboard.html',
 })
 export class DashboardComponent {
@@ -38,8 +40,9 @@ export class DashboardComponent {
   }
 
   protected applyFilters(): void {
-    if (this.startYear > this.endYear) {
-      this.validationError.set('The end year must be the same as or later than the start year.');
+    const error = rangeError(this.startYear, this.endYear);
+    if (error) {
+      this.validationError.set(error);
       return;
     }
 
@@ -68,7 +71,7 @@ export class DashboardComponent {
   }
 
   protected describeRange(startYear: number, endYear: number): string {
-    return startYear === endYear ? String(startYear) : [startYear, endYear].join('\u2013');
+    return yearRange(startYear, endYear);
   }
 
   private loadMetadata(): void {

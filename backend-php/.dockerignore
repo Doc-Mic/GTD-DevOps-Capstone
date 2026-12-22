@@ -1,0 +1,7 @@
+vendor
+tests
+.env*
+*.sqlite*
+*.db
+.phpunit.cache
+.git

@@ -63,6 +63,7 @@ class _Totals:
 @dataclass
 class _YearRegion:
     totals: _Totals = field(default_factory=_Totals)
+    paired: _Totals = field(default_factory=_Totals)
     countries: Counter[str] = field(default_factory=Counter)
 
 
@@ -96,7 +97,10 @@ class Dataset:
                 region = row['region_txt'].strip() or 'Unknown region'
                 country = row['country_txt'].strip() or 'Unknown country'
                 group = groups[(year, region)]
-                group.totals.add_incident(_casualties(row['nkill']), _casualties(row['nwound']))
+                deaths, injuries = _casualties(row['nkill']), _casualties(row['nwound'])
+                group.totals.add_incident(deaths, injuries)
+                if deaths is not None and injuries is not None:
+                    group.paired.add_incident(deaths, injuries)
                 group.countries[country] += 1
         if not groups:
             raise ValueError('Dataset contains no records.')
@@ -113,6 +117,7 @@ class Dataset:
 
     def dashboard(self, start_year: int, end_year: int, region: str | None) -> dict:
         totals = _Totals()
+        paired = _Totals()
         years: Counter[int] = Counter()
         regions: Counter[str] = Counter()
         countries: Counter[str] = Counter()
@@ -120,12 +125,14 @@ class Dataset:
             if not start_year <= year <= end_year or (region is not None and group_region != region):
                 continue
             totals.merge(group.totals)
+            paired.merge(group.paired)
             years[year] += group.totals.incidents
             regions[group_region] += group.totals.incidents
             countries.update(group.countries)
         return {
             'filters': {'startYear': start_year, 'endYear': end_year, 'region': region},
             'totals': totals.to_json(),
+            'paired': paired.to_json(),
             'trend': [
                 {'year': year, 'incidents': years[year] if year in self._years else None}
                 for year in range(start_year, end_year + 1)

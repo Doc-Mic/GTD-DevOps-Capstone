@@ -2,9 +2,12 @@
   "name": "gtd-lab-frontend",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "start": "ng serve",
-    "build": "ng build"
+    "build": "ng build",
+    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters",
+    "test": "node --test tests/filters.test.mjs"
   },
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"

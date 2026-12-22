@@ -1,4 +1,5 @@
 export interface Metadata {
+  datasetLabel: string;
   yearMin: number;
   yearMax: number;
   regions: string[];
@@ -22,7 +23,18 @@ export interface AnnualCount {
   incidents: number | null;
 }
 
+export interface Comparison {
+  filters: Filters;
+  incidents: number;
+  pairedIncidents: number;
+  reportedDeaths: number;
+  pairedDeaths: number;
+  excludedDeaths: number;
+  excludedPercent: number | null;
+}
+
 export interface Dashboard {
+  comparison: Comparison;
   filters: Filters;
   totals: {
     incidents: number;

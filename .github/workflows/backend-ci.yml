@@ -1,0 +1,33 @@
+name: PHP backend CI
+on:
+  push:
+    paths: ['backend-php/**']
+  pull_request:
+    paths: ['backend-php/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: backend-php
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, mbstring, dom
+          tools: composer:v2
+          coverage: none
+      - run: composer validate --strict && composer install --no-interaction --prefer-dist
+      - run: find public src tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: composer analyse
+      - run: composer test
+      - run: tar -czf ../php-api.tar.gz public src composer.json composer.lock Dockerfile .dockerignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: php-api
+          path: php-api.tar.gz

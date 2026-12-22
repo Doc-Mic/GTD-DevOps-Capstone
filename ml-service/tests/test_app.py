@@ -49,6 +49,8 @@ class DashboardApiTest(unittest.TestCase):
             "unknownFatalities": 1,
             "unknownInjuries": 1,
         })
+        self.assertEqual(payload["paired"]["incidents"], 2)
+        self.assertEqual(payload["paired"]["fatalities"], 3)
         self.assertEqual(payload["byCountry"], [
             {"label": "Alpha Country", "count": 2},
             {"label": "Beta Country", "count": 2},

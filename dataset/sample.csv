@@ -1,5 +1,9 @@
 eventid,iyear,region_txt,country_txt,nkill,nwound
 1,2000,Alpha Region,Alpha Country,1,1.5
-2,2000,Alpha Region,Alpha Country,0,
+2,2000,Alpha Region,Alpha Country,3,
 3,2000,Beta Region,Beta Country,2,4
 4,2002,Beta Region,Beta Country,,0
+5,2002,Alpha Region,Alpha Country,0,0
+6,2004,Beta Region,Beta Country,2,7
+7,2004,Alpha Region,Alpha Country,4,2
+8,2005,Beta Region,Beta Country,1,1

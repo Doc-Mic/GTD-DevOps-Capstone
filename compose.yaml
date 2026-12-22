@@ -1,0 +1,57 @@
+name: gtd-capstone
+services:
+  ml-service:
+    image: gtd-research:${VERSION:-1.0.0}
+    build: ./ml-service
+    environment:
+      GTD_CSV_PATH: /data/events.csv
+    volumes:
+      - type: bind
+        source: ${GTD_DATA_FILE:-./dataset/sample.csv}
+        target: /data/events.csv
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/metadata', timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [research]
+  backend-php:
+    image: gtd-api:${VERSION:-1.0.0}
+    build: ./backend-php
+    depends_on:
+      ml-service:
+        condition: service_healthy
+    environment:
+      RESEARCH_URL: http://ml-service:5000
+      APP_ORIGINS: ${APP_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
+      SECURE_COOKIES: ${SECURE_COOKIES:-false}
+      DATASET_LABEL: ${DATASET_LABEL:-Synthetic demonstration}
+    volumes:
+      - accounts:/var/lib/capstone
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://localhost/api/metadata') === false ? 1 : 0);"]
+      interval: 5s
+      timeout: 6s
+      retries: 12
+    networks: [research]
+  frontend:
+    image: gtd-ui:${VERSION:-1.0.0}
+    build: ./frontend
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-8080}:80"
+    depends_on:
+      backend-php:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/api/health"]
+      interval: 5s
+      retries: 12
+    networks: [research]
+volumes:
+  accounts:
+networks:
+  research:
+    driver: bridge

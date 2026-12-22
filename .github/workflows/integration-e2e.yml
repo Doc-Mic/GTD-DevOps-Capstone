@@ -1,0 +1,43 @@
+name: Full stack E2E
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Launch the complete application
+        run: docker compose up -d --build --wait --wait-timeout 120
+      - name: Verify research calculations
+        run: docker compose run --rm --no-deps -T -v "$PWD/ml-service/tests:/app/tests:ro" ml-service python -m unittest discover -s tests
+      - name: Verify PHP, Angular host, sessions and saved comparisons
+        run: python3 tests/integration.py
+      - name: Exercise the Angular application in Chromium
+        run: |
+          python3 -m pip install playwright==1.58.0
+          python3 -m playwright install --with-deps chromium --only-shell
+          SCREENSHOT_DIR=artifacts python3 tests/browser_flow.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-comparison
+          path: artifacts/comparison.png
+      - name: Capture service status
+        if: always()
+        run: docker compose ps --all
+      - name: Diagnose failures
+        if: failure()
+        run: docker compose logs --tail 60
+      - name: Stop this runner's stack
+        if: always()
+        run: docker compose down
+  deployment-gate:
+    needs: integration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record tested revision
+        run: echo "Integration passed for $GITHUB_SHA. No cloud release configured." >> "$GITHUB_STEP_SUMMARY"

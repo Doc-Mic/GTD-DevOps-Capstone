@@ -1,0 +1,54 @@
+<section class="panel" aria-label="Reporting coverage">
+  <div class="row">
+    <div>
+      <h3>How missing injury counts affect reported deaths</h3>
+      <p>Requiring both casualty fields retains {{ report().pairedIncidents | number }} of {{ report().incidents | number }} records.</p>
+    </div>
+    <button type="button" class="button button-retry" [attr.aria-expanded]="expanded()" (click)="expanded.set(!expanded())">
+      {{ expanded() ? 'Close workspace' : 'Saved analyses' }}
+    </button>
+  </div>
+  <div class="measurements">
+    <div>All reported deaths<strong>{{ report().reportedDeaths | number }}</strong></div>
+    <div>Both fields present<strong>{{ report().pairedDeaths | number }}</strong></div>
+    <div>Deaths excluded<strong>{{ report().excludedDeaths | number }} @if (report().excludedPercent !== null) {<small>({{ report().excludedPercent }}%)</small>}</strong></div>
+  </div>
+  @if (expanded()) {
+    <div class="workspace">
+      @if (user()) {
+        <div class="row">
+          <strong>{{ user() }}</strong>
+          <div class="row">
+            <button type="button" class="button button-retry" [disabled]="busy()" (click)="save()">Save current analysis</button>
+            <button type="button" class="text-action" [disabled]="busy()" (click)="logout()">Sign out</button>
+          </div>
+        </div>
+        @if (history().length) {
+          <h4>Recent analyses</h4>
+          @for (entry of history(); track entry.id) {
+            <button type="button" class="entry" [disabled]="busy()" (click)="open(entry.id)">
+              <span>{{ entry.filters.region || 'All regions' }} · {{ entry.filters.startYear }}–{{ entry.filters.endYear }}</span>
+              <span>{{ entry.datasetLabel }} · {{ entry.created }} UTC</span>
+            </button>
+          }
+        } @else { <p>Save a selection to compare it later.</p> }
+        @if (selected(); as saved) {
+          <div role="status" class="detail">
+            <strong>Saved result #{{ saved.id }} · {{ saved.result.filters.region || 'All regions' }} · {{ saved.result.filters.startYear }}–{{ saved.result.filters.endYear }}</strong>
+            <p>{{ saved.result.datasetLabel }} · {{ saved.result.incidents | number }} incidents · {{ saved.result.reportedDeaths | number }} deaths reported · {{ saved.result.pairedDeaths | number }} retained · {{ saved.result.excludedDeaths | number }} excluded</p>
+          </div>
+        }
+      } @else {
+        <h3>{{ register ? 'Create an account' : 'Sign in to save your research' }}</h3>
+        <form class="row" (ngSubmit)="authenticate()">
+          <label>Email<input type="email" name="email" [(ngModel)]="email" autocomplete="email" required></label>
+          <label>Password<input type="password" name="password" [(ngModel)]="password" [attr.autocomplete]="register ? 'new-password' : 'current-password'" minlength="10" maxlength="72" required></label>
+          <button class="button button-retry" type="submit" [disabled]="busy()">{{ register ? 'Create account' : 'Sign in' }}</button>
+          <button type="button" class="text-action" [disabled]="busy()" (click)="register = !register; error.set('')">{{ register ? 'Use existing login' : 'Register' }}</button>
+        </form>
+        <p>Use a password of at least 10 characters.</p>
+      }
+    </div>
+  }
+  @if (error()) { <p role="alert">{{ error() }}</p> }
+</section>

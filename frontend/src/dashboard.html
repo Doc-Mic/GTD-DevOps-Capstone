@@ -2,7 +2,7 @@
 <header class="site-header page-width">
   <div>
     <h1>Global Terrorism Explorer</h1>
-    <p>Historical incident trends from the Global Terrorism Database.</p>
+    <p>{{ metadata()?.datasetLabel || "Loading research data…" }}</p>
   </div>
   @if (metadata(); as meta) {
     <div class="coverage">
@@ -103,14 +103,15 @@
           <div class="metric">
             <dt>Reported fatalities</dt>
             <dd>{{ report.totals.fatalities | number:'1.0-2' }}</dd>
-            <dd class="metric-note">{{ report.totals.unknownFatalities | number }} records without a fatality count</dd>
+            <dd class="metric-note">{{ report.totals.unknownFatalities | number }} {{ report.totals.unknownFatalities === 1 ? "record" : "records" }} without a fatality count</dd>
           </div>
           <div class="metric">
             <dt>Reported injuries</dt>
             <dd>{{ report.totals.injuries | number:'1.0-2' }}</dd>
-            <dd class="metric-note">{{ report.totals.unknownInjuries | number }} records without an injury count</dd>
+            <dd class="metric-note">{{ report.totals.unknownInjuries | number }} {{ report.totals.unknownInjuries === 1 ? "record" : "records" }} without an injury count</dd>
           </div>
         </dl>
+        <app-research [report]="report.comparison" />
 
         <section class="panel trend-panel" aria-labelledby="trend-title">
           <h3 id="trend-title">Incidents by year</h3>
@@ -143,7 +144,7 @@
   <footer class="source">
     <p>
       <strong>Source</strong>
-      <a href="https://www.start.umd.edu/news/start-releases-2017-gtd-dataset">START Global Terrorism Database, 1970–2017 release</a>.
+      <a href="https://www.start.umd.edu/data-tools/GTD">Research reference · START Global Terrorism Database, 1970–2017 release</a>.
       The 1993 event records are unavailable. Changes in data collection can affect comparisons across years.
     </p>
     <p>Casualty totals sum the reported figures. Missing figures are counted alongside each total.</p>
