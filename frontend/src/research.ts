@@ -5,7 +5,13 @@ import { FormsModule } from '@angular/forms';
 import type { Comparison, Filters } from './dashboard-data';
 
 type Saved = { id: number; created: string; filters: Filters; datasetLabel: string };
-type Result = { id: number; result: Comparison & { datasetLabel: string } };
+type Score = { count: number; correct: number; accuracy: number | null };
+type Evaluation = {
+  synthetic: boolean; train: number; classes: number; holdout: number;
+  all: Score; paired: Score; incomplete: Score;
+  majorityAccuracy: number | null; macroF1: number | null;
+};
+type Result = { id: number; result: Comparison & { datasetLabel: string; model?: Evaluation } };
 
 @Component({
   selector: 'app-research',
@@ -22,6 +28,15 @@ export class ResearchComponent {
   protected readonly error = signal('');
   protected readonly busy = signal(false);
   protected readonly expanded = signal(false);
+  protected readonly model = signal<Evaluation | null>(null);
+
+  protected evaluate(): void {
+    this.start();
+    this.http.post<Evaluation>('/api/evaluate', this.report().filters).subscribe({
+      next: value => { this.model.set(value); this.busy.set(false); },
+      error: e => this.fail(e),
+    });
+  }
   protected email = '';
   protected password = '';
   protected register = false;

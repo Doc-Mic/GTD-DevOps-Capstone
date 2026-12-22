@@ -79,6 +79,9 @@ try {
             respond(['error'=>'Invalid JSON body.'], 400);
         }
     }
+    if ($method === 'POST' && $path === '/api/evaluate') {
+        respond(research('evaluate', Analysis::filters($input)));
+    }
     session_name('gtd_session');
     session_start(['use_strict_mode'=>true,'cookie_httponly'=>true,'cookie_samesite'=>'Lax',
         'cookie_secure'=>getenv('SECURE_COOKIES') === 'true']);
@@ -131,7 +134,10 @@ try {
         if (!$dashboard['totals']['incidents']) {
             respond(['error'=>'This selection contains no records.'], 422);
         }
-        $result = Analysis::compare($dashboard) + ['datasetLabel'=>getenv('DATASET_LABEL') ?: 'Synthetic demonstration'];
+        $result = Analysis::compare($dashboard) + [
+            'datasetLabel'=>getenv('DATASET_LABEL') ?: 'Synthetic demonstration',
+            'model'=>research('evaluate', Analysis::filters($input)),
+        ];
         $db->prepare('INSERT INTO results(user_id,payload) VALUES (?,?)')
            ->execute([$uid,json_encode($result, JSON_THROW_ON_ERROR)]);
         respond(['id'=>(int)$db->lastInsertId(), 'result'=>$result], 201);

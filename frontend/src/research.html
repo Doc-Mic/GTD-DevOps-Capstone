@@ -13,6 +13,34 @@
     <div>Both fields present<strong>{{ report().pairedDeaths | number }}</strong></div>
     <div>Deaths excluded<strong>{{ report().excludedDeaths | number }} @if (report().excludedPercent !== null) {<small>({{ report().excludedPercent }}%)</small>}</strong></div>
   </div>
+  <div class="workspace model">
+    <div class="row">
+      <div>
+        <h3>Random Forest · Historical label agreement</h3>
+        <p>Test the same 19 features across records with and without complete casualty counts.</p>
+      </div>
+      <button type="button" class="button button-retry" [disabled]="busy()" (click)="evaluate()">Evaluate selection</button>
+    </div>
+    @if (model(); as m) {
+      <div role="status" class="scores">
+        <p>{{ m.synthetic ? 'Fictional test data' : 'July 2018 GTD' }} · {{ m.train | number }} training records · {{ m.classes }} labels · {{ m.holdout | number }} held out overall</p>
+        <div class="measurements">
+          @for (item of [{title:'Selected holdout', score:m.all}, {title:'Both fields present', score:m.paired}, {title:'Incomplete outcomes', score:m.incomplete}]; track item.title) {
+            <div>{{ item.title }}
+              @if (item.score.accuracy !== null) {
+                <strong>{{ item.score.accuracy * 100 | number:'1.2-2' }}%</strong>
+                {{ item.score.correct | number }} of {{ item.score.count | number }} correct
+              } @else { <strong>—</strong>No held-out records }
+            </div>
+          }
+        </div>
+        @if (m.macroF1 !== null && m.majorityAccuracy !== null) {
+          <p>Macro F1 {{ m.macroF1 * 100 | number:'1.2-2' }}% · Majority baseline {{ m.majorityAccuracy * 100 | number:'1.2-2' }}%</p>
+        }
+        <p>Only eligible known labels are scored. These figures cannot establish responsibility or predict future events.</p>
+      </div>
+    }
+  </div>
   @if (expanded()) {
     <div class="workspace">
       @if (user()) {
@@ -36,6 +64,9 @@
           <div role="status" class="detail">
             <strong>Saved result #{{ saved.id }} · {{ saved.result.filters.region || 'All regions' }} · {{ saved.result.filters.startYear }}–{{ saved.result.filters.endYear }}</strong>
             <p>{{ saved.result.datasetLabel }} · {{ saved.result.incidents | number }} incidents · {{ saved.result.reportedDeaths | number }} deaths reported · {{ saved.result.pairedDeaths | number }} retained · {{ saved.result.excludedDeaths | number }} excluded</p>
+            @if (saved.result.model; as m) {
+              <p>Random Forest · {{ m.all.correct | number }} of {{ m.all.count | number }} correct on held-out records</p>
+            }
           </div>
         }
       } @else {

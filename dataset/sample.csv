@@ -1,9 +1,9 @@
-eventid,iyear,region_txt,country_txt,nkill,nwound
-1,2000,Alpha Region,Alpha Country,1,1.5
-2,2000,Alpha Region,Alpha Country,3,
-3,2000,Beta Region,Beta Country,2,4
-4,2002,Beta Region,Beta Country,,0
-5,2002,Alpha Region,Alpha Country,0,0
-6,2004,Beta Region,Beta Country,2,7
-7,2004,Alpha Region,Alpha Country,4,2
-8,2005,Beta Region,Beta Country,1,1
+eventid,iyear,region_txt,country_txt,nkill,nwound,imonth,iday,extended,country,region,latitude,longitude,specificity,vicinity,multiple,success,suicide,attacktype1,targtype1,targsubtype1,natlty1,weaptype1,weapsubtype1,gname
+1,2000,Alpha Region,Alpha Country,1,1.5,1,10,0,1,1,5,10,1,0,0,1,0,1,1,2,1,1,1,Fiction A
+2,2000,Alpha Region,Alpha Country,3,,2,11,0,1,1,5,10,1,0,0,1,0,1,1,2,1,1,1,Fiction A
+3,2000,Beta Region,Beta Country,2,4,3,12,0,2,2,10,20,1,0,0,1,0,2,1,2,2,1,2,Fiction B
+4,2002,Beta Region,Beta Country,,0,4,13,0,2,2,10,20,1,0,0,1,0,2,1,2,2,1,2,Fiction B
+5,2002,Alpha Region,Alpha Country,0,0,5,14,0,1,1,5,10,1,0,0,1,0,1,1,2,1,1,1,Fiction A
+6,2004,Beta Region,Beta Country,2,7,6,15,0,2,2,10,20,1,0,0,1,0,2,1,2,2,1,2,Fiction B
+7,2004,Alpha Region,Alpha Country,4,2,7,16,0,1,1,5,10,1,0,0,1,0,1,1,2,1,1,1,Fiction A
+8,2005,Beta Region,Beta Country,1,1,8,17,0,2,2,10,20,1,0,0,1,0,2,1,2,2,1,2,Fiction B

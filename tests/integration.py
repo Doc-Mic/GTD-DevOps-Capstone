@@ -32,6 +32,14 @@ assert api('dashboard')['comparison']['excludedDeaths'] == 3
 api('metadata', status=403, origin='https://example.invalid')
 api('dashboard?startYear=2004&endYear=2000', status=400)
 api('results', status=401)
+filters = {'startYear': 2000, 'endYear': 2005, 'region': ''}
+model = api('evaluate', filters)
+assert model['synthetic'] and (model['trees'], model['classes'], model['features']) == (200, 2, 19)
+assert model['all'] == {'count': 2, 'correct': 2, 'accuracy': 1.0}
+assert model['incomplete']['accuracy'] is None
+assert api('evaluate', {'startYear': 2001, 'endYear': 2001})['macroF1'] is None
+api('evaluate', {**filters, 'region': 'not in the catalog'}, 400)
+api('evaluate', {**filters, 'startYear': 2022}, 400)
 account = {'email': uuid4().hex + '@example.test', 'password': uuid4().hex}
 api('register', account, 201)
 api('logout', {})
@@ -39,6 +47,7 @@ api('login', {**account, 'password': uuid4().hex}, 401)
 assert api('login', account)['email'] == account['email']
 entry = api('results', {'startYear': 2000, 'endYear': 2002, 'region': 'Alpha Region', 'reportedDeaths': 999}, 201)
 result = entry['result']
+assert result['model'] == api('evaluate', result['filters'])
 assert (result['incidents'], result['pairedIncidents']) == (3, 2)
 assert (result['reportedDeaths'], result['pairedDeaths'], result['excludedPercent']) == (4, 1, 75)
 assert api('results')['items'][0]['id'] == entry['id']

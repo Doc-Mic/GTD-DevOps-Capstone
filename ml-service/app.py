@@ -35,6 +35,11 @@ def create_app(dataset_path: str | Path | None = None) -> Flask:
         app.logger.warning('Could not load the GTD CSV: %s', error)
         dataset = None
 
+    forest = None
+    if dataset is not None and dataset_path is None:
+        from forest import Forest
+        forest = Forest(path)
+
     @app.errorhandler(HTTPException)
     def http_error(error: HTTPException):
         response = error.get_response()
@@ -60,6 +65,7 @@ def create_app(dataset_path: str | Path | None = None) -> Flask:
             return jsonify(error='GTD dataset unavailable. Check the server dataset configuration.'), 503
         return jsonify(dataset.metadata())
 
+    @app.get('/api/evaluate')
     @app.get('/api/dashboard')
     def dashboard():
         if dataset is None:
@@ -74,6 +80,10 @@ def create_app(dataset_path: str | Path | None = None) -> Flask:
                 raise ValueError('Unknown region. See /api/metadata for valid regions.')
         except ValueError as error:
             return jsonify(error=str(error)), 400
+        if request.path == '/api/evaluate':
+            if forest is None:
+                return jsonify(error='Classifier unavailable for this dataset.'), 503
+            return jsonify(forest.evaluate(start_year, end_year, region))
         return jsonify(dataset.dashboard(start_year, end_year, region))
 
     return app
