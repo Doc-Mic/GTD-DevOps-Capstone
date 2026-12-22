@@ -3,7 +3,7 @@
 set -euo pipefail
 cd /opt/gtd
 # Refuse stale, failed, incomplete or locally modified releases before any changes.
-/usr/bin/python3 -IB deploy/ec2/verify_gate.py
+/usr/bin/python3 -IB deploy/ec2/verify_gate.py "${2:?Missing commit ID from git archive}"
 export PATH="/opt/gtd-tools/bin:$PATH"
 test -f /var/lib/gtd-ready
 systemctl is-active --quiet gtd-expiry.timer

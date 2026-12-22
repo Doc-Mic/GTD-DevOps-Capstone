@@ -4,7 +4,7 @@ This is a disposable teaching environment for the historical study. Use a new Ub
 
 ## Before launch
 
-1. Use a clean archive of the current main branch. The first step in publish.sh checks the public GitHub API for the latest main push on that exact commit. It requires successful integration and deployment-gate jobs, then compares every deployed source file against the Git tree. The check blocks offline, pending, failed, skipped, stale and locally modified releases before any build or provisioning changes by the publisher. No token is needed. To check without changing the running services, run sudo /usr/bin/python3 -IB /opt/gtd/deploy/ec2/verify_gate.py from the host. Use a fresh extraction directory for each release to avoid stale files. The December release used [this integration run](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/50990204835). AWS credentials are not stored in GitHub.
+1. Use a clean archive of the current main branch. The first step in publish.sh checks the public GitHub API for the latest main push on that exact commit. A missing archive commit ID or a mismatch with the main branch stops deployment, even if a cached response shows a previous green run. It requires successful integration and deployment-gate jobs, then compares every deployed source file against the Git tree. The check blocks offline, pending, failed, skipped, stale and locally modified releases before any build or provisioning changes by the publisher. No token is needed. To check without changing the running services, run **sudo /usr/bin/python3 -IB /opt/gtd/deploy/ec2/verify_gate.py "$REVISION"** from the host with the full commit ID from the archive. Use a fresh extraction directory for each release to avoid stale files. The December release used [this integration run](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/50990204835). AWS credentials are not stored in GitHub.
 2. Verify the selected AWS plan, available credits and expiry in Billing. For a credits-only demonstration, proceed only with an active Free account plan, sufficient credits and a deadline before the plan ends. Check the [AWS plan rules](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html). A budget alert alone does not cap charges.
 3. Generate an ED25519 key with OpenSSH. Protect the private key locally and import only the public half into EC2. In eu-north-1 choose a default public subnet and an Ubuntu Server 24.04 LTS x86-64 image from Canonical. Resolve it through the public SSM parameter /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id.
 4. Use one eligible t3.small with standard CPU credits, an encrypted 20 GiB gp3 root disk set to delete on termination, an automatically assigned public IPv4, IMDSv2 required and hop limit 1. The security group permits TCP 22 from the administrator’s current IPv4 /32 only and TCP 80 and 443 from 0.0.0.0/0. Do not expose 8080, 5000, SQLite or the Docker socket. No inbound IPv6 rules are needed.
@@ -37,11 +37,14 @@ ssh -i "$KEY" "ubuntu@$IP"
 On the new server, extract only the reviewed archive, with the CSV outside both the application and web roots. Set IP to the assigned public IPv4. Read [publish.sh](publish.sh) before running it. It requests a short-lived public IP certificate from Let’s Encrypt, accepts the subscriber terms and installs a renewal timer.
 
 ~~~sh
+set -eu
+REVISION=$(python3 -c 'import tarfile; print(tarfile.open("app.tar.gz").pax_headers["comment"])')
+test -n "$REVISION"
 chmod 600 events.csv.gz
 sudo tar -xzf app.tar.gz -C /opt/gtd
 sudo sh -c 'umask 077; gzip -dc /home/ubuntu/events.csv.gz > /opt/gtd-data/events.csv'
 rm -f events.csv.gz app.tar.gz
-sudo bash /opt/gtd/deploy/ec2/publish.sh "$IP"
+sudo bash /opt/gtd/deploy/ec2/publish.sh "$IP" "$REVISION"
 ~~~
 
 The application binds only to loopback on port 8080. Host Nginx terminates TLS and limits API requests. PHP uses secure cookies and one allowed origin. The internal Gunicorn worker runs under UID 65534 and fits the forest once per worker startup. The deployment checks the expected archive aggregates and classification counts, runs Ansible twice and checks the second recap for all three services. The certificate renewal timer checks twice a day, since the IP certificate lifetime is shorter than seven days.

@@ -1,6 +1,7 @@
 """Fail closed unless the EC2 source matches a successful main push on GitHub."""
 import hashlib
 import json
+import re
 from pathlib import Path
 import sys
 from urllib.request import Request, urlopen
@@ -14,7 +15,7 @@ FILES = ('compose.yaml', 'compose.ec2.yaml')
 
 def github(route):
     request = Request(f'https://api.github.com/repos/{REPO}/{route}',
-                      headers={'Accept': 'application/vnd.github+json',
+                      headers={'Cache-Control': 'no-cache', 'Accept': 'application/vnd.github+json',
                                'User-Agent': 'GTD-EC2-release-check'})
     with urlopen(request, timeout=20) as response:
         return json.load(response)
@@ -61,9 +62,11 @@ def verify_files(root, tree):
     return len(actual)
 
 
-def verify():
+def verify(revision):
+    require(re.fullmatch('[0-9a-f]{40}', revision), 'Supply the full commit ID from git archive')
     ref = github('commits/main')
     sha = ref['sha']
+    require(sha == revision, 'Archive revision differs from the current main commit')
     runs = github(f'actions/workflows/{WORKFLOW}/runs?branch=main&event=push&head_sha={sha}&per_page=10')
     run_id = require_run(runs['workflow_runs'], sha)
     jobs = github(f'actions/runs/{run_id}/jobs?filter=latest&per_page=100')['jobs']
@@ -77,6 +80,7 @@ def verify():
 
 if __name__ == '__main__':
     try:
-        verify()
+        require(len(sys.argv) == 2, 'Expected the commit ID from git archive')
+        verify(sys.argv[1])
     except Exception as exc:
         sys.exit(f'DEPLOYMENT BLOCKED: {exc}')
