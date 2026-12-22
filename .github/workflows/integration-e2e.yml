@@ -7,10 +7,13 @@ permissions:
   contents: read
 jobs:
   integration:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
       - name: Launch the complete application
         run: docker compose up -d --build --wait --wait-timeout 120
       - name: Verify research calculations
@@ -22,10 +25,26 @@ jobs:
           python3 -m pip install playwright==1.58.0
           python3 -m playwright install --with-deps chromium --only-shell
           SCREENSHOT_DIR=artifacts python3 tests/browser_flow.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: research-comparison
           path: artifacts/comparison.png
+      - name: Verify container configuration twice
+        env:
+          ANSIBLE_NOCOLOR: "1"
+        run: |
+          set -eo pipefail
+          python3 -m pip install 'ansible-core>=2.18,<2.21'
+          ansible-galaxy collection install community.docker
+          ansible-playbook -i ansible/inventory.ini ansible/install_monitoring.yml | tee artifacts/first-run.txt
+          ansible-playbook -i ansible/inventory.ini ansible/install_monitoring.yml | tee artifacts/second-run.txt
+          test "$(grep -Ec 'changed=0 .*unreachable=0 .*failed=0' artifacts/second-run.txt)" -eq 3
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ansible-recaps
+          path: artifacts/*.txt
+          if-no-files-found: ignore
       - name: Capture service status
         if: always()
         run: docker compose ps --all

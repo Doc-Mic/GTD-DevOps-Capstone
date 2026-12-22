@@ -1,0 +1,3 @@
+backend-php running healthy
+frontend running healthy
+ml-service running healthy

@@ -1,0 +1,14 @@
+PASS: July 2018 release, all totals, 1993 gap, 2014 comparison and South Asia filter.
+{
+  "filters": {
+    "endYear": 2017,
+    "region": null,
+    "startYear": 1970
+  },
+  "incidents": 181691,
+  "pairedIncidents": 164817,
+  "reportedDeaths": 411868,
+  "pairedDeaths": 351274,
+  "excludedDeaths": 60594,
+  "excludedPercent": 14.71
+}
