@@ -192,7 +192,7 @@ Muhammad Irfan, “Global Terrorism Dynamics: A Data-Driven Analysis of 181,691 
 
 - [Journal PDF](paper/Journal_Manuscript.pdf) and [journal LaTeX](paper/Journal_Manuscript.tex) · 12 pages, 34 references, IEEEtran journal format.
 - [Extended course PDF](paper/IEEE_GTD_Paper.pdf) and [extended LaTeX](paper/IEEE_GTD_Paper.tex) · 17 pages, 36 references, additional figures and annual appendix.
-- [Overleaf project ZIP](paper/Overleaf_GTD.zip) and [separate footnote and caption sheets](paper/Submission_Sheets.pdf). Upload the ZIP as a new project and compile main.tex twice with pdfLaTeX. Both editions embed their graphics and references. The archived PDFs were compiled locally with Tectonic. Pagination can vary by engine.
+- [Overleaf project ZIP](paper/Overleaf_GTD.zip) and [separate footnote and caption sheets](paper/Submission_Sheets.pdf). In Overleaf, choose **New Project** > **Upload Project**, select the ZIP, and compile `main.tex` with pdfLaTeX. Compile `Submission_Sheets.tex` separately for the two supplemental pages. Both editions embed their graphics and references. The journal PDF and submission sheets were built locally with pdfLaTeX from this ZIP. The extended course PDF was built with Tectonic.
 - [Journal author instructions](https://www.ieeesmc.org/publications/transactions-on-computational-social-systems/information-for-authors/) describe a normal ten-page paper with up to two chargeable additional pages. The paper has not been submitted.
 
 The methodology subsection “System Architecture, DevOps Pipeline & Reproducibility” explains how application tests and historical validation differ.
