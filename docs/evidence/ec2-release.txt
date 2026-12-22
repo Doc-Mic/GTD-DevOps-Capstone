@@ -1,0 +1,43 @@
+https://51.20.41.100
+PASS: July 2018 release, all totals, 1993 gap, 2014 comparison and South Asia filter.
+{
+  "filters": {
+    "endYear": 2017,
+    "region": null,
+    "startYear": 1970
+  },
+  "incidents": 181691,
+  "pairedIncidents": 164817,
+  "reportedDeaths": 411868,
+  "pairedDeaths": 351274,
+  "excludedDeaths": 60594,
+  "excludedPercent": 14.71
+}
+PASS: 19-feature Random Forest and both reporting strata.
+{
+  "all": {
+    "accuracy": 0.9541182501708817,
+    "correct": 11167,
+    "count": 11704
+  },
+  "classes": 32,
+  "features": 19,
+  "holdout": 11704,
+  "incomplete": {
+    "accuracy": 0.9702970297029703,
+    "correct": 1568,
+    "count": 1616
+  },
+  "macroF1": 0.9287195943965956,
+  "macroPrecision": 0.9437269985302197,
+  "macroRecall": 0.919747366503788,
+  "majorityAccuracy": 0.12781954887218044,
+  "paired": {
+    "accuracy": 0.9515265662172878,
+    "correct": 9599,
+    "count": 10088
+  },
+  "synthetic": false,
+  "train": 46816,
+  "trees": 200
+}

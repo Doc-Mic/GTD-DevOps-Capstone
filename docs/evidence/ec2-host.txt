@@ -1,0 +1,27 @@
+Tue Dec 22 06:39:57 UTC 2026
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+2
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       1.4Gi       180Mi       5.7Mi       548Mi       516Mi
+Swap:          2.0Gi        83Mi       1.9Gi
+29.1.3
+Docker Compose version 2.40.3+ds1-0ubuntu1~24.04.1
+NAMES                        IMAGE                     STATUS                        PORTS
+gtd-capstone-frontend-1      gtd-ui:1.1.0              Up About a minute (healthy)   127.0.0.1:8080->80/tcp
+gtd-capstone-backend-php-1   gtd-api:1.1.0             Up About a minute (healthy)   80/tcp
+gtd-capstone-ml-service-1    gtd-research-wsgi:1.1.0   Up 5 minutes (healthy)        5000/tcp
+NEXT                            LEFT LAST PASSED UNIT             ACTIVATES
+Tue 2026-12-22 12:00:00 UTC 5h 20min -         - gtd-renew.timer  gtd-renew.service
+Tue 2026-12-29 06:27:12 UTC   6 days -         - gtd-expiry.timer gtd-expiry.service
+
+2 timers listed.
+Pass --all to see loaded but inactive timers, too.
+active
+active
+active
+active
+issuer=C = US, O = Let's Encrypt, CN = YE2
+notBefore=Dec 22 05:41:06 2026 GMT
+notAfter=Dec 28 21:41:05 2026 GMT
+X509v3 Subject Alternative Name: critical
+    IP Address:51.20.41.100

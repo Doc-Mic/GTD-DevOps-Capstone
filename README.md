@@ -129,7 +129,7 @@ For a **licensed historical** stack, run python tests/verify_release.py instead.
 - [Angular CI](.github/workflows/frontend-ci.yml) runs for frontend changes. Clean dependency install, TypeScript checks, unit tests and a production build.
 - [Full stack E2E](.github/workflows/integration-e2e.yml) starts all services, exercises Python tests, checks session and account isolation, and runs a Chromium user journey. The release eligibility job requires successful integration. It does not deploy to AWS.
 
-Development uses feature branches, develop and main. The two path filters isolate service-specific failures. The integration job tests all three tiers and its dependent deployment gate cannot run after a failed assertion. No cloud release job is enabled.
+Development uses feature branches, develop and main. The two path filters isolate service-specific failures. The integration job tests all three tiers and its dependent deployment gate cannot run after a failed assertion. The verified revision is deployed manually over SSH after the gate passes.
 
 The following captures show the official GitHub CLI output for the same main revision, 265c8f6. Each title links to the hosted log. The terminal text is also archived for accessibility.
 
@@ -147,7 +147,7 @@ The following captures show the official GitHub CLI output for the same main rev
 
 [Live dashboard screenshot](docs/evidence/historical-dashboard.png) · [PHP health response](docs/evidence/php.png) · [Hosted browser test](docs/evidence/comparison.png)
 
-## 5. Ansible and AWS status
+## 5. Ansible and AWS EC2
 
 On a Linux control node with Docker access, Ansible and the community.docker collection, target the running default Compose project. The playbook uses raw commands for the minimal images and checks curl on all three containers.
 
@@ -161,7 +161,30 @@ The second recap should show changed=0, unreachable=0 and failed=0 for each cont
 
 [First execution](docs/evidence/first-run.txt) · [Second execution](docs/evidence/second-run.txt) · [Recaps](docs/evidence/ansible.txt)
 
-**AWS EC2 is deferred.** No cloud infrastructure, public IP, security group or hosting measurements are claimed. The verified endpoint is local. The current Flask server is for local and CI use. A public release would require production serving, TLS and access controls.
+### Stockholm deployment
+
+**Temporary demo — 22 to 29 December 2026.** [Open the HTTPS application](https://51.20.41.100/) · [PHP health endpoint](https://51.20.41.100/api/health). The instance is scheduled to terminate at **06:27 UTC on 29 December 2026** (11:27 Pakistan time). Treat this address as expired after that deadline. AWS may reassign the IP. Use the screenshots and local Compose instructions after expiry. Use disposable test credentials only.
+
+| Setting | Verified configuration |
+| --- | --- |
+| Region and zone | Stockholm, eu-north-1b |
+| Host | Ubuntu Server 24.04 LTS, t3.small, 2 vCPUs and 2 GiB RAM |
+| Storage | Encrypted 20 GiB gp3 volume, delete on termination |
+| Inbound traffic | TCP 22 from the administrator’s single IPv4 /32, TCP 80 and 443 from 0.0.0.0/0 |
+| Application | Nginx redirects HTTP to HTTPS, proxies to loopback port 8080 and limits requests. PHP and Gunicorn remain internal. |
+| Lifetime | A persistent UTC systemd timer powers off the host. EC2 terminates on OS shutdown. A separate timer checks certificate renewal twice daily. |
+
+[Deployment procedure](deploy/ec2/README.md) · [Compose override](compose.ec2.yaml) · [Integration gate for the deployed revision](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/50990204835)
+
+The instance received only the 24 required fields from the authorized archive via SSH. The data file remains outside the checkout, mounted read-only and inaccessible as a web resource. The external browser test verified HTTPS, comparison and scoring, a secure session, saved results after a fresh login, and mobile width. The second EC2 Ansible execution reported three hosts with zero changes and zero failures.
+
+Five requests per route after one warm-up gave median times to response headers of **180.6 ms** for PHP health and **1137.3 ms** for the full held-out selection. These are client-side measurements including network delay. They are not throughput or concurrency tests.
+
+[Public verification](docs/evidence/ec2-release.txt) · [Timings](docs/evidence/ec2-latency.json) · [Container status and timers](docs/evidence/ec2-host.txt) · [EC2 Ansible run 1](docs/evidence/ec2-ansible-1.txt) · [Run 2](docs/evidence/ec2-ansible-2.txt)
+
+![AWS CLI instance, security group, encrypted disk and termination behavior. Administrator IP redacted.](docs/evidence/ec2-infrastructure.png)
+
+![Live research application on EC2](docs/evidence/ec2-dashboard.png)
 
 ## 6. Manuscript and citation
 
