@@ -1,0 +1,151 @@
+<a class="skip-link" href="#results">Skip to results</a>
+<header class="site-header page-width">
+  <div>
+    <h1>Global Terrorism Explorer</h1>
+    <p>Historical incident trends from the Global Terrorism Database.</p>
+  </div>
+  @if (metadata(); as meta) {
+    <div class="coverage">
+      <span>Dataset coverage</span>
+      <strong>{{ describeRange(meta.yearMin, meta.yearMax) }}</strong>
+    </div>
+  }
+</header>
+
+<section class="filters" aria-label="Filter dashboard">
+  <form class="page-width filter-form" (ngSubmit)="applyFilters()">
+    <div class="filter-field filter-region">
+      <label for="region">Region</label>
+      <select id="region" name="region" [(ngModel)]="region" [disabled]="!metadata()">
+        <option value="">All regions</option>
+        @for (name of metadata()?.regions ?? []; track name) {
+          <option [value]="name">{{ name }}</option>
+        }
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="start-year">Start year</label>
+      <select
+        id="start-year"
+        name="startYear"
+        [(ngModel)]="startYear"
+        [disabled]="!metadata()"
+        [attr.aria-invalid]="validationError() ? 'true' : null"
+        [attr.aria-describedby]="validationError() ? 'filter-error' : null"
+      >
+        @for (year of years(); track year) {
+          <option [ngValue]="year">{{ year }}</option>
+        }
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="end-year">End year</label>
+      <select
+        id="end-year"
+        name="endYear"
+        [(ngModel)]="endYear"
+        [disabled]="!metadata()"
+        [attr.aria-invalid]="validationError() ? 'true' : null"
+        [attr.aria-describedby]="validationError() ? 'filter-error' : null"
+      >
+        @for (year of years(); track year) {
+          <option [ngValue]="year">{{ year }}</option>
+        }
+      </select>
+    </div>
+    <div class="filter-actions">
+      <button type="submit" class="button button-apply" [disabled]="!metadata()">Apply filters</button>
+      <button type="button" class="button button-reset" [disabled]="!metadata()" (click)="resetFilters()">Reset</button>
+    </div>
+    @if (validationError()) {
+      <p id="filter-error" class="filter-error" role="alert">{{ validationError() }}</p>
+    }
+  </form>
+</section>
+
+<main class="page-width results" id="results" tabindex="-1" [attr.aria-busy]="loading()">
+  @if (loading()) {
+    <div class="state" role="status">
+      <span class="loading-dot" aria-hidden="true"></span>
+      Loading dashboard data…
+    </div>
+  } @else if (error()) {
+    <div class="state">
+      <div role="alert">
+        <h2>Dashboard unavailable</h2>
+        <p>{{ error() }}</p>
+      </div>
+      <button type="button" class="button button-retry" (click)="retry()">Try again</button>
+    </div>
+  } @else if (dashboard(); as report) {
+    <section aria-labelledby="report-title">
+      <div class="report-header">
+        <h2 id="report-title">{{ report.filters.region ?? 'All regions' }}</h2>
+        <p>{{ describeRange(report.filters.startYear, report.filters.endYear) }}</p>
+      </div>
+      <p class="visually-hidden" role="status">{{ report.totals.incidents | number }} recorded incidents for the selected filters.</p>
+      @if (report.totals.incidents === 0) {
+        <div class="state">
+          <h3>No incidents to display</h3>
+          @if (report.trend.length && report.trend[0].incidents === null && report.trend.length === 1) {
+            <p>The historical source has no records for {{ report.trend[0].year }}. Select another year or extend the range.</p>
+          } @else {
+            <p>Try widening the year range or choosing a different region.</p>
+          }
+        </div>
+      } @else {
+        <dl class="metric-grid">
+          <div class="metric">
+            <dt>Recorded incidents</dt>
+            <dd>{{ report.totals.incidents | number }}</dd>
+            <dd class="metric-note">In the selected years and region</dd>
+          </div>
+          <div class="metric">
+            <dt>Reported fatalities</dt>
+            <dd>{{ report.totals.fatalities | number:'1.0-2' }}</dd>
+            <dd class="metric-note">{{ report.totals.unknownFatalities | number }} records without a fatality count</dd>
+          </div>
+          <div class="metric">
+            <dt>Reported injuries</dt>
+            <dd>{{ report.totals.injuries | number:'1.0-2' }}</dd>
+            <dd class="metric-note">{{ report.totals.unknownInjuries | number }} records without an injury count</dd>
+          </div>
+        </dl>
+
+        <section class="panel trend-panel" aria-labelledby="trend-title">
+          <h3 id="trend-title">Incidents by year</h3>
+          <app-trend-chart [trend]="report.trend" />
+        </section>
+
+        <div class="ranking-grid">
+          @if (!report.filters.region) {
+            <section class="panel ranking" aria-labelledby="region-rank-title">
+              <h3 id="region-rank-title">Regions with the most incidents</h3>
+              <ol>
+                @for (item of report.byRegion.slice(0, 6); track item.label) {
+                  <li><span>{{ item.label }}</span><strong>{{ item.count | number }}</strong></li>
+                }
+              </ol>
+            </section>
+          }
+          <section class="panel ranking" aria-labelledby="country-rank-title">
+            <h3 id="country-rank-title">Countries with the most incidents</h3>
+            <ol>
+              @for (item of report.byCountry.slice(0, 6); track item.label) {
+                <li><span>{{ item.label }}</span><strong>{{ item.count | number }}</strong></li>
+              }
+            </ol>
+          </section>
+        </div>
+      }
+    </section>
+  }
+  <footer class="source">
+    <p>
+      <strong>Source</strong>
+      <a href="https://www.start.umd.edu/news/start-releases-2017-gtd-dataset">START Global Terrorism Database, 1970–2017 release</a>.
+      The 1993 event records are unavailable. Changes in data collection can affect comparisons across years.
+    </p>
+    <p>Casualty totals sum the reported figures. Missing figures are counted alongside each total.</p>
+  </footer>
+</main>

@@ -1,0 +1,1368 @@
+% Standalone IEEEtran manuscript. All figures, tables and references are embedded.
+% Compile with Tectonic or run pdfLaTeX twice. No external data files are needed.
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage[OT1]{fontenc}
+\usepackage{amsmath,cite,booktabs,graphicx,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{RGB}{22,71,101}
+\definecolor{rust}{RGB}{170,73,29}
+\definecolor{pale}{RGB}{247,216,197}
+\definecolor{grid}{RGB}{186,199,207}
+\newcommand{\papertitle}{Global Terrorism Dynamics: A Data-Driven Analysis of 181,691 Incidents}
+\hypersetup{pdftitle={\papertitle},pdfauthor={Muhammad Irfan},pdfsubject={Global Terrorism Database, 1970--2017}}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\title{\papertitle}
+\author{\IEEEauthorblockN{Muhammad Irfan}
+\IEEEauthorblockA{BS Software Engineering\\Air University}}
+\maketitle
+\pagestyle{plain}
+\thispagestyle{plain}
+
+\begin{abstract}
+This study compares the geographic distribution of changes in incident frequency and reported deaths using 181,691 records in the 1970--2017 Global Terrorism Database across 12 regions and 47 observed years. Annual incidents fell from 16,903 in 2014 to 10,900 in 2017. The Middle East and North Africa and South Asia together accounted for 78.74\% of the net decline in incidents and 55.17\% of the decline in reported deaths. The direction of change depended on the comparison period. The three years following 2014 contained 5.31\% more incidents than the three years ending in 2014. Fatalities were concentrated in a small share of incidents. Among records with a known death count, 5.36\% reported at least ten deaths and accounted for 57.21\% of reported fatalities. Requiring both death and injury counts excluded 60,594 recorded deaths and shifted the year with the highest fatality total from 2014 to 2016. The incident peak remained in 2014 under every selection rule examined. These results distinguish changes in incident frequency from changes in reported severity and show why each casualty measure needs its own denominator.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Global Terrorism Database, incident frequency, regional concentration, fatalities, missing data, sensitivity analysis
+\end{IEEEkeywords}
+
+\section{Introduction}
+In 2017 the Global Terrorism Database (GTD) recorded 10,900 incidents worldwide \cite{release,miller}. Three years earlier it recorded 16,903. The difference of 6,003 incidents gives a precise answer to a narrow question about two years. It leaves several questions open. Did declines occur in most regions? Was the three-year period after the peak less active than the preceding three years? Did reported deaths fall in proportion to the number of incidents? These questions matter whenever an annual peak becomes the starting point for a wider claim about historical change.
+
+The distinction between incident counts and reported deaths is particularly important. An incident contributes one unit to a frequency series regardless of its consequences. Its contribution to a fatality series can range from zero to hundreds of deaths, or the death count may be unavailable. A researcher who removes incomplete records before drawing both series can remove a known death count simply because the number of injuries is missing. This choice changes the historical comparison even when every retained value is correct.
+
+The GTD provides an opportunity to measure these effects directly. It combines reports of domestic and transnational incidents over several decades, records geographic classifications, and distinguishes between different casualty fields \cite{intro,book}. Its coverage also creates limits. The original incident records for 1993 were lost, and changes in collection affected the range of reports available to coders \cite{faq,jensen}. Annual totals therefore describe a particular archive. Any account of longer-run change must address both the events it contains and the way the archive was assembled.
+
+This paper studies the July 2018 distribution as a fixed historical record. Three questions guide the analysis.
+
+\begin{enumerate}
+\item How did the regional distribution of recorded incidents change between 1970 and 2017, and which regions account for the decline from the 2014 peak?
+\item How do changes in reported deaths divide between changes in the number of incidents with known outcomes and changes in deaths per such incident?
+\item Which findings persist when the analysis changes the comparison period, excludes records flagged as doubtful, or requires complete casualty information?
+\end{enumerate}
+
+The analysis connects each question to a comparison that can be checked from published aggregates. First, it allocates the global change to the 12 GTD regions and compares that allocation with adjacent three-year windows. Second, it separates the number of observations contributing to the death total from the mean of those observations. Third, it traces the difference between two fatality series to records with known deaths and missing injuries. This last comparison identifies exactly how many reported deaths a common data preparation decision removes, without estimating any unreported value.
+
+A central result is that the choice of denominator has different consequences for different outcomes. The number of incidents reaches its maximum in the same year under four selection rules. The maximum number of deaths changes year under one of them. This contrast provides a concrete test of whether a conclusion about the timing of a peak can be transferred from one outcome to another.
+
+\section{Related Work}
+\subsection{What an event database measures}
+LaFree and Dugan describe the construction of the GTD and its inclusion of incidents that would fall outside a database restricted to international events \cite{intro}. LaFree subsequently traces the development of event databases and the changing sources available to researchers \cite{geo}. The choice of source determines the population under study. For example, Enders, Sandler, and Gaibulloev separate domestic and transnational events to examine their distinct dynamics \cite{dom}. The pooled series in this paper answers a different question about the total number of records assigned to each place and year.
+
+Young and Findley discuss the implications of conceptual and measurement decisions for terrorism research \cite{def}. Levin and Asal examine the consequences of using alternative definitions \cite{method}. Such decisions are particularly consequential in places where incidents occur during an armed conflict. Findley and Young examine spatial and temporal overlap between terrorism and civil war \cite{war}, while Stanton studies terrorism within civil wars \cite{civil}. A regional total can combine events from very different conflict settings. The analysis below retains the original coding and separately measures what changes when it excludes cases that coders marked as doubtful.
+
+\subsection{Reporting and historical comparability}
+A recorded event passes through several stages before it appears in an annual total. A source must describe the event, the collection process must locate the report, and coders must decide that the event meets the inclusion rules. Drakos and Gofas study the distortion that underreporting can introduce and examine changes associated with press freedom \cite{bias2,bias}. The availability of a casualty count adds another stage. A report can establish that an event occurred while leaving the number of people injured uncertain.
+
+Work on media attention adds a further complication. Rohner and Frey examine incentives surrounding media coverage, and Jetter studies the relationship between attention and subsequent violence \cite{gmt,media}. These studies concern mechanisms that could connect observed reporting with behavior. The archive alone cannot identify those mechanisms. Here, field completeness measures the information available about recorded events. It cannot measure how many events never appeared in the archive.
+
+The historical record also reflects deliberate improvements to data collection. START describes changes in source access, coding systems, and the identification of relevant reports \cite{jensen,book}. A rise in the number of events near a collection change can contain both a change in the underlying frequency and a change in observation. Comparing years within the final collection period reduces the number of known transitions crossed. It cannot establish a constant probability of observation within that period.
+
+\subsection{Time, geography, and the distribution of harm}
+Time-series studies of transnational terrorism distinguish trends from cycles \cite{trends}. Gaibulloev and Sandler review a broader literature on the causes and consequences of terrorism \cite{econ}. The present study uses two observable comparisons that require no assumption about a trend function. A peak-to-endpoint difference measures the size of the decline from the maximum. Adjacent windows compare the accumulated number of events across equal durations. A series that rises sharply and then falls can give opposite answers to the two comparisons.
+
+Geographic scale also determines the interpretation of a pattern. Braithwaite and Li examine geographic hot spots in transnational terrorism \cite{space}. White, Porter, and Mazerolle compare patterns across three Southeast Asian countries \cite{geo2}. Both lines of work motivate looking below a single global series. The regional calculations here use the existing geographic categories and require no assumptions about distances between events. They measure how unevenly the archive distributes incidents among regions. They cannot identify local clusters within those regions.
+
+The difference between frequency and consequences has a substantial empirical literature. Clauset, Young, and Gleditsch examine the frequency of severe events \cite{lethal}. Clauset and Woodard consider the probability of exceptionally large events \cite{extreme}. Asal and Rethemeyer study organizational characteristics associated with lethality \cite{groups}. In this paper, the unit of analysis remains the event. Cumulative shares show the contribution of high-fatality records without fitting a probability distribution or attributing the observed pattern to particular organizations.
+
+\subsection{Missing outcomes and the quantity of interest}
+Rubin's framework for incomplete data distinguishes assumptions about the observation process from the observed pattern of blanks \cite{missing}. Schafer and Graham review the consequences of common procedures for handling missing values \cite{miss3}. Multiple imputation can be useful when an analysis specifies a credible model for the missing outcome and its predictors \cite{missing2}. Here the first question is simpler. How much information that already exists in the archive disappears when the analysis requires two fields at once?
+
+Following the distinction between a target quantity and its estimator discussed by Lundberg, Johnson, and Stewart \cite{stats}, the analysis defines a separate population of contributing records for each outcome. It then compares these populations with their intersection. For the binary question of whether a recorded incident caused any deaths, elementary bounds give a range of values consistent with the missing fields \cite{manski}. The bounds require no claim that missing cases resemble complete ones.
+
+These strands of research suggest a common empirical test. If changes in regional composition, extreme observations, and missing outcomes all matter, a convincing account of the peak should identify which conclusions change under each comparison. The following sections make those comparisons on a single release, so revisions between database versions cannot account for the differences.
+
+
+\section{Data and Methodology}
+\subsection{Study population}
+The analysis uses all 181,691 rows of the July 2018 GTD distribution. The file contains 181,691 distinct event identifiers \cite{release}. The earliest year is 1970 and the latest is 2017. The file contains 47 observed years, 12 regional labels, and 205 distinct country labels. The last count includes historical designations and therefore differs in meaning from a count of contemporary sovereign states.
+
+One observation represents an event as delineated by the GTD. Multiple events on the same day remain separate when they carry distinct identifiers. The analysis does not merge related events into campaigns or apportion individual records among places. A count of incidents therefore differs from a count of perpetrators, affected communities, or separate political campaigns. Unique identifiers rule out duplicate keys within this release. They cannot demonstrate that every underlying event was reported and coded exactly once.
+
+The GTD applies criteria concerning intentionality, violence or an immediate threat of violence, and the involvement of a nonstate actor. It also evaluates the purpose, audience, and context of an act \cite{book}. The principal analysis accepts the release's decisions about inclusion and counts every row. Two supplementary selections use the doubt indicator to examine narrower populations.
+
+\subsection{Fields and coverage}
+The year comes from \texttt{iyear}. Geography comes from \texttt{region\_txt} and \texttt{country\_txt}. The primary incident classification is \texttt{attacktype1\_txt}. Using the first category assigns each event to one row in the classification table even if the source describes additional types. The unknown category remains visible so that the classification counts sum to the full incident total. Geographic and type summaries are separate partitions of the same observations. Adding across these partitions would count each event twice.
+
+The analysis first checks whether any records exist globally for each calendar year. In an observed year, a region with no matching record receives an event count of zero. When no global record exists, all regional counts remain unavailable. This rule preserves the gap in 1993. The recovered country summaries for that year cannot supply the event-level outcome pairs required here \cite{faq}. They are excluded from all calculations.
+
+The variables \texttt{nkill} and \texttt{nwound} measure reported deaths and injuries. Both can include perpetrators and victims. A reported figure can cover only the component for which evidence was available \cite{book}. A count is called \emph{known} below when the field has a numeric value. It need not enumerate everyone harmed. The study makes no attempt to infer civilian deaths, indirect mortality, displacement, or long-term disability from these variables.
+
+Every nonblank casualty value in the file is nonnegative. Two injury entries contain fractional values. The calculations preserve their precision and round only for display. This matters when a record contributes a fraction to a subtotal even though the complete file sums to a whole number. Rounding individual observations before aggregation can make two otherwise identical calculations disagree.
+
+\subsection{Geographic concentration}
+Let $N_t$ be the number of recorded incidents in an observed year $t$, and let $N_{rt}$ count those assigned to region $r$. Regional share $s_{rt}$, concentration $H_t$, and the effective number of regions $E_t$ are defined by
+\begin{equation}
+s_{rt}=\frac{N_{rt}}{N_t},\quad
+H_t=\sum_{r=1}^{12}s_{rt}^2,\quad E_t=\frac{1}{H_t}.
+\label{eq:conc}
+\end{equation}
+The reciprocal converts the sum of squared shares to the number of equally represented regions that would produce the same concentration \cite{div,div2}. For example, identical shares in four regions and zero elsewhere give $E_t=4$. Two shares of one half give $E_t=2$. In this setting the statistic ranges from one to twelve. An increase indicates a more even distribution across the fixed regional categories.
+
+For a multiyear period, the numerator and denominator pool incidents before calculating shares. A year with many incidents then contributes more to the pooled result than a year with few records. Averaging annual shares would instead assign each observed year equal importance. Pooling answers the question of where all recorded events in the period occurred.
+
+A complementary measure sums the shares of the two regions with the largest counts in each period. This measure can conceal a change in the identity of the leading pair. The regional matrix therefore displays all 12 shares. The analysis also follows the Middle East and North Africa (MENA) and South Asia as a fixed pair when measuring their contribution to the decline after 2014.
+
+\subsection{Choice of time comparisons}
+The descriptive periods are 1970--1979, 1980--1989, 1990--1999, 2000--2009, and 2010--2017. The first two and fourth each include ten observed years. The third includes nine and the last eight. Annual averages use the number of available years. The boundaries summarize the record and carry no claim that a structural change occurred at a decade boundary.
+
+The endpoint calculation subtracts the 2014 count from the 2017 count. The window calculation compares the total for 2015--2017 with that for 2012--2014. For a region $r$ the changes are
+\begin{align}
+\Delta_{1r}&=N_{r,2017}-N_{r,2014},\\
+\Delta_{3r}&=\sum_{t=2015}^{2017}N_{rt}
+             -\sum_{t=2012}^{2014}N_{rt}.
+\end{align}
+The subscript indicates the number of years on each side. Summing over regions gives the global change. Each region's signed share of the net endpoint change is $\Delta_{1r}/\sum_r\Delta_{1r}$. A region with a positive change offsets a global decline and thus has a negative contribution to that decline.
+
+The endpoint comparison starts in the year with the highest count in the file. This selection precludes an increase above the starting value by construction. The window comparison checks whether lower activity also characterizes a comparison that includes earlier years in the baseline. Both windows fall within the collection period beginning in 2012 \cite{book}. Their equal lengths allow direct comparison of total counts.
+
+\subsection{Casualty measures and severity}
+For a set of events $S$, let $D_i$ and $I_i$ denote death and injury counts where available. Write $S_D$ and $S_I$ for the subsets with each field observed. The number of known death counts, the sum of deaths, and the mean are
+\begin{equation}
+K_D=|S_D|,\quad T_D=\sum_{i\in S_D}D_i,\quad
+\mu_D=T_D/K_D.
+\end{equation}
+Analogous quantities apply to injuries. Records with zero deaths contribute to $K_D$ and add zero to $T_D$. Unavailable fields contribute to neither quantity. The mean is undefined when the denominator is zero. A paired analysis replaces both sets by $S_D\cap S_I$ and recomputes the sums and denominators.
+
+Let $F$ denote the number of known counts greater than zero. The proportion of known records reporting a fatality is $P=F/K_D$. When $F>0$, the identity
+\begin{equation}
+\mu_D=\frac{F}{K_D}\frac{T_D}{F}
+\label{eq:positive}
+\end{equation}
+separates how often a known record reports a death from the average number of deaths in a positive record. The distribution table groups known counts into mutually exclusive ranges. Thresholds of ten, fifty, and one hundred deaths serve as descriptive cutoffs. They carry no assumption about where a statistical tail begins.
+
+\subsection{Decomposing changes in reported fatalities}
+For periods $a$ and $b$, write $K$ for $K_D$ and $\mu$ for $\mu_D$. Since $T=K\mu$, the difference in fatalities has the exact decomposition
+\begin{align}
+T_b-T_a
+&=(K_b-K_a)\frac{\mu_a+\mu_b}{2}\nonumber\\
+&\quad+(\mu_b-\mu_a)\frac{K_a+K_b}{2}.
+\label{eq:decomp}
+\end{align}
+The first term measures the difference associated with the count of records supplying a death figure, evaluated at the average of the two means. The second measures the difference associated with the mean, evaluated at the average of the counts. This symmetric calculation follows the logic of standard decomposition methods \cite{dec}. Exchanging the periods reverses each term's sign and preserves its magnitude.
+
+Expanding both products cancels the cross terms and leaves $K_b\mu_b-K_a\mu_a$. The identity requires no fitted model. The count component reflects both event frequency and the proportion of records with known outcomes. The mean component can reflect changes in the mix of events, the severity of individual events, and which outcomes were available. Neither term identifies a causal effect.
+
+\subsection{Bounds and sensitivity to selection}
+Let $N$ count all records and $M_D=N-K_D$ count those with missing death figures. The share of all records with one or more deaths, denoted $\pi$, satisfies
+\begin{equation}
+\frac{F}{N}\leq \pi\leq\frac{F+M_D}{N}.
+\label{eq:bounds}
+\end{equation}
+The lower endpoint treats every unavailable outcome as nonfatal. The upper endpoint treats every unavailable outcome as fatal. These assignments apply only to the binary indicator when calculating bounds. No missing numeric value is replaced. The range has width $M_D/N$, directly connecting uncertainty about the binary outcome to field coverage.
+
+Four populations are examined separately. The baseline contains every event. A second selection removes only rows with \texttt{doubtterr} equal to 1. A third keeps only rows coded 0, excluding values coded $-9$ and a single blank as well. The fourth requires both casualty fields irrespective of the doubt indicator. Each selection starts from the full release.
+
+\subsection{Implementation and verification}
+The project dashboard uses an Angular interface and a Flask service for annual counts, geographic summaries, and casualty totals. Docker Compose runs the services with the local file mounted read-only. The CI/CD workflow in GitHub Actions builds both images, runs seven API tests, and compares responses with a four-record synthetic fixture. The fixture exercises a missing year, a regional zero, unavailable outcomes, and a fractional injury count. It checks the software without distributing the restricted source file.
+
+The extended analysis reads the original CSV separately from the dashboard. One implementation groups selected columns in a data frame by year, period, region, country label, and primary classification. A second uses a streaming CSV reader, independent counters, and decimal arithmetic for injuries. The two calculations agree across all groups on incident counts, death and injury sums, missing counts for both outcomes, positive fatality counts, and the number of events and reported deaths at or above the ten-death threshold. The identifier check covers every row. These checks make the transformations behind the results explicit \cite{repro}.
+
+The figures use aligned scales to compare totals and a break in the annual series where observations are absent, drawing on research on graphical perception and missing data \cite{graphic,graph2}. Changes use unrounded counts. The comparisons cover the full specified file. Conventional sampling intervals would address a separate question about a hypothesized sampling process. The analysis instead reports differences under alternative selections, bounds for the binary outcome, and exact arithmetic checks.
+
+
+
+
+\section{The Historical Distribution of Incidents}
+\subsection{Annual frequency and the missing year}
+Figure~\ref{fig:timeline} shows the annual count across the observed years. The series starts with 651 records in 1970 and reaches 2,662 in 1979. It remains at 2,662 in 1980, falls slightly in the next two years, and rises to 4,324 by 1989. These changes occurred at different rates within each decade. Treating the first twenty years as a uniform upward trend would miss both the sharp rise at the end of the 1970s and the flatter early 1980s.
+
+\begin{figure}[!tb]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(244,137)
+\put(27.00,18.00){\color{grid}\rule{210.00pt}{0.35pt}}
+\put(23.00,18.00){\makebox(0,0)[r]{\scriptsize 0}}
+\put(27.00,43.25){\color{grid}\rule{210.00pt}{0.35pt}}
+\put(23.00,43.25){\makebox(0,0)[r]{\scriptsize 4,500}}
+\put(27.00,68.50){\color{grid}\rule{210.00pt}{0.35pt}}
+\put(23.00,68.50){\makebox(0,0)[r]{\scriptsize 9,000}}
+\put(27.00,93.75){\color{grid}\rule{210.00pt}{0.35pt}}
+\put(23.00,93.75){\makebox(0,0)[r]{\scriptsize 13,500}}
+\put(27.00,119.00){\color{grid}\rule{210.00pt}{0.35pt}}
+\put(23.00,119.00){\makebox(0,0)[r]{\scriptsize 18,000}}
+\put(28.00,9.00){\makebox(0,0)[c]{\scriptsize 1970}}
+\put(72.20,9.00){\makebox(0,0)[c]{\scriptsize 1980}}
+\put(116.40,9.00){\makebox(0,0)[c]{\scriptsize 1990}}
+\put(160.60,9.00){\makebox(0,0)[c]{\scriptsize 2000}}
+\put(204.80,9.00){\makebox(0,0)[c]{\scriptsize 2010}}
+\put(235.74,9.00){\makebox(0,0)[c]{\scriptsize 2017}}
+\put(27.00,130.00){\makebox(0,0)[l]{\scriptsize Recorded incidents}}
+\put(128.16,18.00){\color{pale}\rule{3.00pt}{101.00pt}}
+\put(129.66,126.00){\makebox(0,0)[c]{\scriptsize \textcolor{rust}{1993}}}
+\put(27.15,20.80){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(28.00,21.65)(30.21,21.15)(32.42,20.64)}
+\put(31.57,19.79){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(32.42,20.64)(34.63,20.91)(36.84,21.19)}
+\put(35.99,20.34){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(36.84,21.19)(39.05,20.92)(41.26,20.65)}
+\put(40.41,19.80){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(41.26,20.65)(43.47,20.96)(45.68,21.26)}
+\put(44.83,20.41){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(45.68,21.26)(47.89,21.71)(50.10,22.15)}
+\put(49.25,21.30){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(50.10,22.15)(52.31,22.67)(54.52,23.18)}
+\put(53.67,22.33){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(54.52,23.18)(56.73,24.29)(58.94,25.40)}
+\put(58.09,24.55){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(58.94,25.40)(61.15,25.98)(63.36,26.56)}
+\put(62.51,25.71){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(63.36,26.56)(65.57,29.75)(67.78,32.94)}
+\put(66.93,32.09){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(67.78,32.94)(69.99,32.94)(72.20,32.94)}
+\put(71.35,32.09){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(72.20,32.94)(74.41,32.72)(76.62,32.51)}
+\put(75.77,31.66){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(76.62,32.51)(78.83,32.39)(81.04,32.27)}
+\put(80.19,31.42){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(81.04,32.27)(83.25,33.19)(85.46,34.10)}
+\put(84.61,33.25){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(85.46,34.10)(87.67,35.86)(89.88,37.61)}
+\put(89.03,36.76){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(89.88,37.61)(92.09,35.98)(94.30,34.36)}
+\put(93.45,33.51){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(94.30,34.36)(96.51,34.20)(98.72,34.05)}
+\put(97.87,33.20){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(98.72,34.05)(100.93,34.95)(103.14,35.86)}
+\put(102.29,35.01){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(103.14,35.86)(105.35,37.37)(107.56,38.88)}
+\put(106.71,38.03){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(107.56,38.88)(109.77,40.57)(111.98,42.26)}
+\put(111.13,41.41){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(111.98,42.26)(114.19,41.04)(116.40,39.81)}
+\put(115.55,38.96){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(116.40,39.81)(118.61,42.04)(120.82,44.28)}
+\put(119.97,43.43){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(120.82,44.28)(123.03,45.37)(125.24,46.45)}
+\put(124.39,45.60){\color{ink}\rule{1.70pt}{1.70pt}}
+\put(133.23,36.54){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(134.08,37.39)(136.29,36.34)(138.50,35.29)}
+\put(137.65,34.44){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(138.50,35.29)(140.71,35.22)(142.92,35.16)}
+\put(142.07,34.31){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(142.92,35.16)(145.13,35.55)(147.34,35.94)}
+\put(146.49,35.09){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(147.34,35.94)(149.55,29.59)(151.76,23.24)}
+\put(150.91,22.39){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(151.76,23.24)(153.97,24.53)(156.18,25.83)}
+\put(155.33,24.98){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(156.18,25.83)(158.39,27.00)(160.60,28.18)}
+\put(159.75,27.33){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(160.60,28.18)(162.81,28.44)(165.02,28.69)}
+\put(164.17,27.84){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(165.02,28.69)(167.23,27.09)(169.44,25.48)}
+\put(168.59,24.63){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(169.44,25.48)(171.65,25.33)(173.86,25.17)}
+\put(173.01,24.32){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(173.86,25.17)(176.07,24.86)(178.28,24.54)}
+\put(177.43,23.69){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(178.28,24.54)(180.49,26.93)(182.70,29.32)}
+\put(181.85,28.47){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(182.70,29.32)(184.91,31.40)(187.12,33.48)}
+\put(186.27,32.63){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(187.12,33.48)(189.33,34.83)(191.54,36.19)}
+\put(190.69,35.34){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(191.54,36.19)(193.75,40.58)(195.96,44.96)}
+\put(195.11,44.11){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(195.96,44.96)(198.17,44.73)(200.38,44.49)}
+\put(199.53,43.64){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(200.38,44.49)(202.59,44.78)(204.80,45.08)}
+\put(203.95,44.23){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(204.80,45.08)(207.01,45.78)(209.22,46.48)}
+\put(208.37,45.63){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(209.22,46.48)(211.43,56.15)(213.64,65.82)}
+\put(212.79,64.97){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(213.64,65.82)(215.85,75.68)(218.06,85.54)}
+\put(217.21,84.69){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(218.06,85.54)(220.27,99.19)(222.48,112.84)}
+\put(221.63,111.99){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(222.48,112.84)(224.69,107.41)(226.90,101.97)}
+\put(226.05,101.12){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(226.90,101.97)(229.11,98.10)(231.32,94.24)}
+\put(230.47,93.39){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(231.32,94.24)(233.53,86.70)(235.74,79.16)}
+\put(234.89,78.31){\color{ink}\rule{1.70pt}{1.70pt}}
+\end{picture}
+\caption{Annual incident counts. The shaded break marks 1993. The line stops on either side of the missing year.}\label{fig:timeline}
+\end{figure}
+
+The 1992 count of 5,071 was the highest observed annual count before 2011. The next available year, 1994, contains 3,456 events. The difference is 1,615 fewer records across two calendar years. There is no observed intermediate value from which to determine whether the decline occurred before or after 1993. Drawing a line between the two observations would suggest a path for which the incident file supplies no evidence.
+
+The distinction matters for even a simple decade average. The nine observed years of the 1990s contain 28,762 incidents. Dividing by nine gives 3,195.8 events per observed year. Dividing by ten gives 2,876.2. The latter approach implicitly adds a year with zero incidents and reduces the observed-year mean by exactly 10\%. Dropping the year from a plot without preserving its position would create a different problem by placing 1992 and 1994 one annual interval apart.
+
+\begin{table}[!tb]
+\centering
+\caption{Incidents and reported casualties by period}\label{tab:period}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Period & Years & Events & Per year & Deaths & Injuries \\
+\midrule
+1970--79 & 10 & 9,914 & 991.4 & 7,128 & 8,060 \\
+1980--89 & 10 & 31,160 & 3,116.0 & 68,193 & 48,880 \\
+1990--99 & 9 & 28,762 & 3,195.8 & 65,083 & 78,886 \\
+2000--09 & 10 & 25,040 & 2,504.0 & 72,962 & 144,205 \\
+2010--17 & 8 & 86,815 & 10,851.9 & 198,502 & 243,838 \\
+\midrule Total & 47 & 181,691 & 3,865.8 & 411,868 & 523,869 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\parbox{\linewidth}{\raggedright\footnotesize Annual averages use observed years only. The 1990s exclude 1993.}
+\end{table}
+
+Table~\ref{tab:period} puts the recent increase in historical context. The 1980s contain more incidents than the nine available years of the 1990s, yet the observed annual average is higher in the 1990s. The 2000s contain fewer incidents per year than either period. The final eight years contain 86,815 events, 47.78\% of the entire file. The average of 10,851.9 incidents per observed year in this period exceeds four times the average for 2000--2009.
+
+\subsection{Collection changes and apparent discontinuities}
+Three transitions warrant particular care. START identifies changes around January 1998, April 2008, and January 2012 \cite{book,jensen}. The recorded count drops from 3,197 in 1997 to 934 in 1998, rises from 3,242 in 2007 to 4,805 in 2008, and rises from 5,076 in 2011 to 8,522 in 2012. The direction varies across transitions. The April 2008 boundary also cuts through a calendar year, so a comparison of annual totals mixes collection procedures within 2008.
+
+Changes in the number of recorded events do not necessarily match changes in the number of reported deaths. Between 2007 and 2008 the incident total increases by 1,563 while the reported death total falls from 12,824 to 9,157. Among records with known deaths, the proportion reporting at least one death falls from 63.41\% to 46.92\%. Both a different mix of recorded events and a different reporting process could produce this pattern. The file provides no independent count of missed incidents with which to separate those explanations.
+
+These discontinuities are one reason to report the actual yearly values alongside the historical summaries. The annual table in the appendix lets a reader examine a transition directly and choose a narrower interval. It also makes clear that the recent peak is a property of the archived release. Revisions to older records in a later release could alter annual comparisons.
+
+\subsection{Annual peaks do not coincide across outcomes}
+The final six years contain 76,913 incidents, or 42.33\% of the entire release. Table~\ref{tab:year6} reports annual incident counts, both casualty totals, and the number of records contributing a fatality figure. The rise from 2012 to 2014 adds 8,381 events. Counts then fall in three successive steps, by 1,938 in 2015, 1,378 in 2016, and 2,687 in 2017. The last step accounts for nearly 45\% of the full decline from the peak.
+
+\begin{table}[!tb]
+\centering
+\caption{Annual outcomes in the final six observed years}\label{tab:year6}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Year & Events & Deaths & Injuries & $K$ & $P$ (\%) \\
+\midrule
+2012 & 8,522 & 15,497 & 25,445 & 8,314 & 53.20 \\
+2013 & 12,036 & 22,273 & 37,688 & 11,685 & 52.02 \\
+2014 & 16,903 & 44,490 & 41,128 & 15,881 & 51.58 \\
+2015 & 14,965 & 38,853 & 44,043 & 14,160 & 53.99 \\
+2016 & 13,587 & 34,871 & 40,001 & 12,809 & 55.27 \\
+2017 & 10,900 & 26,445 & 24,927 & 10,285 & 51.83 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\parbox{\linewidth}{\raggedright\footnotesize $K$ counts records with known fatalities. $P$ is the percentage of these records with at least one death.}
+\end{table}
+
+\begin{table*}[!tb]
+\centering
+\caption{Regional distribution of incidents, reported casualties, and field coverage, 1970--2017}\label{tab:regions}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+GTD region & Incidents & Share (\%) & Deaths & Injuries & Deaths missing (\%) & Injuries missing (\%) & Deaths/known \\
+\midrule
+Middle East \& North Africa & 50,474 & 27.78 & 137,642 & 214,308 & 4.50 & 7.05 & 2.856 \\
+South Asia & 44,974 & 24.75 & 101,319 & 141,360 & 2.08 & 4.21 & 2.301 \\
+South America & 18,978 & 10.45 & 28,849 & 16,704 & 8.81 & 9.88 & 1.667 \\
+Sub-Saharan Africa & 17,550 & 9.66 & 78,386 & 52,857 & 9.19 & 17.73 & 4.918 \\
+Western Europe & 16,639 & 9.16 & 6,694 & 18,332 & 5.48 & 15.09 & 0.426 \\
+Southeast Asia & 12,485 & 6.87 & 15,637 & 26,259 & 2.21 & 3.70 & 1.281 \\
+Central America \& Caribbean & 10,344 & 5.69 & 28,708 & 8,991 & 22.45 & 23.88 & 3.579 \\
+Eastern Europe & 5,144 & 2.83 & 7,415 & 12,045 & 3.23 & 4.90 & 1.490 \\
+North America & 3,456 & 1.90 & 4,916 & 21,531 & 2.69 & 3.50 & 1.462 \\
+East Asia & 802 & 0.44 & 1,152 & 9,213 & 4.86 & 5.61 & 1.510 \\
+Central Asia & 563 & 0.31 & 1,000 & 2,009 & 0.71 & 1.42 & 1.789 \\
+Australasia \& Oceania & 282 & 0.16 & 150 & 260 & 2.13 & 2.84 & 0.543 \\
+\midrule All regions & 181,691 & 100.00 & 411,868 & 523,869 & 5.68 & 8.98 & 2.403 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\parbox{\linewidth}{\raggedright\footnotesize Share is the percentage of all incidents. Each missing percentage uses the regional incident count. Deaths/known divides reported fatalities by records with a numeric fatality count, including zero. MENA denotes the Middle East and North Africa throughout.}
+\end{table*}
+
+In 2014 the file records 44,490 deaths, the highest annual sum. Injuries reach their highest total in 2015 at 44,043. Between those years, incidents fall by 1,938 and deaths by 5,637 while reported injuries increase by 2,915. The injury increase coincides with a rise in injuries per known record from 2.735 to 3.267. It occurs despite a decrease in the number of records with a numeric injury figure, from 15,036 to 13,481.
+
+A third peak appears when the outcome is the share of known records with one or more deaths. Within the final six years, that percentage reaches 55.27\% in 2016. The year with the largest count, the year with the largest injury sum, and the year with the largest proportion of fatal incidents in this interval therefore answer three distinct questions about the record.
+
+\section{Geographic Redistribution}
+\subsection{Where incidents accumulated}
+Table~\ref{tab:regions} ranks the 12 regions by incident count. MENA contributes 50,474 incidents and South Asia 44,974. Together they account for 95,448 records, or 52.53\% of the file. Their share rises to 58.02\% of reported deaths and 67.89\% of reported injuries. These percentages use three distinct global denominators. The calculation does not require an incident to have both outcomes recorded.
+
+
+
+South America and sub-Saharan Africa illustrate why incident rank alone can misstate the distribution of reported harm. South America has 18,978 events and sub-Saharan Africa 17,550, a difference of 1,428. Reported deaths run in the opposite direction. Sub-Saharan Africa has 78,386 deaths compared with 28,849 in South America. The corresponding averages are 4.918 and 1.667 deaths per record with a known count.
+
+\begin{figure}[!tb]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(244,154)
+\put(71.00,128.00){\makebox(0,0)[r]{\scriptsize MENA}}
+\put(76.00,129.00){\color{ink}\rule{96.83pt}{5.00pt}}
+\put(175.83,131.50){\makebox(0,0)[l]{\scriptsize 27.8}}
+\put(76.00,122.00){\color{rust}\rule{116.49pt}{5.00pt}}
+\put(195.49,124.50){\makebox(0,0)[l]{\scriptsize 33.4}}
+\put(71.00,109.00){\makebox(0,0)[r]{\scriptsize South Asia}}
+\put(76.00,110.00){\color{ink}\rule{86.28pt}{5.00pt}}
+\put(165.28,112.50){\makebox(0,0)[l]{\scriptsize 24.8}}
+\put(76.00,103.00){\color{rust}\rule{85.75pt}{5.00pt}}
+\put(164.75,105.50){\makebox(0,0)[l]{\scriptsize 24.6}}
+\put(71.00,90.00){\makebox(0,0)[r]{\scriptsize South America}}
+\put(76.00,91.00){\color{ink}\rule{36.41pt}{5.00pt}}
+\put(115.41,93.50){\makebox(0,0)[l]{\scriptsize 10.4}}
+\put(76.00,84.00){\color{rust}\rule{24.42pt}{5.00pt}}
+\put(103.42,86.50){\makebox(0,0)[l]{\scriptsize 7.0}}
+\put(71.00,71.00){\makebox(0,0)[r]{\scriptsize Sub-Saharan Africa}}
+\put(76.00,72.00){\color{ink}\rule{33.67pt}{5.00pt}}
+\put(112.67,74.50){\makebox(0,0)[l]{\scriptsize 9.7}}
+\put(76.00,65.00){\color{rust}\rule{66.34pt}{5.00pt}}
+\put(145.34,67.50){\makebox(0,0)[l]{\scriptsize 19.0}}
+\put(71.00,52.00){\makebox(0,0)[r]{\scriptsize Western Europe}}
+\put(76.00,53.00){\color{ink}\rule{31.92pt}{5.00pt}}
+\put(110.92,55.50){\makebox(0,0)[l]{\scriptsize 9.2}}
+\put(76.00,46.00){\color{rust}\rule{5.67pt}{5.00pt}}
+\put(84.67,48.50){\makebox(0,0)[l]{\scriptsize 1.6}}
+\put(71.00,33.00){\makebox(0,0)[r]{\scriptsize Southeast Asia}}
+\put(76.00,34.00){\color{ink}\rule{23.95pt}{5.00pt}}
+\put(102.95,36.50){\makebox(0,0)[l]{\scriptsize 6.9}}
+\put(76.00,27.00){\color{rust}\rule{13.23pt}{5.00pt}}
+\put(92.23,29.50){\makebox(0,0)[l]{\scriptsize 3.8}}
+\put(71.00,14.00){\makebox(0,0)[r]{\scriptsize C. America/Carib.}}
+\put(76.00,15.00){\color{ink}\rule{19.84pt}{5.00pt}}
+\put(98.84,17.50){\makebox(0,0)[l]{\scriptsize 5.7}}
+\put(76.00,8.00){\color{rust}\rule{24.30pt}{5.00pt}}
+\put(103.30,10.50){\makebox(0,0)[l]{\scriptsize 7.0}}
+\put(2.00,145.00){\color{ink}\rule{9.00pt}{5.00pt}}
+\put(15.00,147.50){\makebox(0,0)[l]{\scriptsize Incident share (\%)}}
+\put(119.00,145.00){\color{rust}\rule{9.00pt}{5.00pt}}
+\put(132.00,147.50){\makebox(0,0)[l]{\scriptsize Fatality share (\%)}}
+\end{picture}
+\caption{Shares of all records and all reported deaths for the seven regions with the most incidents. Both bars use global denominators.}\label{fig:share}
+\end{figure}
+
+The comparison can be separated into two factors using (\ref{eq:positive}). A positive death count appears in 62.55\% of known records in sub-Saharan Africa and 36.61\% in South America. Conditional on a positive count, the two averages are 7.86 and 4.55 deaths. Both a larger positive fraction and a larger mean among positive observations contribute to the difference. This calculation describes the observed cases. Different rates of missing outcomes and differences in the years represented limit any interpretation about the underlying populations.
+
+Western Europe supplies another example in Fig.~\ref{fig:share}. It accounts for 16,639 events, close to the count for sub-Saharan Africa, yet contributes 6,694 reported deaths. Of its records with a known death count, 11,938 record zero and 3,789 record a positive number. The resulting proportion of positive observations is 24.09\%. This comparison also spans quite different historical periods of concentration, as the regional matrix demonstrates.
+
+\subsection{How the leading regions changed}
+Figure~\ref{fig:matrix} follows the composition of the archive within each period. Western Europe accounts for 4,694 of the 9,914 incidents recorded during the 1970s. North America contributes another 1,596. Together they represent 63.45\% of the decade's records. The leading pair in the 1980s is South America and Central America and the Caribbean. Their combined 17,188 records represent 55.16\% of that decade.
+
+\begin{figure*}[!tb]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(508,201)
+\put(174.00,193.00){\makebox(0,0)[c]{\footnotesize 1970--79}}
+\put(133.00,180.50){\makebox(0,0)[r]{\footnotesize Middle East \& North Africa}}
+\put(139.00,174.00){\color{ink!25}\rule{71.00pt}{13.00pt}}
+\put(174.00,180.50){\makebox(0,0)[c]{\footnotesize 11.0}}
+\put(133.00,165.50){\makebox(0,0)[r]{\footnotesize South Asia}}
+\put(139.00,159.00){\color{ink!5}\rule{71.00pt}{13.00pt}}
+\put(174.00,165.50){\makebox(0,0)[c]{\footnotesize 0.5}}
+\put(133.00,150.50){\makebox(0,0)[r]{\footnotesize South America}}
+\put(139.00,144.00){\color{ink!24}\rule{71.00pt}{13.00pt}}
+\put(174.00,150.50){\makebox(0,0)[c]{\footnotesize 10.2}}
+\put(133.00,135.50){\makebox(0,0)[r]{\footnotesize Sub-Saharan Africa}}
+\put(139.00,129.00){\color{ink!9}\rule{71.00pt}{13.00pt}}
+\put(174.00,135.50){\makebox(0,0)[c]{\footnotesize 2.4}}
+\put(133.00,120.50){\makebox(0,0)[r]{\footnotesize Western Europe}}
+\put(139.00,114.00){\color{ink!94}\rule{71.00pt}{13.00pt}}
+\put(174.00,120.50){\makebox(0,0)[c]{\footnotesize \color{white}47.3}}
+\put(133.00,105.50){\makebox(0,0)[r]{\footnotesize Southeast Asia}}
+\put(139.00,99.00){\color{ink!8}\rule{71.00pt}{13.00pt}}
+\put(174.00,105.50){\makebox(0,0)[c]{\footnotesize 2.0}}
+\put(133.00,90.50){\makebox(0,0)[r]{\footnotesize Central America \& Caribbean}}
+\put(139.00,84.00){\color{ink!22}\rule{71.00pt}{13.00pt}}
+\put(174.00,90.50){\makebox(0,0)[c]{\footnotesize 9.3}}
+\put(133.00,75.50){\makebox(0,0)[r]{\footnotesize Eastern Europe}}
+\put(139.00,69.00){\color{ink!5}\rule{71.00pt}{13.00pt}}
+\put(174.00,75.50){\makebox(0,0)[c]{\footnotesize 0.3}}
+\put(133.00,60.50){\makebox(0,0)[r]{\footnotesize North America}}
+\put(139.00,54.00){\color{ink!35}\rule{71.00pt}{13.00pt}}
+\put(174.00,60.50){\makebox(0,0)[c]{\footnotesize 16.1}}
+\put(133.00,45.50){\makebox(0,0)[r]{\footnotesize East Asia}}
+\put(139.00,39.00){\color{ink!6}\rule{71.00pt}{13.00pt}}
+\put(174.00,45.50){\makebox(0,0)[c]{\footnotesize 0.8}}
+\put(133.00,30.50){\makebox(0,0)[r]{\footnotesize Central Asia}}
+\put(139.00,24.00){\color{ink!5}\rule{71.00pt}{13.00pt}}
+\put(174.00,30.50){\makebox(0,0)[c]{\footnotesize 0.0}}
+\put(133.00,15.50){\makebox(0,0)[r]{\footnotesize Australasia \& Oceania}}
+\put(139.00,9.00){\color{ink!5}\rule{71.00pt}{13.00pt}}
+\put(174.00,15.50){\makebox(0,0)[c]{\footnotesize 0.2}}
+\put(247.00,193.00){\makebox(0,0)[c]{\footnotesize 1980--89}}
+\put(212.00,174.00){\color{ink!22}\rule{71.00pt}{13.00pt}}
+\put(247.00,180.50){\makebox(0,0)[c]{\footnotesize 9.3}}
+\put(212.00,159.00){\color{ink!22}\rule{71.00pt}{13.00pt}}
+\put(247.00,165.50){\makebox(0,0)[c]{\footnotesize 9.2}}
+\put(212.00,144.00){\color{ink!64}\rule{71.00pt}{13.00pt}}
+\put(247.00,150.50){\makebox(0,0)[c]{\footnotesize \color{white}31.1}}
+\put(212.00,129.00){\color{ink!14}\rule{71.00pt}{13.00pt}}
+\put(247.00,135.50){\makebox(0,0)[c]{\footnotesize 5.1}}
+\put(212.00,114.00){\color{ink!34}\rule{71.00pt}{13.00pt}}
+\put(247.00,120.50){\makebox(0,0)[c]{\footnotesize 15.3}}
+\put(212.00,99.00){\color{ink!11}\rule{71.00pt}{13.00pt}}
+\put(247.00,105.50){\makebox(0,0)[c]{\footnotesize 3.5}}
+\put(212.00,84.00){\color{ink!50}\rule{71.00pt}{13.00pt}}
+\put(247.00,90.50){\makebox(0,0)[c]{\footnotesize 24.0}}
+\put(212.00,69.00){\color{ink!5}\rule{71.00pt}{13.00pt}}
+\put(247.00,75.50){\makebox(0,0)[c]{\footnotesize 0.1}}
+\put(212.00,54.00){\color{ink!8}\rule{71.00pt}{13.00pt}}
+\put(247.00,60.50){\makebox(0,0)[c]{\footnotesize 1.8}}
+\put(212.00,39.00){\color{ink!5}\rule{71.00pt}{13.00pt}}
+\put(247.00,45.50){\makebox(0,0)[c]{\footnotesize 0.4}}
+\put(212.00,24.00){\color{ink!5}\rule{71.00pt}{13.00pt}}
+\put(247.00,30.50){\makebox(0,0)[c]{\footnotesize 0.0}}
+\put(212.00,9.00){\color{ink!5}\rule{71.00pt}{13.00pt}}
+\put(247.00,15.50){\makebox(0,0)[c]{\footnotesize 0.3}}
+\put(320.00,193.00){\makebox(0,0)[c]{\footnotesize 1990--99}}
+\put(285.00,174.00){\color{ink!40}\rule{71.00pt}{13.00pt}}
+\put(320.00,180.50){\makebox(0,0)[c]{\footnotesize 18.9}}
+\put(285.00,159.00){\color{ink!36}\rule{71.00pt}{13.00pt}}
+\put(320.00,165.50){\makebox(0,0)[c]{\footnotesize 16.8}}
+\put(285.00,144.00){\color{ink!43}\rule{71.00pt}{13.00pt}}
+\put(320.00,150.50){\makebox(0,0)[c]{\footnotesize 20.0}}
+\put(285.00,129.00){\color{ink!22}\rule{71.00pt}{13.00pt}}
+\put(320.00,135.50){\makebox(0,0)[c]{\footnotesize 9.3}}
+\put(285.00,114.00){\color{ink!31}\rule{71.00pt}{13.00pt}}
+\put(320.00,120.50){\makebox(0,0)[c]{\footnotesize 13.8}}
+\put(285.00,99.00){\color{ink!15}\rule{71.00pt}{13.00pt}}
+\put(320.00,105.50){\makebox(0,0)[c]{\footnotesize 5.7}}
+\put(285.00,84.00){\color{ink!17}\rule{71.00pt}{13.00pt}}
+\put(320.00,90.50){\makebox(0,0)[c]{\footnotesize 6.4}}
+\put(285.00,69.00){\color{ink!12}\rule{71.00pt}{13.00pt}}
+\put(320.00,75.50){\makebox(0,0)[c]{\footnotesize 3.7}}
+\put(285.00,54.00){\color{ink!9}\rule{71.00pt}{13.00pt}}
+\put(320.00,60.50){\makebox(0,0)[c]{\footnotesize 2.3}}
+\put(285.00,39.00){\color{ink!7}\rule{71.00pt}{13.00pt}}
+\put(320.00,45.50){\makebox(0,0)[c]{\footnotesize 1.4}}
+\put(285.00,24.00){\color{ink!7}\rule{71.00pt}{13.00pt}}
+\put(320.00,30.50){\makebox(0,0)[c]{\footnotesize 1.2}}
+\put(285.00,9.00){\color{ink!5}\rule{71.00pt}{13.00pt}}
+\put(320.00,15.50){\makebox(0,0)[c]{\footnotesize 0.4}}
+\put(393.00,193.00){\makebox(0,0)[c]{\footnotesize 2000--09}}
+\put(358.00,174.00){\color{ink!66}\rule{71.00pt}{13.00pt}}
+\put(393.00,180.50){\makebox(0,0)[c]{\footnotesize \color{white}32.4}}
+\put(358.00,159.00){\color{ink!65}\rule{71.00pt}{13.00pt}}
+\put(393.00,165.50){\makebox(0,0)[c]{\footnotesize \color{white}32.1}}
+\put(358.00,144.00){\color{ink!13}\rule{71.00pt}{13.00pt}}
+\put(393.00,150.50){\makebox(0,0)[c]{\footnotesize 4.6}}
+\put(358.00,129.00){\color{ink!18}\rule{71.00pt}{13.00pt}}
+\put(393.00,135.50){\makebox(0,0)[c]{\footnotesize 6.9}}
+\put(358.00,114.00){\color{ink!15}\rule{71.00pt}{13.00pt}}
+\put(393.00,120.50){\makebox(0,0)[c]{\footnotesize 5.6}}
+\put(358.00,99.00){\color{ink!25}\rule{71.00pt}{13.00pt}}
+\put(393.00,105.50){\makebox(0,0)[c]{\footnotesize 10.8}}
+\put(358.00,84.00){\color{ink!5}\rule{71.00pt}{13.00pt}}
+\put(393.00,90.50){\makebox(0,0)[c]{\footnotesize 0.2}}
+\put(358.00,69.00){\color{ink!15}\rule{71.00pt}{13.00pt}}
+\put(393.00,75.50){\makebox(0,0)[c]{\footnotesize 5.3}}
+\put(358.00,54.00){\color{ink!7}\rule{71.00pt}{13.00pt}}
+\put(393.00,60.50){\makebox(0,0)[c]{\footnotesize 1.1}}
+\put(358.00,39.00){\color{ink!5}\rule{71.00pt}{13.00pt}}
+\put(393.00,45.50){\makebox(0,0)[c]{\footnotesize 0.4}}
+\put(358.00,24.00){\color{ink!6}\rule{71.00pt}{13.00pt}}
+\put(393.00,30.50){\makebox(0,0)[c]{\footnotesize 0.6}}
+\put(358.00,9.00){\color{ink!5}\rule{71.00pt}{13.00pt}}
+\put(393.00,15.50){\makebox(0,0)[c]{\footnotesize 0.1}}
+\put(466.00,193.00){\makebox(0,0)[c]{\footnotesize 2010--17}}
+\put(431.00,174.00){\color{ink!77}\rule{71.00pt}{13.00pt}}
+\put(466.00,180.50){\makebox(0,0)[c]{\footnotesize \color{white}38.0}}
+\put(431.00,159.00){\color{ink!68}\rule{71.00pt}{13.00pt}}
+\put(466.00,165.50){\makebox(0,0)[c]{\footnotesize \color{white}33.6}}
+\put(431.00,144.00){\color{ink!7}\rule{71.00pt}{13.00pt}}
+\put(466.00,150.50){\makebox(0,0)[c]{\footnotesize 1.6}}
+\put(431.00,129.00){\color{ink!29}\rule{71.00pt}{13.00pt}}
+\put(466.00,135.50){\makebox(0,0)[c]{\footnotesize 13.0}}
+\put(431.00,114.00){\color{ink!8}\rule{71.00pt}{13.00pt}}
+\put(466.00,120.50){\makebox(0,0)[c]{\footnotesize 2.1}}
+\put(431.00,99.00){\color{ink!20}\rule{71.00pt}{13.00pt}}
+\put(466.00,105.50){\makebox(0,0)[c]{\footnotesize 7.9}}
+\put(431.00,84.00){\color{ink!5}\rule{71.00pt}{13.00pt}}
+\put(466.00,90.50){\makebox(0,0)[c]{\footnotesize 0.0}}
+\put(431.00,69.00){\color{ink!10}\rule{71.00pt}{13.00pt}}
+\put(466.00,75.50){\makebox(0,0)[c]{\footnotesize 3.1}}
+\put(431.00,54.00){\color{ink!5}\rule{71.00pt}{13.00pt}}
+\put(466.00,60.50){\makebox(0,0)[c]{\footnotesize 0.4}}
+\put(431.00,39.00){\color{ink!5}\rule{71.00pt}{13.00pt}}
+\put(466.00,45.50){\makebox(0,0)[c]{\footnotesize 0.1}}
+\put(431.00,24.00){\color{ink!5}\rule{71.00pt}{13.00pt}}
+\put(466.00,30.50){\makebox(0,0)[c]{\footnotesize 0.1}}
+\put(431.00,9.00){\color{ink!5}\rule{71.00pt}{13.00pt}}
+\put(466.00,15.50){\makebox(0,0)[c]{\footnotesize 0.1}}
+\end{picture}
+\caption{Regional shares of recorded incidents within each period (\%). Darker cells indicate larger shares. Columns sum to 100 before rounding. The 1990s cover nine observed years and the last column covers eight years. A displayed 0.0 may reflect rounding.}\label{fig:matrix}
+\end{figure*}
+
+The 1990s have a different distribution. South America contributes 5,763 incidents and MENA 5,423. South Asia adds 4,840 and Western Europe 3,978. The two largest categories together account for 38.89\%, the lowest two-region share of the five periods. Across the observed years of that decade, even the largest region accounts for only about one fifth of the total.
+
+In 2000--2009 the two largest regional totals are nearly equal. MENA has 8,113 records and South Asia 8,026, a difference of 87. Their combined share is 64.45\%. In the final eight years the corresponding totals reach 32,965 and 29,186. The two regions together contribute 71.59\% of the period total. The result for South Asia also supplies a check on the combined year and region filter used by the dashboard.
+
+There is an important distinction between losing share and losing records. Southeast Asia has 2,707 incidents in the 2000s and 6,855 in 2010--2017. Its share nevertheless falls from 10.8\% to 7.9\%. Rapid growth in other categories changes the denominator enough to lower its relative weight. Western Europe similarly rises from 1,406 to 1,794 records while its share falls from 5.6\% to 2.1\%. These examples show why the absolute counts accompany the composition analysis.
+
+\subsection{Concentration across all regions}
+Table~\ref{tab:coverage} compares the two largest regional shares with the effective number of regions. The effective count is 3.54 in the 1970s, rises to 5.02 in the 1980s and 7.07 in the 1990s, then falls to 4.30 in the 2000s and 3.54 in the final period. The first and last periods have almost identical effective counts despite the change in their leading regions.
+
+\begin{table}[!tb]
+\centering
+\caption{Field availability by period and geographic concentration}\label{tab:coverage}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Period & $M_D$ (\%) & $M_I$ (\%) & Top two (\%) & $1/H$ \\
+\midrule
+1970s & 12.17 & 25.19 & 63.45 & 3.54 \\
+1980s & 14.36 & 16.05 & 55.16 & 5.02 \\
+1990s & 1.61 & 2.90 & 38.89 & 7.07 \\
+2000s & 1.42 & 5.80 & 64.45 & 4.30 \\
+2010--17 & 4.39 & 7.52 & 71.59 & 3.54 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\parbox{\linewidth}{\raggedright\footnotesize $M_D$ and $M_I$ denote the shares of missing death and injury counts. Top two ranks regions separately within each period.}
+\end{table}
+
+The reason is apparent in the full matrix. Western Europe alone accounts for nearly half the incidents in the earliest period. In the latest period, two regions have large shares and a third, sub-Saharan Africa, accounts for roughly 13\%. Different combinations of shares can have the same sum of squares. A concentration measure therefore needs a companion display of the actual distribution.
+
+\begin{figure}[!tb]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(244,137)
+\put(27.00,18.00){\color{grid}\rule{210.00pt}{0.35pt}}
+\put(23.00,18.00){\makebox(0,0)[r]{\scriptsize 0}}
+\put(27.00,43.25){\color{grid}\rule{210.00pt}{0.35pt}}
+\put(23.00,43.25){\makebox(0,0)[r]{\scriptsize 2}}
+\put(27.00,68.50){\color{grid}\rule{210.00pt}{0.35pt}}
+\put(23.00,68.50){\makebox(0,0)[r]{\scriptsize 4}}
+\put(27.00,93.75){\color{grid}\rule{210.00pt}{0.35pt}}
+\put(23.00,93.75){\makebox(0,0)[r]{\scriptsize 6}}
+\put(27.00,119.00){\color{grid}\rule{210.00pt}{0.35pt}}
+\put(23.00,119.00){\makebox(0,0)[r]{\scriptsize 8}}
+\put(28.00,9.00){\makebox(0,0)[c]{\scriptsize 1970}}
+\put(72.20,9.00){\makebox(0,0)[c]{\scriptsize 1980}}
+\put(116.40,9.00){\makebox(0,0)[c]{\scriptsize 1990}}
+\put(160.60,9.00){\makebox(0,0)[c]{\scriptsize 2000}}
+\put(204.80,9.00){\makebox(0,0)[c]{\scriptsize 2010}}
+\put(235.74,9.00){\makebox(0,0)[c]{\scriptsize 2017}}
+\put(27.00,130.00){\makebox(0,0)[l]{\scriptsize Effective regions}}
+\put(128.16,18.00){\color{pale}\rule{3.00pt}{101.00pt}}
+\put(129.66,126.00){\makebox(0,0)[c]{\scriptsize \textcolor{rust}{1993}}}
+\put(27.15,40.35){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(28.00,41.20)(30.21,47.03)(32.42,52.87)}
+\put(31.57,52.02){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(32.42,52.87)(34.63,48.93)(36.84,44.98)}
+\put(35.99,44.13){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(36.84,44.98)(39.05,46.28)(41.26,47.57)}
+\put(40.41,46.72){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(41.26,47.57)(43.47,50.35)(45.68,53.12)}
+\put(44.83,52.27){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(45.68,53.12)(47.89,51.10)(50.10,49.07)}
+\put(49.25,48.22){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(50.10,49.07)(52.31,48.34)(54.52,47.60)}
+\put(53.67,46.75){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(54.52,47.60)(56.73,49.03)(58.94,50.45)}
+\put(58.09,49.60){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(58.94,50.45)(61.15,56.64)(63.36,62.84)}
+\put(62.51,61.99){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(63.36,62.84)(65.57,66.66)(67.78,70.49)}
+\put(66.93,69.64){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(67.78,70.49)(69.99,68.98)(72.20,67.47)}
+\put(71.35,66.62){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(72.20,67.47)(74.41,66.00)(76.62,64.52)}
+\put(75.77,63.67){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(76.62,64.52)(78.83,65.88)(81.04,67.24)}
+\put(80.19,66.39){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(81.04,67.24)(83.25,68.70)(85.46,70.15)}
+\put(84.61,69.30){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(85.46,70.15)(87.67,68.66)(89.88,67.16)}
+\put(89.03,66.31){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(89.88,67.16)(92.09,69.55)(94.30,71.93)}
+\put(93.45,71.08){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(94.30,71.93)(96.51,71.80)(98.72,71.68)}
+\put(97.87,70.83){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(98.72,71.68)(100.93,72.48)(103.14,73.28)}
+\put(102.29,72.43){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(103.14,73.28)(105.35,81.41)(107.56,89.53)}
+\put(106.71,88.68){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(107.56,89.53)(109.77,86.81)(111.98,84.10)}
+\put(111.13,83.25){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(111.98,84.10)(114.19,91.57)(116.40,99.05)}
+\put(115.55,98.20){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(116.40,99.05)(118.61,95.72)(120.82,92.39)}
+\put(119.97,91.54){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(120.82,92.39)(123.03,93.58)(125.24,94.78)}
+\put(124.39,93.93){\color{ink}\rule{1.70pt}{1.70pt}}
+\put(133.23,92.82){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(134.08,93.67)(136.29,89.82)(138.50,85.97)}
+\put(137.65,85.12){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(138.50,85.97)(140.71,96.40)(142.92,106.82)}
+\put(142.07,105.97){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(142.92,106.82)(145.13,106.53)(147.34,106.24)}
+\put(146.49,105.39){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(147.34,106.24)(149.55,103.59)(151.76,100.94)}
+\put(150.91,100.09){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(151.76,100.94)(153.97,103.52)(156.18,106.10)}
+\put(155.33,105.25){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(156.18,106.10)(158.39,108.47)(160.60,110.85)}
+\put(159.75,110.00){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(160.60,110.85)(162.81,109.08)(165.02,107.32)}
+\put(164.17,106.47){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(165.02,107.32)(167.23,100.18)(169.44,93.05)}
+\put(168.59,92.20){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(169.44,93.05)(171.65,91.49)(173.86,89.92)}
+\put(173.01,89.07){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(173.86,89.92)(176.07,75.63)(178.28,61.34)}
+\put(177.43,60.49){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(178.28,61.34)(180.49,60.94)(182.70,60.53)}
+\put(181.85,59.68){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(182.70,60.53)(184.91,59.33)(187.12,58.13)}
+\put(186.27,57.28){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(187.12,58.13)(189.33,59.34)(191.54,60.55)}
+\put(190.69,59.70){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(191.54,60.55)(193.75,63.74)(195.96,66.94)}
+\put(195.11,66.09){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(195.96,66.94)(198.17,65.47)(200.38,64.00)}
+\put(199.53,63.15){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(200.38,64.00)(202.59,63.60)(204.80,63.19)}
+\put(203.95,62.34){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(204.80,63.19)(207.01,61.54)(209.22,59.88)}
+\put(208.37,59.03){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(209.22,59.88)(211.43,59.72)(213.64,59.56)}
+\put(212.79,58.71){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(213.64,59.56)(215.85,59.28)(218.06,59.00)}
+\put(217.21,58.15){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(218.06,59.00)(220.27,60.84)(222.48,62.67)}
+\put(221.63,61.82){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(222.48,62.67)(224.69,62.75)(226.90,62.83)}
+\put(226.05,61.98){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(226.90,62.83)(229.11,61.14)(231.32,59.45)}
+\put(230.47,58.60){\color{ink}\rule{1.70pt}{1.70pt}}
+{\color{ink}\linethickness{1.15pt}\qbezier(231.32,59.45)(233.53,62.83)(235.74,66.21)}
+\put(234.89,65.36){\color{ink}\rule{1.70pt}{1.70pt}}
+\end{picture}
+\caption{Geographic concentration over time. A lower effective number indicates a larger share of incidents in fewer regions.}\label{fig:eff}
+\end{figure}
+
+Annual variation in Fig.~\ref{fig:eff} further distinguishes the timing of concentration from that of frequency. The effective count is about 7.35 in 2000 and 7.07 in 2001. By 2004 it is 3.43. The 2014 incident maximum corresponds to an effective count of 3.54, while 2016 has fewer events and an effective count of 3.28. By 2017 the count rises to 3.82. The final decline in annual incidents coincides with a more even regional distribution than in 2016.
+
+Pooling the entire release gives an effective count of 5.67. That value exceeds the corresponding measure in both the earliest and latest periods. A pooled distribution can look more geographically dispersed when the leading regions differ across time. Treating 5.67 as the distribution of a typical year would ignore this historical turnover.
+
+
+
+\section{Anatomy of the Change After 2014}
+\subsection{Regional contributions to the endpoint decline}
+Nine of the 12 regions record fewer incidents in 2017 than in 2014. Their combined reduction is 6,142. Three regions record increases totaling 139, bringing the net global reduction to 6,003. The distinction between the gross reduction and the net decline matters when attributing shares to particular regions. The calculations below divide by the net decline so that signed contributions sum to 100\%.
+
+\begin{figure}[!tb]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(244,172)
+\put(75.00,151.00){\makebox(0,0)[r]{\scriptsize MENA}}
+\put(87.91,148.00){\color{ink}\rule{101.09pt}{6.00pt}}
+\put(240.00,151.00){\makebox(0,0)[r]{\scriptsize $-$3,159}}
+\put(75.00,138.20){\makebox(0,0)[r]{\scriptsize South Asia}}
+\put(138.82,135.20){\color{ink}\rule{50.18pt}{6.00pt}}
+\put(240.00,138.20){\makebox(0,0)[r]{\scriptsize $-$1,568}}
+\put(75.00,125.40){\makebox(0,0)[r]{\scriptsize Eastern Europe}}
+\put(161.74,122.40){\color{ink}\rule{27.26pt}{6.00pt}}
+\put(240.00,125.40){\makebox(0,0)[r]{\scriptsize $-$852}}
+\put(75.00,112.60){\makebox(0,0)[r]{\scriptsize Sub-Saharan Africa}}
+\put(177.77,109.60){\color{ink}\rule{11.23pt}{6.00pt}}
+\put(240.00,112.60){\makebox(0,0)[r]{\scriptsize $-$351}}
+\put(75.00,99.80){\makebox(0,0)[r]{\scriptsize South America}}
+\put(185.45,96.80){\color{ink}\rule{3.55pt}{6.00pt}}
+\put(240.00,99.80){\makebox(0,0)[r]{\scriptsize $-$111}}
+\put(75.00,87.00){\makebox(0,0)[r]{\scriptsize Southeast Asia}}
+\put(187.02,84.00){\color{ink}\rule{1.98pt}{6.00pt}}
+\put(240.00,87.00){\makebox(0,0)[r]{\scriptsize $-$62}}
+\put(75.00,74.20){\makebox(0,0)[r]{\scriptsize East Asia}}
+\put(187.85,71.20){\color{ink}\rule{1.15pt}{6.00pt}}
+\put(240.00,74.20){\makebox(0,0)[r]{\scriptsize $-$36}}
+\put(75.00,61.40){\makebox(0,0)[r]{\scriptsize Central Asia}}
+\put(188.94,58.40){\color{ink}\rule{0.06pt}{6.00pt}}
+\put(240.00,61.40){\makebox(0,0)[r]{\scriptsize $-$2}}
+\put(75.00,48.60){\makebox(0,0)[r]{\scriptsize C. America/Carib.}}
+\put(188.97,45.60){\color{ink}\rule{0.03pt}{6.00pt}}
+\put(240.00,48.60){\makebox(0,0)[r]{\scriptsize $-$1}}
+\put(75.00,35.80){\makebox(0,0)[r]{\scriptsize Australasia/Oceania}}
+\put(189.00,32.80){\color{rust}\rule{0.10pt}{6.00pt}}
+\put(240.00,35.80){\makebox(0,0)[r]{\scriptsize +3}}
+\put(75.00,23.00){\makebox(0,0)[r]{\scriptsize North America}}
+\put(189.00,20.00){\color{rust}\rule{1.92pt}{6.00pt}}
+\put(240.00,23.00){\makebox(0,0)[r]{\scriptsize +60}}
+\put(75.00,10.20){\makebox(0,0)[r]{\scriptsize Western Europe}}
+\put(189.00,7.20){\color{rust}\rule{2.43pt}{6.00pt}}
+\put(240.00,10.20){\makebox(0,0)[r]{\scriptsize +76}}
+\put(189.00,5.00){\color{black}\rule{0.45pt}{153.00pt}}
+\put(189.00,165.00){\makebox(0,0)[c]{\scriptsize 0}}
+\put(91.00,165.00){\makebox(0,0)[c]{\scriptsize $-$3,000}}
+\put(240.00,165.00){\makebox(0,0)[r]{\scriptsize Change}}
+\end{picture}
+\caption{Net change in annual incidents from 2014 to 2017. Bars to the left denote fewer recorded events. Values give the exact change.}\label{fig:shift}
+\end{figure}
+
+MENA contributes 3,159 fewer records and South Asia 1,568 fewer. Together they account for 4,727 of the 6,003 net reduction, or 78.74\%. Eastern Europe contributes a further reduction of 852, bringing the combined change in the three regions to 5,579. The remainder of the world accounts for a net reduction of 424 incidents. Figure~\ref{fig:shift} shows all signed differences, including small changes that would disappear if only the leading regions were plotted.
+
+The ranking by absolute reduction differs from the ranking by proportional reduction. MENA falls from 6,939 to 3,780 records, a decrease of 45.53\%. South Asia falls from 4,998 to 3,430, a decrease of 31.37\%. Eastern Europe falls from 962 to 110, a decrease of 88.57\%. The largest proportional fall among these three occurs in the region with the smallest starting total. A comparison based solely on percentages would obscure which regions account for most of the worldwide change.
+
+\begin{table}[!tb]
+\centering
+\caption{Regional changes under two time comparisons}\label{tab:delta}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Region & 2014 & 2017 & $\Delta_1$ & $\Delta_3$ \\
+\midrule
+MENA & 6,939 & 3,780 & $-$3,159 & +2,023 \\
+South Asia & 4,998 & 3,430 & $-$1,568 & $-$1,759 \\
+Eastern Europe & 962 & 110 & $-$852 & $-$372 \\
+Sub-Saharan Africa & 2,321 & 1,970 & $-$351 & +1,523 \\
+South America & 283 & 172 & $-$111 & $-$91 \\
+Southeast Asia & 1,082 & 1,020 & $-$62 & +312 \\
+East Asia & 43 & 7 & $-$36 & $-$19 \\
+Central Asia & 9 & 7 & $-$2 & +6 \\
+C. America/Carib. & 5 & 4 & $-$1 & $-$12 \\
+Australasia/Oceania & 9 & 12 & +3 & +26 \\
+North America & 37 & 97 & +60 & +126 \\
+Western Europe & 215 & 291 & +76 & +228 \\
+\midrule All regions & 16,903 & 10,900 & $-$6,003 & +1,991 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\parbox{\linewidth}{\raggedright\footnotesize $\Delta_1$ is 2017 less 2014. $\Delta_3$ compares the sum for 2015--2017 with the sum for 2012--2014. Both are changes in counts.}
+\end{table}
+
+Three increases partly offset the decline. Western Europe adds 76 incidents, North America 60, and Australasia and Oceania three. Their combined increase is equivalent to 2.32\% of the net global reduction. The increase in North America begins from 37 records, so the percentage change is large even though the absolute contribution to the global difference is small.
+
+\subsection{Why the three-year comparison changes direction}
+The earlier window contains 8,522, 12,036, and 16,903 incidents, totaling 37,461. The later window contains 14,965, 13,587, and 10,900, totaling 39,452. The increase of 1,991 incidents corresponds to 5.31\%. Expressed as annual averages, the two windows contain 12,487.0 and 13,150.7 incidents per year. The later period therefore has a higher average even though every one of its annual counts lies below the peak.
+
+One way to see the arithmetic is to pair the first years of the two windows, then the second years, then the last years. The first difference is $14{,}965-8{,}522=6{,}443$. The second is $13{,}587-12{,}036=1{,}551$. The third is the endpoint difference of $-6{,}003$. The first two positive differences outweigh the last negative difference by 1,991. The reversal requires no change to the definition of an event.
+
+Table~\ref{tab:delta} shows where the two comparisons diverge. MENA changes from the largest contributor to the endpoint decline to the largest positive contributor in the window comparison. Its first window contains 13,908 incidents and its second 15,931. Sub-Saharan Africa similarly moves from a reduction of 351 at the endpoints to an increase of 1,523 across windows. Southeast Asia moves from a reduction of 62 to an increase of 312.
+
+South Asia follows a different pattern. Its two windows contain 13,413 and 11,654 incidents, a reduction of 1,759. Eastern Europe also declines in both comparisons. The regions that shared the largest part of the endpoint fall thus diverge when the comparison includes the years leading up to 2014. The pooled result conceals this distinction because the increases in MENA and sub-Saharan Africa exceed the contraction in South Asia.
+
+The windows provide a check on an interpretation of the peak, rather than an estimate of a long-run trend. Moving the boundary by a year would assign different weights to the years of rapid growth and decline. The six annual counts in Table~\ref{tab:year6} expose that dependence directly. They can support a statement about three successive declines after 2014 and a separate statement about a higher three-year total after 2014.
+
+\subsection{Variation within regions}
+The ten most frequent country labels account for 99,852 incidents, or 54.96\% of the archive. The first five account for 72,001. Table~\ref{tab:country} reports the two time comparisons for a set chosen by the full-period ranking. This selection avoids redefining the list separately for each comparison, although it omits some countries with large short-term changes.
+
+\begin{table}[!tb]
+\centering
+\caption{Ten most frequent country labels in the full release}\label{tab:country}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Country & Events & Share (\%) & Deaths & $\Delta_1$ & $\Delta_3$ \\
+\midrule
+Iraq & 24,636 & 13.56 & 78,589 & $-$1,467 & +355 \\
+Pakistan & 14,368 & 7.91 & 23,822 & $-$1,432 & $-$3,194 \\
+Afghanistan & 12,731 & 7.01 & 39,384 & $-$410 & +223 \\
+India & 11,960 & 6.58 & 19,341 & +106 & +710 \\
+Colombia & 8,306 & 4.57 & 14,698 & $-$114 & $-$133 \\
+Philippines & 6,908 & 3.80 & 9,559 & +95 & +548 \\
+Peru & 6,096 & 3.36 & 12,771 & $-$4 & $-$7 \\
+El Salvador & 5,320 & 2.93 & 12,053 & 0 & 0 \\
+United Kingdom & 5,235 & 2.88 & 3,410 & +19 & +46 \\
+Turkey & 4,292 & 2.36 & 6,888 & +87 & +821 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\parbox{\linewidth}{\raggedright\footnotesize Rows follow the full-period incident ranking. Changes use the intervals in Table~\ref{tab:delta}.}
+\end{table}
+
+Iraq and Pakistan account for reductions of 1,467 and 1,432 events at the endpoints. Together they represent 48.29\% of the global decline. The window comparison separates the two cases. Iraq increases from 8,222 to 8,577, while Pakistan decreases from 6,020 to 2,826. The similar endpoint changes therefore arise from annual series with different distributions across the six years.
+
+South Asia provides a useful check on aggregation. Pakistan's reduction of 3,194 between windows exceeds the reduction of 1,759 for the region. The remaining South Asian labels together increase by 1,435. India contributes 710 of that increase, Afghanistan 223, Bangladesh 311, and Nepal 181. A regional decline can thus coexist with an increase in several constituent countries even when the comparison period and counting rule are held fixed.
+
+A different selection effect appears in Eastern Europe. Ukraine falls from 895 recorded incidents in 2014 to 61 in 2017, contributing 834 of the regional decline of 852. It is absent from the ten most frequent country labels for the entire release. A table restricted to the historical leaders would miss this large contribution. The regional accounting includes it because every country enters its assigned region.
+
+These comparisons concern counts in the source categories. Country labels may represent different boundaries over the full observation period. Differences in population size and exposure time also affect how often an incident might be recorded. None of the rankings estimates the probability that an individual living in a particular country experienced an incident.
+
+\section{Reported Fatalities and Injuries}
+\subsection{The typical record and the aggregate total}
+The file supplies a numeric death count for 171,378 incidents. Of these, 88,149 report zero deaths and 83,229 report at least one. The median is zero, the mean is 2.403, and the mean restricted to positive counts is 4.949. The median describes the middle of the recorded distribution. The mean incorporates the large counts that determine much of the overall sum.
+
+\begin{table}[!tb]
+\centering
+\caption{Distribution of fatalities among known records}\label{tab:sev}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Deaths & Records & Share (\%) & Fatalities & Share (\%) \\
+\midrule
+0 & 88,149 & 51.44 & 0 & 0.00 \\
+1 & 36,576 & 21.34 & 36,576 & 8.88 \\
+2--4 & 26,846 & 15.66 & 71,352 & 17.32 \\
+5--9 & 10,626 & 6.20 & 68,303 & 16.58 \\
+10--24 & 6,656 & 3.88 & 96,131 & 23.34 \\
+25--49 & 1,723 & 1.01 & 57,343 & 13.92 \\
+50--99 & 578 & 0.34 & 37,626 & 9.14 \\
+$\geq100$ & 224 & 0.13 & 44,537 & 10.81 \\
+\midrule Total & 171,378 & 100.00 & 411,868 & 100.00 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\parbox{\linewidth}{\raggedright\footnotesize The two shares use records and reported fatalities, respectively. Percentages may differ from 100 in the last decimal due to rounding.}
+\end{table}
+
+Table~\ref{tab:sev} shows how the distribution accumulates. Exactly one death is reported for 36,576 incidents. Another 26,846 records report between two and four deaths. Together those two categories supply 107,928 deaths. Incidents with five to nine deaths contribute another 68,303. In total, the 162,197 records below ten deaths contribute 176,231, well below half the reported total.
+
+The remaining 9,181 records account for 235,637 deaths. They comprise 5.36\% of records with known deaths and 57.21\% of reported deaths. Using every incident in the denominator would yield 5.05\%, but that figure mixes incidents known to be below the threshold with incidents whose position is unavailable. The distribution in Fig.~\ref{fig:tail} conditions on a known death count throughout.
+
+\begin{figure}[!tb]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(244,116)
+\put(46.00,90.00){\makebox(0,0)[r]{\scriptsize 0}}
+\put(51.00,91.00){\color{ink}\rule{141.21pt}{5.00pt}}
+\put(195.21,93.50){\makebox(0,0)[l]{\scriptsize 51.4}}
+\put(51.00,84.00){\color{rust}\rule{0.00pt}{5.00pt}}
+\put(54.00,86.50){\makebox(0,0)[l]{\scriptsize 0.0}}
+\put(46.00,71.00){\makebox(0,0)[r]{\scriptsize 1--4}}
+\put(51.00,72.00){\color{ink}\rule{101.60pt}{5.00pt}}
+\put(155.60,74.50){\makebox(0,0)[l]{\scriptsize 37.0}}
+\put(51.00,65.00){\color{rust}\rule{71.94pt}{5.00pt}}
+\put(125.94,67.50){\makebox(0,0)[l]{\scriptsize 26.2}}
+\put(46.00,52.00){\makebox(0,0)[r]{\scriptsize 5--9}}
+\put(51.00,53.00){\color{ink}\rule{17.02pt}{5.00pt}}
+\put(71.02,55.50){\makebox(0,0)[l]{\scriptsize 6.2}}
+\put(51.00,46.00){\color{rust}\rule{45.53pt}{5.00pt}}
+\put(99.53,48.50){\makebox(0,0)[l]{\scriptsize 16.6}}
+\put(46.00,33.00){\makebox(0,0)[r]{\scriptsize 10--49}}
+\put(51.00,34.00){\color{ink}\rule{13.42pt}{5.00pt}}
+\put(67.42,36.50){\makebox(0,0)[l]{\scriptsize 4.9}}
+\put(51.00,27.00){\color{rust}\rule{102.30pt}{5.00pt}}
+\put(156.30,29.50){\makebox(0,0)[l]{\scriptsize 37.3}}
+\put(46.00,14.00){\makebox(0,0)[r]{\scriptsize 50 or more}}
+\put(51.00,15.00){\color{ink}\rule{1.28pt}{5.00pt}}
+\put(55.28,17.50){\makebox(0,0)[l]{\scriptsize 0.5}}
+\put(51.00,8.00){\color{rust}\rule{54.77pt}{5.00pt}}
+\put(108.77,10.50){\makebox(0,0)[l]{\scriptsize 19.9}}
+\put(2.00,107.00){\color{ink}\rule{9.00pt}{5.00pt}}
+\put(15.00,109.50){\makebox(0,0)[l]{\scriptsize Known records (\%)}}
+\put(119.00,107.00){\color{rust}\rule{9.00pt}{5.00pt}}
+\put(132.00,109.50){\makebox(0,0)[l]{\scriptsize Reported deaths (\%)}}
+\end{picture}
+\caption{Share of records with known fatalities and share of reported deaths by fatality count. A small fraction of events contributes much of the total.}\label{fig:tail}
+\end{figure}
+
+The conclusion also depends on how far into the distribution one looks. At a threshold of 50 deaths, 802 records account for 82,163 deaths, nearly one fifth of the total. At a threshold of 100, 224 records account for 44,537 deaths, or 10.81\%. The 100-death category alone supplies more deaths than all 36,576 single-death events combined. These are empirical shares. They do not establish a particular tail distribution or predict the magnitude of a future event.
+
+\subsection{How severity changed after the peak}
+The drop from 44,490 reported deaths in 2014 to 26,445 in 2017 amounts to 18,045, or 40.56\%. The decrease in reported injuries over the same interval is 16,201, or 39.39\%. Both percentage reductions exceed the 35.51\% decrease in the number of recorded incidents. The relationship between the number of events and the number of deaths can be examined without combining the two casualty fields.
+
+The regional distribution of the decline in deaths differs from that of incidents. Deaths in MENA fall from 20,080 to 10,819 and those in South Asia from 8,358 to 7,664. The combined reduction of 9,955 accounts for 55.17\% of the global decline in recorded deaths. Sub-Saharan Africa contributes 6,639 fewer deaths, from 13,351 to 6,712. This region accounts for 36.79\% of the decline in deaths but only 5.85\% of the decline in incidents.
+
+In 2014, 15,881 incidents have a numeric death count. By 2017 that number falls to 10,285. The proportion with a positive count changes only slightly, from 51.58\% to 51.83\%. Among positive records, however, mean deaths fall from 5.431 to 4.961. A small rise in the fraction with positive outcomes therefore coexists with a decline in average deaths across all known records, from 2.801 to 2.571.
+
+The high-fatality group accounts for a large part of the change. In 2014, 837 records with at least ten deaths contribute 26,473 fatalities. In 2017, 565 such records contribute 14,756. The reduction of 11,717 accounts for 64.93\% of the full decline in reported deaths. The remaining 6,328 comes from the records below ten deaths. This partition counts each observed death once, so its two contributions sum to the exact difference.
+
+The number of high-fatality events alone gives an incomplete account. Between 2014 and 2015 their count rises from 837 to 954 while their reported deaths fall from 26,473 to 22,707. Mean deaths within that group consequently fall from 31.63 to 23.80. A change in the size of the category and a change in the distribution inside it can move in opposite directions.
+
+\subsection{Volume and mean components}
+Applying (\ref{eq:decomp}) to the endpoint comparison assigns a decrease of approximately 15,033 deaths to the smaller number of records with known death counts. The lower mean accounts for the remaining 3,012. About 83.3\% of the decline is associated with fewer contributing records when the two means are weighted symmetrically.
+
+\begin{table}[!tb]
+\centering
+\caption{Accounting for changes in recorded fatalities}\label{tab:decomp}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Comparison & Count term & Mean term & Net change \\
+\midrule
+2014 to 2017 & $-$15,033 & $-$3,012 & $-$18,045 \\
+Three-year windows & +3,422 & +14,487 & +17,909 \\
+2014 to 2017, paired & $-$10,798 & +6,312 & $-$4,486 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\parbox{\linewidth}{\raggedright\footnotesize The count term uses records with known deaths. Terms are rounded to whole fatalities after evaluating the identity.}
+\end{table}
+
+The corresponding calculation for the adjacent windows gives a different allocation. Reported deaths rise from 82,260 to 100,169, an increase of 17,909 or 21.77\%. Records with known deaths rise from 35,880 to 37,254. Mean deaths per known record rise from 2.293 to 2.689. The mean component accounts for about 14,487 of the increase and the count component for 3,422. The larger contribution thus comes from the mean when the comparison covers three years on each side.
+
+The distribution table helps explain this result. Across the earlier window, 1,577 events with at least ten deaths account for 40,958 deaths. Across the later window, 2,343 such events account for 58,182. The increase of 17,224 represents 96.18\% of the increase in all reported deaths. The total for events below ten deaths changes by only 685. The period difference in the mean is therefore closely associated with the contribution from the upper part of the distribution.
+
+The last row of Table~\ref{tab:decomp} repeats the endpoint calculation for records with both casualty fields. On this selection the mean component is positive. The following analysis identifies the observations responsible for that change and explains why requiring a second field can reverse the direction of a mean difference.
+
+\subsection{Patterns across primary incident classifications}
+Table~\ref{tab:type} gives a second view of the relationship between frequency and outcomes. Bombing or explosion is the most frequent primary category, accounting for 88,255 incidents. Armed assault accounts for 42,669. Their combined 130,924 records represent just over 72\% of the release. The corresponding reported death sums are 157,321 and 160,297, respectively. The ordering by incident frequency differs from the ordering by reported deaths.
+
+\begin{table}[!tb]
+\centering
+\caption{Primary incident classifications and reported outcomes}\label{tab:type}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Primary type & Events & Deaths & Injuries & $P$ (\%) \\
+\midrule
+Bombing/explosion & 88,255 & 157,321 & 372,686 & 36.42 \\
+Armed assault & 42,669 & 160,297 & 77,366 & 70.83 \\
+Assassination & 19,312 & 24,920 & 13,887 & 77.49 \\
+Kidnapping & 11,158 & 24,231 & 6,446 & 41.72 \\
+Facility/infrastr. & 10,356 & 3,642 & 3,765 & 5.61 \\
+Unknown & 7,276 & 32,381 & 14,725 & 65.78 \\
+Unarmed assault & 1,015 & 880 & 14,027 & 19.38 \\
+Barricade incident & 991 & 4,478 & 3,966 & 27.51 \\
+Hijacking & 659 & 3,718 & 17,001 & 21.78 \\
+\midrule All types & 181,691 & 411,868 & 523,869 & 48.56 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\parbox{\linewidth}{\raggedright\footnotesize $P$ is the percentage with positive fatalities among records with a known count in each class. Short labels retain the primary GTD categories.}
+\end{table}
+
+Among known records in the first category, 36.42\% report at least one death. Among those in the second, 70.83\% do. The share of positive observations is only one dimension of the distribution. For example, the assassination category has a larger positive share of 77.49\% and a smaller mean of 1.296 deaths per known record. The probability of observing a positive count and the size of a positive count answer different descriptive questions.
+
+The table also exposes information loss in the classification field. There are 7,276 records with unknown primary type, contributing 32,381 reported fatalities. Omitting these records from a type-based summary would remove 7.86\% of the death total. Treating unknown type as an explicit category makes this discrepancy visible and allows the column sums to reconcile.
+
+The categories vary in geographic and historical composition, and some outcomes are much less complete in certain categories. For example, 2,548 of the 11,158 kidnapping records lack a death count. The observed proportions cannot isolate the effect of a classification from differences in context or reporting. The table supports an accounting of the archive and does not estimate a causal relationship between event characteristics and outcomes.
+
+
+
+\section{What Incomplete Records Change}
+\subsection{Joint coverage of deaths and injuries}
+The death field is missing in 10,313 incidents and the injury field in 16,311. These counts overlap. Table~\ref{tab:missing} shows that 9,750 incidents lack both fields. The number missing at least one is therefore $10{,}313+16{,}311-9{,}750=16{,}874$. Of these records, 7,124 still supply a numeric value for one outcome. A rule that removes every incomplete row discards all of that information.
+
+\begin{table}[!tb]
+\centering
+\caption{Joint availability of fatality and injury counts}\label{tab:missing}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Deaths & Injuries & Records & Death sum & Injury sum \\
+\midrule
+Known & Known & 164,817 & 351,274 & 521,618 \\
+Known & Missing & 6,561 & 60,594 & --- \\
+Missing & Known & 563 & --- & 2,251 \\
+Missing & Missing & 9,750 & --- & --- \\
+\midrule Total & All & 181,691 & 411,868 & 523,869 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\parbox{\linewidth}{\raggedright\footnotesize A dash indicates that the category supplies no numeric values for the specified outcome. Zero is a known value.}
+\end{table}
+
+The loss is markedly asymmetric. The 6,561 records with known deaths and missing injuries contribute 60,594 deaths. The 563 records with known injuries and missing deaths contribute 2,251 injuries. Requiring both fields reduces the death sum by 14.71\% and the injury sum by 0.43\%. The same filter therefore affects two measures of human harm very differently.
+
+The difference can be checked directly by summing the rows of Table~\ref{tab:missing}. The paired records contribute 351,274 deaths. Restoring the death-only group brings the total to 411,868. For injuries, the corresponding calculation adds 2,251 to 521,618 to obtain 523,869. These are observed values. Their recovery requires neither estimating the missing companion field nor making an assumption about why the report omitted it.
+
+\subsection{Why removing a small subset changes the mean}
+The death-only group represents just 3.83\% of all records with a numeric death count. Its mean is 9.235 deaths, compared with 2.131 in the paired group. Of its 6,561 records, 5,856 report a positive number and 1,531 report at least ten deaths. The latter group alone contributes 49,280 of the 60,594 recorded deaths excluded by the paired requirement.
+
+A weighted average clarifies the relationship. Let $q$ be the fraction of known death counts lacking injuries. Let $\mu_B$ be the mean among paired observations and $\mu_O$ the mean among those reporting only deaths. The full available mean satisfies
+\begin{equation}
+\mu_D=(1-q)\mu_B+q\mu_O.
+\end{equation}
+Thus the change in the mean when the death-only observations are restored is $q(\mu_O-\mu_B)$. Using the unrounded group means gives an increase of about 0.272 deaths per known incident. Even a small $q$ can matter when the means of the two groups are far apart.
+
+The difference is observable because the outcome of interest is available in both groups. It provides direct evidence that records with a known injury value and those without one have different fatality distributions among cases with known deaths. It cannot establish whether records missing the death count itself have high or low fatalities. That second comparison would require information absent from the file.
+
+\subsection{A change in the year of maximum reported fatalities}
+Table~\ref{tab:pair} and Fig.~\ref{fig:loss} compare annual death totals under the two inclusion rules. The divergence is greatest in 2014 within the final six years. In that year, 884 records supply a death count without an injury count. They contribute 16,668 deaths, or 37.46\% of all reported deaths in 2014. Of those 884 records, 355 report at least ten deaths and together contribute 14,781.
+
+\begin{table}[!tb]
+\centering
+\caption{Reported fatalities retained by a paired-field rule}\label{tab:pair}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Year & All known & Paired & Removed & Loss (\%) \\
+\midrule
+2012 & 15,497 & 13,970 & 1,527 & 9.85 \\
+2013 & 22,273 & 20,007 & 2,266 & 10.17 \\
+2014 & 44,490 & 27,822 & 16,668 & 37.46 \\
+2015 & 38,853 & 28,912 & 9,941 & 25.59 \\
+2016 & 34,871 & 29,403 & 5,468 & 15.68 \\
+2017 & 26,445 & 23,336 & 3,109 & 11.76 \\
+\midrule All years & 411,868 & 351,274 & 60,594 & 14.71 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\parbox{\linewidth}{\raggedright\footnotesize The last row covers all 47 observed years. Loss is the share of reported deaths excluded by requiring a numeric injury count.}
+\end{table}
+
+The corresponding loss in 2016 is 5,468 deaths across 457 records. The year 2014 initially exceeds 2016 by 9,619 deaths. The difference between the exclusions in the two years is $16{,}668-5{,}468=11{,}200$. This difference exceeds the original lead by 1,581. After the restriction, 2016 has 29,403 recorded deaths and 2014 has 27,822. The difference in exclusions accounts exactly for the change in ordering.
+
+\begin{figure}[!tb]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(244,135)
+\put(27.00,109.00){\makebox(0,0)[r]{\scriptsize 2012}}
+\put(32.00,110.00){\color{ink}\rule{57.86pt}{5.00pt}}
+\put(92.86,112.50){\makebox(0,0)[l]{\scriptsize 15,497}}
+\put(32.00,103.00){\color{rust}\rule{52.15pt}{5.00pt}}
+\put(87.15,105.50){\makebox(0,0)[l]{\scriptsize 13,970}}
+\put(27.00,90.00){\makebox(0,0)[r]{\scriptsize 2013}}
+\put(32.00,91.00){\color{ink}\rule{83.15pt}{5.00pt}}
+\put(118.15,93.50){\makebox(0,0)[l]{\scriptsize 22,273}}
+\put(32.00,84.00){\color{rust}\rule{74.69pt}{5.00pt}}
+\put(109.69,86.50){\makebox(0,0)[l]{\scriptsize 20,007}}
+\put(27.00,71.00){\makebox(0,0)[r]{\scriptsize 2014}}
+\put(32.00,72.00){\color{ink}\rule{166.10pt}{5.00pt}}
+\put(201.10,74.50){\makebox(0,0)[l]{\scriptsize 44,490}}
+\put(32.00,65.00){\color{rust}\rule{103.87pt}{5.00pt}}
+\put(138.87,67.50){\makebox(0,0)[l]{\scriptsize 27,822}}
+\put(27.00,52.00){\makebox(0,0)[r]{\scriptsize 2015}}
+\put(32.00,53.00){\color{ink}\rule{145.05pt}{5.00pt}}
+\put(180.05,55.50){\makebox(0,0)[l]{\scriptsize 38,853}}
+\put(32.00,46.00){\color{rust}\rule{107.94pt}{5.00pt}}
+\put(142.94,48.50){\makebox(0,0)[l]{\scriptsize 28,912}}
+\put(27.00,33.00){\makebox(0,0)[r]{\scriptsize 2016}}
+\put(32.00,34.00){\color{ink}\rule{130.19pt}{5.00pt}}
+\put(165.19,36.50){\makebox(0,0)[l]{\scriptsize 34,871}}
+\put(32.00,27.00){\color{rust}\rule{109.77pt}{5.00pt}}
+\put(144.77,29.50){\makebox(0,0)[l]{\scriptsize 29,403}}
+\put(27.00,14.00){\makebox(0,0)[r]{\scriptsize 2017}}
+\put(32.00,15.00){\color{ink}\rule{98.73pt}{5.00pt}}
+\put(133.73,17.50){\makebox(0,0)[l]{\scriptsize 26,445}}
+\put(32.00,8.00){\color{rust}\rule{87.12pt}{5.00pt}}
+\put(122.12,10.50){\makebox(0,0)[l]{\scriptsize 23,336}}
+\put(2.00,126.00){\color{ink}\rule{9.00pt}{5.00pt}}
+\put(15.00,128.50){\makebox(0,0)[l]{\scriptsize All known deaths}}
+\put(119.00,126.00){\color{rust}\rule{9.00pt}{5.00pt}}
+\put(132.00,128.50){\makebox(0,0)[l]{\scriptsize Both fields known}}
+\end{picture}
+\caption{Recorded fatalities under two selection rules. Requiring both fields shifts the highest annual total from 2014 to 2016.}\label{fig:loss}
+\end{figure}
+
+The change is also visible in the means. In the full available series, mean deaths per known incident fall from 2.801 in 2014 to 2.571 in 2017. In the paired series they rise from 1.855 to 2.363. The loss in 2017 is 3,109 reported deaths across 408 records, substantially smaller than the loss in 2014. This difference in exclusions explains why the mean component in Table~\ref{tab:decomp} changes sign.
+
+Requiring both fields can be appropriate for a question about how deaths and injuries vary together within the same incidents. It changes the population for a question about total reported deaths in a year. A figure showing annual fatality totals should therefore state whether a numeric injury count was necessary for inclusion. An apparently minor decision about a second field is sufficient to change which year a reader identifies as the maximum.
+
+\subsection{Differences in regional coverage}
+The losses also vary by region. Sub-Saharan Africa has 1,614 records with a death figure and no injury figure. They contribute 21,805 deaths. MENA has 1,452 such records and 21,652 deaths. The absolute exclusions are similar, but relative to regional death totals the reductions are approximately 27.82\% and 15.73\%, respectively. South Asia loses 7,596 of its 101,319 reported deaths, about 7.50\%.
+
+The regions differ in the prevalence of missing values even before considering the size of the omitted counts. In Central America and the Caribbean, 2,322 of 10,344 incidents lack a numeric death figure. In South Asia, 937 of 44,974 do. The same observed proportion of positive death counts would imply different ranges for the population fraction in these two settings because the shares with unobserved status differ.
+
+Time and geography are intertwined in these comparisons. Central America and the Caribbean contributes 7,490 events during the 1980s, a period in which 4,476 death counts are missing worldwide. South Asia contributes 29,186 events during 2010--2017, a period with 3,812 missing death counts across a much larger number of records. A regional coverage difference pooled over the full file can therefore reflect different calendar compositions. The totals alone cannot assign it to regional reporting practices.
+
+\subsection{How many recorded incidents were fatal?}
+The observed death counts identify 83,229 incidents with one or more deaths. Dividing by the 171,378 records with numeric counts gives 48.56\%. Dividing instead by all 181,691 records gives a lower bound of 45.81\%. If every missing death figure corresponds to a positive count, the upper bound is 51.48\%. The interval includes one half. The available fields alone cannot establish whether a majority of all recorded incidents caused at least one death.
+
+\begin{table}[!tb]
+\centering
+\caption{Possible shares of incidents with a fatality}\label{tab:bounds}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Period & Lower (\%) & Known (\%) & Upper (\%) \\
+\midrule
+\midrule All years & 45.81 & 48.56 & 51.48 \\
+2014 & 48.46 & 51.58 & 54.51 \\
+2017 & 48.91 & 51.83 & 54.55 \\
+2012--2014 & 49.90 & 52.10 & 54.12 \\
+2015--2017 & 50.84 & 53.84 & 56.41 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\parbox{\linewidth}{\raggedright\footnotesize Lower and upper bounds assign every missing fatality field to zero and positive status, respectively. Known restricts the denominator to numeric fields.}
+\end{table}
+
+For 2014 and 2017 the ranges in Table~\ref{tab:bounds} overlap substantially. Although the proportion among known records rises by about a quarter of a percentage point, assigning different outcomes to the unavailable observations can change the ordering. This is an identification limit, independent of how precisely the known percentages are calculated.
+
+The later three-year window supports a stronger statement. Its 20,056 observed fatal incidents already exceed one half of its 39,452 records, yielding a lower bound of 50.84\%. In the earlier window, the 18,693 known positive records fall just short of half of 37,461. A majority in that window is possible but cannot be established without more information. The two intervals overlap, so the results do not establish an increase in the underlying proportion between windows.
+
+The binary bounds exploit the fact that each unknown record can change the count of fatal incidents by at most one. No comparable finite upper bound for the total number of unreported deaths follows from the fields alone. Using the largest observed value as a cap would introduce a new assumption about the missing observations. This study leaves the unreported total unspecified.
+
+\section{Sensitivity to the Definition of an Incident}
+\subsection{Alternative uses of the doubt indicator}
+The doubt indicator is coded 1 in 29,001 records, 0 in 138,905, and $-9$ in 13,784. One row is blank. Excluding only the affirmative flags leaves 152,690 records. Requiring an explicit zero leaves 138,905. The difference between these rules is especially important for full-period comparisons because an unknown flag cannot supply affirmative evidence that a case met a narrower definition.
+
+\begin{table}[!tb]
+\centering
+\caption{Sensitivity to record selection and time comparison}\label{tab:sens}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Selection & $N$ & 2014 & 2017 & $\Delta_1$ & $\Delta_3$ \\
+\midrule
+All records & 181,691 & 16,903 & 10,900 & $-$6,003 & +1,991 \\
+Exclude flag 1 & 152,690 & 13,531 & 8,629 & $-$4,902 & +1,489 \\
+Flag 0 only & 138,905 & 13,531 & 8,629 & $-$4,902 & +1,490 \\
+Both known & 164,817 & 14,997 & 9,877 & $-$5,120 & +1,095 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\parbox{\linewidth}{\raggedright\footnotesize Each row is a separate selection from the full release. The two flag rules refer to \texttt{doubtterr}. Both known requires both casualty fields.}
+\end{table}
+
+Flagged records contribute 102,424 reported deaths and 62,999 reported injuries. Removing them reduces the total from 411,868 to 309,444 deaths and from 523,869 to 460,870 injuries. Among records with a known death count the mean falls from 2.403 to 2.138. The stricter zero-only rule yields 297,858 reported deaths and a mean of 2.254. A narrower population need not have a lower mean, even when its total falls.
+
+This difference reflects the records removed in the second step of the comparison. The $-9$ group contributes 11,586 deaths and has a known-record mean of 0.920. Removing a group with a mean below that of the retained observations raises the overall mean. Treating unknown flags as interchangeable with affirmative doubts would hide the distinction between these two changes in composition.
+
+\subsection{Which conclusions survive selection?}
+Table~\ref{tab:sens} provides two checks across the four populations. First, the incident count reaches its maximum in 2014 in each population, and the 2017 count is lower. Second, the later three-year window contains more records than the earlier window in every selection. The increase ranges from 1,095 among records with both outcomes to 1,991 in the full release. These directions persist even as absolute levels change.
+
+The peak in reported deaths is more sensitive. Both doubt-based restrictions preserve 2014 as the year with the highest death total, at 33,555 in each case. The paired restriction moves the peak to 2016. The reported injury total reaches its maximum in 2015 in all four populations. The three outcomes therefore exhibit different sensitivities to selection even when they come from the same underlying set of identifiers.
+
+The comparisons do not establish which definition best captures every research purpose. Restricting a sample by the doubt indicator addresses uncertainty about whether an event fits a classification. Restricting it by outcome availability addresses whether a calculation has the required fields. The two decisions answer different questions and should be reported independently.
+
+
+\section{Discussion}
+\subsection{What the decline describes}
+The data support a geographically concentrated decline in incident frequency after the 2014 maximum. The three consecutive annual reductions make the result more informative than an isolated comparison between a high and a low year. Nine regions contribute to the fall, but MENA and South Asia alone supply nearly four fifths of it. The breadth of the decline and the concentration of its magnitude are compatible findings.
+
+The adjacent windows change the interpretation of the same years. An account based on the 2014 peak emphasizes contraction. An account based on cumulative exposure to recorded incidents over successive three-year periods emphasizes the comparatively high counts that persisted in 2015 and 2016. Both accounts follow from the six annual observations. A claim that the whole later period experienced fewer incidents would go beyond what those totals show.
+
+This distinction also applies at the regional level. MENA contributes the largest endpoint decline and the largest increase across the windows. South Asia declines in both comparisons. The contrast would be difficult to see from the leading pair's combined share alone. A fixed pair is helpful for accounting for the worldwide decline, while the separate series explain why a common regional narrative would be misleading.
+
+\subsection{What changes when outcomes are counted separately}
+The four most informative annual comparisons concern different parts of the record. Incident frequency and the available death sum reach their maxima in 2014. The injury sum peaks in 2015. The death sum among paired records peaks in 2016. The annual incident peak survives all the tested selection rules because the removal of incomplete records leaves 2014 with the largest number of rows. Its advantage in recorded deaths disappears because those removed rows contain disproportionately many fatalities.
+
+The contrast between the two death series has a practical implication for historical analysis. When injury information is irrelevant to a question about fatalities, requiring it can exclude a large and uneven share of the evidence. Conversely, estimating an incident-level relationship between injuries and deaths demands a clear account of which paired observations enter the analysis. A single cleaned file cannot be assumed to serve both purposes equally well.
+
+The severity distribution helps explain why field selection can have this much influence. The death-only records with at least ten fatalities account for 49,280 reported deaths. That is more than the entire death total in any single year of this release. A small change in the inclusion of high-count records can therefore outweigh much larger changes in the number of records with zero or one death. Reporting the number of rows excluded without their known outcome sums would miss this feature.
+
+\subsection{Relationship to prior evidence}
+The 2017 count reproduces the 10,900 incidents reported by Miller \cite{miller}. That agreement checks the scope of the archive at its endpoint. It is not an independent estimate of real-world incidence, since both calculations draw on the GTD. The contribution of the present analysis is the reconciliation of that endpoint with alternative windows, regional changes, and the different populations used for casualty counts.
+
+Prior research on severity has examined how infrequent, large events shape the distribution of deaths \cite{lethal,extreme}. The threshold analysis here connects that observation to the treatment of missing information. The records removed by a paired-field rule contain a large share of the high-fatality total. Estimating a distribution on the paired subset would therefore begin with a different empirical distribution even before the analyst chose a model.
+
+Research on reporting bias concerns events that become visible to a data collection system \cite{bias2,bias}. The present comparisons address a later question about which measurements survive once an incident enters that system. These stages need different forms of evidence. Restoring a death count from an otherwise incomplete row is possible from the archive itself. Estimating the number of entirely unobserved events would require external evidence or explicit modeling assumptions.
+
+\section{Limitations and Further Research}
+The analysis describes a fixed release ending in 2017. Its results cannot characterize subsequent years, and later releases can revise historical observations. Combining a recent annual count from a revised edition with the earlier totals reported here would confound calendar change with database revision. A useful extension would align event identifiers across two authorized releases and classify differences into additions, removals, and revisions to outcome fields.
+
+The boundaries of the regional categories also constrain the analysis. A broad region can combine countries with opposite trends, as the South Asia comparison illustrates. The effective number of regions depends on how the categories are defined. Dividing a large region into smaller units can raise the effective count even when every incident stays in the same physical location. Comparisons in this study hold the coding scheme fixed. A separate analysis could repeat the concentration calculation at country level after reconciling historical boundaries.
+
+Population denominators would answer a different question about recorded events relative to the number of people living in each area. Such a study would need year-specific population estimates matched to the original country labels. Using a single recent population for the entire 1970--2017 period would give different historical exposures the same denominator. The present results should therefore be used to describe event distributions and reported casualties, without ranking individual risk.
+
+There are further limits to the casualty measures. Numeric counts may reflect partial information, and an absent count cannot be assigned a particular value from the available fields. The binary bounds treat the reported zeros and positives as correctly classified and vary only the blanks. They do not cover coding errors, later corrections, or entirely missing incidents. They also do not quantify longer-term social and economic harm.
+
+Finally, the decomposition is an accounting exercise. It identifies the arithmetic contribution of changes in the number and mean of known observations. It cannot distinguish the influence of policy, conflict intensity, reporting access, or changes in population. A study of those mechanisms would need an independent identification strategy, a specified comparison population, and additional measures chosen for the particular explanation under examination.
+
+\section{Conclusion}
+From 2014 to 2017 the GTD recorded 6,003 fewer incidents, with MENA and South Asia accounting for 4,727 of the decline. The later three-year window nevertheless contained 1,991 more incidents than the earlier window. The annual fall and the increase across windows describe different features of the same historical series.
+
+The distribution of reported deaths explains why changes in event frequency alone cannot summarize the human consequences in these records. Incidents reporting at least ten deaths accounted for 57.21\% of recorded deaths and 64.93\% of the decline in deaths between the endpoints. Most of the endpoint reduction was associated with fewer records reporting a death count, whereas most of the increase across windows was associated with a higher mean.
+
+The most consequential selection decision was whether an injury count was required to report a known death count. That requirement excluded 60,594 recorded deaths and moved the fatality peak from 2014 to 2016. A defensible comparison should state its time window, report how many observations contribute to each outcome, and retain a known casualty figure whenever the research question permits it.
+
+\appendix[Annual Aggregates and Verification]
+Table~\ref{tab:annual} gives the annual components of the analysis. For each observed year, subtracting the missing death count from the incident count recovers $K_D$. Dividing fatal events by $K_D$ recovers the proportion with a positive count. Dividing reported deaths by the same denominator gives the mean. The effective number of regions must be computed from regional shares before rounding and cannot be recovered by averaging the displayed annual values.
+
+\begin{table*}[p]
+\centering
+\caption{Annual incident counts, reported outcomes, coverage, and geographic concentration in the archived release}\label{tab:annual}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.26}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Year & Events & Deaths & Injuries & Missing deaths & Missing injuries & Fatal events & Events with $\geq10$ deaths & $1/H$ \\
+\midrule
+1970 & 651 & 174 & 212 & 42 & 52 & 65 & 2 & 1.84 \\
+1971 & 471 & 173 & 82 & 64 & 145 & 109 & 2 & 2.76 \\
+1972 & 568 & 566 & 409 & 44 & 327 & 322 & 4 & 2.14 \\
+1973 & 473 & 370 & 495 & 49 & 229 & 244 & 2 & 2.34 \\
+1974 & 581 & 539 & 865 & 58 & 229 & 240 & 10 & 2.78 \\
+1975 & 740 & 617 & 617 & 153 & 340 & 270 & 9 & 2.46 \\
+1976 & 923 & 674 & 756 & 109 & 303 & 312 & 10 & 2.34 \\
+1977 & 1,319 & 456 & 518 & 130 & 215 & 248 & 3 & 2.57 \\
+1978 & 1,526 & 1,459 & 1,600 & 153 & 195 & 373 & 16 & 3.55 \\
+1979 & 2,662 & 2,100 & 2,506 & 405 & 462 & 835 & 21 & 4.16 \\
+1980 & 2,662 & 4,400 & 3,645 & 451 & 512 & 1,112 & 95 & 3.92 \\
+1981 & 2,586 & 4,851 & 3,337 & 658 & 703 & 926 & 122 & 3.68 \\
+1982 & 2,544 & 5,136 & 3,342 & 802 & 878 & 827 & 134 & 3.90 \\
+1983 & 2,870 & 9,444 & 4,047 & 896 & 1,041 & 1,008 & 250 & 4.13 \\
+1984 & 3,495 & 10,450 & 5,291 & 690 & 720 & 1,104 & 263 & 3.89 \\
+1985 & 2,915 & 7,094 & 5,130 & 440 & 486 & 940 & 185 & 4.27 \\
+1986 & 2,860 & 4,976 & 5,814 & 379 & 433 & 1,000 & 123 & 4.25 \\
+1987 & 3,183 & 6,482 & 5,775 & 94 & 144 & 1,164 & 158 & 4.38 \\
+1988 & 3,721 & 7,208 & 6,960 & 32 & 49 & 1,636 & 188 & 5.67 \\
+1989 & 4,324 & 8,152 & 5,539 & 34 & 34 & 1,834 & 198 & 5.24 \\
+1990 & 3,887 & 7,148 & 6,128 & 6 & 20 & 1,564 & 170 & 6.42 \\
+1991 & 4,683 & 8,429 & 7,591 & 104 & 96 & 1,660 & 181 & 5.89 \\
+1992 & 5,071 & 9,742 & 9,915 & 23 & 35 & 2,170 & 213 & 6.08 \\
+1993 & --- & --- & --- & --- & --- & --- & --- & --- \\
+1994 & 3,456 & 7,690 & 7,569 & 88 & 119 & 1,443 & 152 & 5.99 \\
+1995 & 3,081 & 6,103 & 14,292 & 5 & 21 & 1,390 & 139 & 5.38 \\
+1996 & 3,058 & 6,966 & 10,795 & 57 & 110 & 1,296 & 150 & 7.04 \\
+1997 & 3,197 & 10,924 & 9,072 & 67 & 181 & 1,590 & 268 & 6.99 \\
+1998 & 934 & 4,688 & 8,183 & 63 & 143 & 450 & 113 & 6.57 \\
+1999 & 1,395 & 3,393 & 5,341 & 50 & 109 & 570 & 90 & 6.98 \\
+2000 & 1,814 & 4,403 & 5,869 & 57 & 160 & 789 & 116 & 7.35 \\
+2001 & 1,906 & 7,729 & 22,774 & 21 & 108 & 902 & 127 & 7.07 \\
+2002 & 1,333 & 4,805 & 7,162 & 12 & 86 & 702 & 111 & 5.94 \\
+2003 & 1,278 & 3,317 & 7,384 & 20 & 103 & 643 & 84 & 5.70 \\
+2004 & 1,166 & 5,743 & 12,022 & 15 & 116 & 744 & 130 & 3.43 \\
+2005 & 2,017 & 6,331 & 12,784 & 18 & 146 & 1,255 & 170 & 3.37 \\
+2006 & 2,758 & 9,380 & 15,550 & 85 & 213 & 1,625 & 251 & 3.18 \\
+2007 & 3,242 & 12,824 & 22,524 & 44 & 249 & 2,028 & 323 & 3.37 \\
+2008 & 4,805 & 9,157 & 18,998 & 65 & 176 & 2,224 & 184 & 3.88 \\
+2009 & 4,721 & 9,273 & 19,138 & 18 & 95 & 2,169 & 186 & 3.64 \\
+2010 & 4,826 & 7,827 & 15,947 & 5 & 29 & 2,169 & 144 & 3.58 \\
+2011 & 5,076 & 8,246 & 14,659 & 28 & 100 & 2,528 & 164 & 3.32 \\
+2012 & 8,522 & 15,497 & 25,445 & 208 & 357 & 4,423 & 324 & 3.29 \\
+2013 & 12,036 & 22,273 & 37,688 & 351 & 582 & 6,078 & 416 & 3.25 \\
+2014 & 16,903 & 44,490 & 41,128 & 1,022 & 1,867 & 8,192 & 837 & 3.54 \\
+2015 & 14,965 & 38,853 & 44,043 & 805 & 1,484 & 7,645 & 954 & 3.55 \\
+2016 & 13,587 & 34,871 & 40,001 & 778 & 1,150 & 7,080 & 824 & 3.28 \\
+2017 & 10,900 & 26,445 & 24,927 & 615 & 959 & 5,331 & 565 & 3.82 \\
+\midrule Total & 181,691 & 411,868 & 523,869 & 10,313 & 16,311 & 83,229 & 9,181 & 5.67 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\parbox{\linewidth}{\raggedright\footnotesize The two missing-value columns count incidents with no reported figure for that outcome. Fatal events have a positive reported death count. The final column is the effective number of regions, computed from incident shares separately for each year and again for the pooled file. Dashes denote unavailable incident data.}
+\end{table*}
+
+For example, the 2017 row yields $10{,}900-615=10{,}285$ records with a death count. Of these, 5,331 report a positive value, giving 51.83\%. Dividing 26,445 deaths by 10,285 gives 2.571 deaths per known record. The missing-year row has no numeric contribution to any sum or denominator.
+
+A second check uses the annual sums to reconstruct the comparison of adjacent windows. Adding 2012 through 2014 gives 37,461 incidents with 1,581 missing death counts. Adding 2015 through 2017 gives 39,452 incidents with 2,198 missing death counts. Subtracting each missing count from its window total gives the denominators for the second row of Table~\ref{tab:decomp}. This calculation uses the same records for each year's incident total regardless of the availability of injury information.
+
+Several internal checks do not require the original incident file. The sum of annual events must equal the sum of regional events in Table~\ref{tab:regions} and the sum of the primary classifications in Table~\ref{tab:type}. The number of fatal events plus the number of zero-death records in Table~\ref{tab:sev} must equal the number of events less the missing death counts. The annual table cannot reconstruct which records lack both measures. That check requires the joint counts in Table~\ref{tab:missing}.
+
+\section*{Data Availability}
+The study uses the July 2018 release of the GTD from START at the University of Maryland \cite{release}. The original file is \nolinkurl{globalterrorismdb_0718dist.csv}. The provider's terms govern access. The tables give aggregate results and the source file is not redistributed. The accompanying manuscript source includes all figures, tables, and references.
+
+\section*{Acknowledgment}
+OpenAI ChatGPT (Codex) assisted with drafting and revising all sections, writing the analysis and verification scripts, and preparing the figures and \LaTeX{} source. The reported aggregates were calculated from the supplied GTD file and cross-checked with a separate implementation.
+
+
+\clearpage
+\IEEEtriggeratref{18}
+
+\begin{thebibliography}{99}
+\bibitem{release} National Consortium for the Study of Terrorism and Responses to Terrorism (START), \emph{Global Terrorism Database, 1970--2017}, July 2018 distribution, University of Maryland, College Park, MD, USA, 2018. \href{https://www.start.umd.edu/data-tools/GTD}{Dataset information}.
+
+\bibitem{miller} E. Miller, \emph{Global Terrorism in 2017}, START, University of Maryland, College Park, MD, USA, Aug. 2018. \href{https://www.start.umd.edu/publication/global-terrorism-2017}{Background report}.
+
+\bibitem{intro} G. LaFree and L. Dugan, ``Introducing the Global Terrorism Database,'' \emph{Terrorism and Political Violence}, vol. 19, no. 2, pp. 181--204, 2007. \href{https://doi.org/10.1080/09546550701246817}{doi: \nolinkurl{10.1080/09546550701246817}}.
+
+\bibitem{book} START, \emph{Global Terrorism Database Codebook: Inclusion Criteria and Variables}, University of Maryland, Aug. 2021, pp. 4--5, 48--50. \href{https://www.start.umd.edu/sites/default/files/2024-10/Codebook.pdf}{Codebook}.
+
+\bibitem{faq} START, \emph{Global Terrorism Database: Frequently Asked Questions}, University of Maryland. \href{https://www.start.umd.edu/gtd-faqs}{Data coverage and historical records}.
+
+\bibitem{jensen} M. Jensen, \emph{The Benefits and Drawbacks of Methodological Advancements in Data Collection and Coding: Insights from the Global Terrorism Database (GTD)}, START, University of Maryland, Nov. 2013. \href{https://www.start.umd.edu/news/discussion-point-benefits-and-drawbacks-methodological-advancements-data-collection-and-coding}{Discussion paper}.
+
+\bibitem{geo} G. LaFree, ``The Evolution of Terrorism Event Databases,'' in \emph{The Oxford Handbook of Terrorism}, pp. 50--68, 2019. \href{https://doi.org/10.1093/oxfordhb/9780198732914.013.3}{doi: \nolinkurl{10.1093/oxfordhb/9780198732914.013.3}}.
+
+\bibitem{dom} W. Enders, T. Sandler, and K. Gaibulloev, ``Domestic versus transnational terrorism: Data, decomposition, and dynamics,'' \emph{Journal of Peace Research}, vol. 48, no. 3, pp. 319--337, 2011. \href{https://doi.org/10.1177/0022343311398926}{doi: \nolinkurl{10.1177/0022343311398926}}.
+
+\bibitem{def} J. K. Young and M. G. Findley, ``Promise and Pitfalls of Terrorism Research,'' \emph{International Studies Review}, vol. 13, no. 3, pp. 411--431, 2011. \href{https://doi.org/10.1111/j.1468-2486.2011.01015.x}{doi: \nolinkurl{10.1111/j.1468-2486.2011.01015.x}}.
+
+\bibitem{method} R. Levin and V. Asal, ``Do Different Definitions of Terrorism Alter Its Causal Story?'' in \emph{Constructions of Terrorism}, pp. 151--162, 2019. \href{https://doi.org/10.1525/9780520967397-013}{doi: \nolinkurl{10.1525/9780520967397-013}}.
+
+\bibitem{war} M. G. Findley and J. K. Young, ``Terrorism and Civil War: A Spatial and Temporal Approach to a Conceptual Problem,'' \emph{Perspectives on Politics}, vol. 10, no. 2, pp. 285--305, 2012. \href{https://doi.org/10.1017/s1537592712000679}{doi: \nolinkurl{10.1017/s1537592712000679}}.
+
+\bibitem{civil} J. A. Stanton, ``Terrorism in the Context of Civil War,'' \emph{The Journal of Politics}, vol. 75, no. 4, pp. 1009--1022, 2013. \href{https://doi.org/10.1017/s0022381613000984}{doi: \nolinkurl{10.1017/s0022381613000984}}.
+
+\bibitem{bias2} K. Drakos and A. Gofas, ``The Devil You Know but Are Afraid to Face: Underreporting Bias and Its Distorting Effects on the Study of Terrorism,'' \emph{Journal of Conflict Resolution}, vol. 50, no. 5, pp. 714--735, 2006. \href{https://doi.org/10.1177/0022002706291051}{doi: \nolinkurl{10.1177/0022002706291051}}.
+
+\bibitem{bias} K. Drakos and A. Gofas, ``Evidence for the Existence of Under-Reporting Bias in Observed Terrorist Activity: The Message in Press Freedom Status Transitions,'' \emph{Democracy and Security}, vol. 3, no. 2, pp. 139--155, 2007. \href{https://doi.org/10.1080/17419160701274798}{doi: \nolinkurl{10.1080/17419160701274798}}.
+
+\bibitem{gmt} D. Rohner and B. S. Frey, ``Blood and ink! The common-interest-game between terrorists and the media,'' \emph{Public Choice}, vol. 133, no. 1-2, pp. 129--145, 2007. \href{https://doi.org/10.1007/s11127-007-9182-9}{doi: \nolinkurl{10.1007/s11127-007-9182-9}}.
+
+\bibitem{media} M. Jetter, ``The effect of media attention on terrorism,'' \emph{Journal of Public Economics}, vol. 153, pp. 32--48, 2017. \href{https://doi.org/10.1016/j.jpubeco.2017.07.008}{doi: \nolinkurl{10.1016/j.jpubeco.2017.07.008}}.
+
+\bibitem{trends} W. Enders, G. F. Parise, and T. Sandler, ``A time-series analysis of transnational terrorism: Trends and cycles,'' \emph{Defence Economics}, vol. 3, no. 4, pp. 305--320, 1992. \href{https://doi.org/10.1080/10430719208404739}{doi: \nolinkurl{10.1080/10430719208404739}}.
+
+\bibitem{econ} K. Gaibulloev and T. Sandler, ``What We Have Learned about Terrorism since 9/11,'' \emph{Journal of Economic Literature}, vol. 57, no. 2, pp. 275--328, 2019. \href{https://doi.org/10.1257/jel.20181444}{doi: \nolinkurl{10.1257/jel.20181444}}.
+
+\bibitem{space} A. Braithwaite and Q. Li, ``Transnational Terrorism Hot Spots: Identification and Impact Evaluation,'' \emph{Conflict Management and Peace Science}, vol. 24, no. 4, pp. 281--296, 2007. \href{https://doi.org/10.1080/07388940701643623}{doi: \nolinkurl{10.1080/07388940701643623}}.
+
+\bibitem{geo2} G. White, M. D. Porter, and L. Mazerolle, ``Terrorism Risk, Resilience and Volatility: A Comparison of Terrorism Patterns in Three Southeast Asian Countries,'' \emph{Journal of Quantitative Criminology}, vol. 29, no. 2, pp. 295--320, 2013. \href{https://doi.org/10.1007/s10940-012-9181-y}{doi: \nolinkurl{10.1007/s10940-012-9181-y}}.
+
+\bibitem{lethal} A. Clauset, M. Young, and K. S. Gleditsch, ``On the Frequency of Severe Terrorist Events,'' \emph{Journal of Conflict Resolution}, vol. 51, no. 1, pp. 58--87, 2007. \href{https://doi.org/10.1177/0022002706296157}{doi: \nolinkurl{10.1177/0022002706296157}}.
+
+\bibitem{extreme} A. Clauset and R. Woodard, ``Estimating the historical and future probabilities of large terrorist events,'' \emph{The Annals of Applied Statistics}, vol. 7, no. 4, pp. 1838--1865, 2013. \href{https://doi.org/10.1214/12-aoas614}{doi: \nolinkurl{10.1214/12-aoas614}}.
+
+\bibitem{groups} V. Asal and R. K. Rethemeyer, ``The Nature of the Beast: Organizational Structures and the Lethality of Terrorist Attacks,'' \emph{The Journal of Politics}, vol. 70, no. 2, pp. 437--449, 2008. \href{https://doi.org/10.1017/s0022381608080419}{doi: \nolinkurl{10.1017/s0022381608080419}}.
+
+\bibitem{missing} D. B. Rubin, ``Inference and missing data,'' \emph{Biometrika}, vol. 63, no. 3, pp. 581--592, 1976. \href{https://doi.org/10.1093/biomet/63.3.581}{doi: \nolinkurl{10.1093/biomet/63.3.581}}.
+
+\bibitem{miss3} J. L. Schafer and J. W. Graham, ``Missing data: Our view of the state of the art,'' \emph{Psychological Methods}, vol. 7, no. 2, pp. 147--177, 2002. \href{https://doi.org/10.1037/1082-989x.7.2.147}{doi: \nolinkurl{10.1037/1082-989x.7.2.147}}.
+
+\bibitem{missing2} J. A. C. Sterne \emph{et al.}, ``Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls,'' \emph{BMJ}, vol. 338, Art. no. b2393, 2009. \href{https://doi.org/10.1136/bmj.b2393}{doi: \nolinkurl{10.1136/bmj.b2393}}.
+
+\bibitem{stats} I. Lundberg, R. Johnson, and B. M. Stewart, ``What Is Your Estimand? Defining the Target Quantity Connects Statistical Evidence to Theory,'' \emph{American Sociological Review}, vol. 86, no. 3, pp. 532--565, 2021. \href{https://doi.org/10.1177/00031224211004187}{doi: \nolinkurl{10.1177/00031224211004187}}.
+
+\bibitem{manski} C. F. Manski, \emph{Partial Identification of Probability Distributions}. New York, NY, USA: Springer, 2003. \href{https://doi.org/10.1007/b97478}{doi: 10.1007/b97478}.
+
+\bibitem{div} M. O. Hill, ``Diversity and Evenness: A Unifying Notation and Its Consequences,'' \emph{Ecology}, vol. 54, no. 2, pp. 427--432, 1973. \href{https://doi.org/10.2307/1934352}{doi: \nolinkurl{10.2307/1934352}}.
+
+\bibitem{div2} L. Jost, ``Entropy and diversity,'' \emph{Oikos}, vol. 113, no. 2, pp. 363--375, 2006. \href{https://doi.org/10.1111/j.2006.0030-1299.14714.x}{doi: \nolinkurl{10.1111/j.2006.0030-1299.14714.x}}.
+
+\bibitem{dec} E. M. Kitagawa, ``Components of a Difference Between Two Rates,'' \emph{Journal of the American Statistical Association}, vol. 50, no. 272, pp. 1168--1194, 1955. \href{https://doi.org/10.1080/01621459.1955.10501299}{doi: \nolinkurl{10.1080/01621459.1955.10501299}}.
+
+\bibitem{repro} G. K. Sandve, A. Nekrutenko, J. Taylor, and E. Hovig, ``Ten Simple Rules for Reproducible Computational Research,'' \emph{PLoS Computational Biology}, vol. 9, no. 10, Art. no. e1003285, 2013. \href{https://doi.org/10.1371/journal.pcbi.1003285}{doi: \nolinkurl{10.1371/journal.pcbi.1003285}}.
+
+\bibitem{graphic} W. S. Cleveland and R. McGill, ``Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods,'' \emph{Journal of the American Statistical Association}, vol. 79, no. 387, pp. 531--554, 1984. \href{https://doi.org/10.1080/01621459.1984.10478080}{doi: \nolinkurl{10.1080/01621459.1984.10478080}}.
+
+\bibitem{graph2} H. Song and D. A. Szafir, ``Where's My Data? Evaluating Visualizations with Missing Data,'' \emph{IEEE Transactions on Visualization and Computer Graphics}, vol. 25, no. 1, pp. 914--924, 2019. \href{https://doi.org/10.1109/tvcg.2018.2864914}{doi: \nolinkurl{10.1109/tvcg.2018.2864914}}.
+\end{thebibliography}
+\end{document}

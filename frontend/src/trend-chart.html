@@ -1,0 +1,58 @@
+<div class="chart" aria-hidden="true">
+  <div class="chart-y">
+    @for (tick of scale().ticks; track tick) {
+      <span>{{ tick | number }}</span>
+    }
+  </div>
+  <div class="chart-plot">
+    <div class="chart-guides">
+      @for (tick of scale().ticks; track tick) {
+        <span></span>
+      }
+    </div>
+    <div class="chart-bars">
+      @for (point of trend(); track point.year) {
+        <div
+          class="chart-bar-slot"
+          [class.missing-year]="point.incidents === null"
+          [attr.title]="point.year + ' \u00b7 ' + (point.incidents === null ? 'No data' : (point.incidents | number) + ' incidents')"
+        >
+          @if (point.incidents !== null) {
+            <span class="chart-bar" [style.height.%]="point.incidents / scale().max * 100"></span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+  <div class="chart-x">
+    @for (label of yearLabels(); track label.year) {
+      <span
+        [class.secondary-tick]="label.secondary"
+        [class.first-tick]="label.position === 0"
+        [class.last-tick]="label.position === 100"
+        [style.left.%]="label.position"
+      >{{ label.year }}</span>
+    }
+  </div>
+</div>
+
+<div class="chart-caption">
+  @if (gapYears().length) {
+    <p><span class="gap-key" aria-hidden="true"></span>No data for {{ gapYears().join(', ') }}</p>
+  }
+  <details>
+    <summary>View annual counts</summary>
+    <table class="chart-table">
+      <caption>Recorded incidents by year for the selected filters</caption>
+      <thead><tr><th scope="col">Year</th><th scope="col">Incidents</th></tr></thead>
+      <tbody>
+        @for (point of trend(); track point.year) {
+          <tr>
+            <th scope="row">{{ point.year }}</th>
+            <td>{{ point.incidents === null ? 'No data' : (point.incidents | number) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </details>
+</div>
