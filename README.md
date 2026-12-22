@@ -28,6 +28,8 @@ We retained 58,520 events with a known group recorded at least 500 times. We tra
 
 Macro precision was 94.37%, macro recall 91.97%, macro F1 92.87% and majority accuracy 12.78%. Requiring both fields reduced accuracy by 0.26 percentage points while removing 14.71% of reported deaths from the wider archive. The test measures agreement with historical labels. Different temporal, geographic and class distributions may explain the gap. It cannot establish responsibility or forecast future events.
 
+The licensed incident file is 162.8 MB. The [historical sample](dataset/historical_sample.csv) contains actual annual aggregates for 2012–2017, selected from the full historical series. Run **python dataset/verify_public.py** to check those rows, the reporting gap and the holdout scores offline. The eight fictional records used to exercise the app are separate. Refit the forest only on an authorized July 2018 release.
+
 [Field dictionary and preprocessing](dataset/README.md) · [Annual aggregate data](dataset/annual.json) · [Holdout results](dataset/holdout.json)
 
 ![Historical model and coverage results served through PHP](docs/evidence/model.png)
@@ -129,7 +131,7 @@ For a **licensed historical** stack, run python tests/verify_release.py instead.
 - [Angular CI](.github/workflows/frontend-ci.yml) runs for frontend changes. Clean dependency install, TypeScript checks, unit tests and a production build.
 - [Full stack E2E](.github/workflows/integration-e2e.yml) starts all services, exercises Python tests, checks session and account isolation, and runs a Chromium user journey. The release eligibility job requires successful integration. It does not deploy to AWS.
 
-Development uses feature branches, develop and main. The two path filters isolate service-specific failures. The integration job tests all three tiers and its dependent deployment gate cannot run after a failed assertion. The verified revision is deployed manually over SSH after the gate passes.
+Development uses feature branches, develop and main. The two path filters isolate service-specific failures. The integration job tests all three tiers and its dependent deployment gate cannot run after a failed assertion. The EC2 [publisher](deploy/ec2/publish.sh) calls a [release verifier](deploy/ec2/verify_gate.py) before building or starting any containers. It checks the latest push run for the exact main commit, requires both jobs to have passed and matches the source files to the GitHub tree. Missing results, API failure or changed files stop the manual release. The tests cover these rejection paths.
 
 The following captures show the official GitHub CLI output for the same main revision, 265c8f6. Each title links to the hosted log. The terminal text is also archived for accessibility.
 

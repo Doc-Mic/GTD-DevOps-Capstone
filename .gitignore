@@ -4,6 +4,7 @@
 *.csv
 *.csv.gz
 !dataset/sample.csv
+!dataset/historical_sample.csv
 !ml-service/tests/fixtures/synthetic.csv
 *.joblib
 *.pkl

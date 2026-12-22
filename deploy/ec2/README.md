@@ -4,7 +4,7 @@ This is a disposable teaching environment for the historical study. Use a new Ub
 
 ## Before launch
 
-1. Confirm the combined GitHub Actions job succeeded for the exact source revision. The December release used [this integration run](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/50990204835). AWS credentials are not stored in GitHub.
+1. Use a clean archive of the current main branch. The first step in publish.sh checks the public GitHub API for the latest main push on that exact commit. It requires successful integration and deployment-gate jobs, then compares every deployed source file against the Git tree. The check blocks offline, pending, failed, skipped, stale and locally modified releases before any build or provisioning changes by the publisher. No token is needed. To check without changing the running services, run sudo /usr/bin/python3 -IB /opt/gtd/deploy/ec2/verify_gate.py from the host. Use a fresh extraction directory for each release to avoid stale files. The December release used [this integration run](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/50990204835). AWS credentials are not stored in GitHub.
 2. Verify the selected AWS plan, available credits and expiry in Billing. For a credits-only demonstration, proceed only with an active Free account plan, sufficient credits and a deadline before the plan ends. Check the [AWS plan rules](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html). A budget alert alone does not cap charges.
 3. Generate an ED25519 key with OpenSSH. Protect the private key locally and import only the public half into EC2. In eu-north-1 choose a default public subnet and an Ubuntu Server 24.04 LTS x86-64 image from Canonical. Resolve it through the public SSM parameter /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id.
 4. Use one eligible t3.small with standard CPU credits, an encrypted 20 GiB gp3 root disk set to delete on termination, an automatically assigned public IPv4, IMDSv2 required and hop limit 1. The security group permits TCP 22 from the administrator’s current IPv4 /32 only and TCP 80 and 443 from 0.0.0.0/0. Do not expose 8080, 5000, SQLite or the Docker socket. No inbound IPv6 rules are needed.
@@ -28,7 +28,8 @@ Use an authorized GTD copy. The reduced CSV is still licensed. Transfer it direc
 umask 077
 # Set PRIVATE, GTD_CSV, KEY and IP to the private directory, dataset path, local key and public address.
 python deploy/ec2/prepare_data.py "$GTD_CSV" "$PRIVATE/events.csv.gz"
-git archive HEAD --format=tar.gz --output="$PRIVATE/app.tar.gz" backend-php frontend ml-service ansible tests deploy compose.yaml compose.ec2.yaml
+git fetch origin main
+git archive origin/main --format=tar.gz --output="$PRIVATE/app.tar.gz" backend-php frontend ml-service ansible tests deploy compose.yaml compose.ec2.yaml
 scp -i "$KEY" "$PRIVATE/app.tar.gz" "$PRIVATE/events.csv.gz" "ubuntu@$IP:"
 ssh -i "$KEY" "ubuntu@$IP"
 ~~~

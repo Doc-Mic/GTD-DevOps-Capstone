@@ -1,5 +1,15 @@
 # Data contract
 
+## Historical dataset and public sample
+
+The original July 2018 incident file is 162,812,896 bytes (162.8 MB). The public research dataset is [annual.json](annual.json), derived from all 181,691 incidents. [historical_sample.csv](historical_sample.csv) is a six-row subset of the **annual** dataset, covering 2012 through 2017. It includes three years ending at the 2014 incident peak and the three following years. The sample is real aggregate data. It contains no incident rows, identifiers, group assignments or coordinates.
+
+The year column identifies the observed calendar year. The remaining columns use the annual data dictionary below. Run **python dataset/verify_public.py** from the repository root with standard Python 3.11+ to check every sample cell, the 1993 gap, the two fatality peaks, the totals and the published holdout accuracies. No account, downloads or trained model are needed for this check. It checks reported results and cannot retrain the classifier.
+
+Under the [START access terms](https://www.start.umd.edu/gtd-download), obtain an authorized copy for row-level replication. Use the scripts below to regenerate the summaries, then run **python dataset/export_sample.py** to extract the same six annual records. The [fictional fixture](sample.csv) is only for testing the application. It has the event schema needed for training, so do not mount the annual sample as the model input.
+
+## Application fixture
+
 The default sample contains eight fictional records, two regions, and gaps in 2001 and 2003. It is for functional tests, not historical estimates. The Python unit tests use their own four-row fixture.
 
 | Field | Meaning |

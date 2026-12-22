@@ -2,6 +2,8 @@
 # Run as root in /opt/gtd on a dedicated instance with an active expiry timer.
 set -euo pipefail
 cd /opt/gtd
+# Refuse stale, failed, incomplete or locally modified releases before any changes.
+/usr/bin/python3 -IB deploy/ec2/verify_gate.py
 export PATH="/opt/gtd-tools/bin:$PATH"
 test -f /var/lib/gtd-ready
 systemctl is-active --quiet gtd-expiry.timer
