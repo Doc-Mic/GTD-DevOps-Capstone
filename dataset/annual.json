@@ -1,0 +1,426 @@
+{
+  "1970": {
+    "incidents": 651,
+    "deaths": 174,
+    "injuries": "212",
+    "missingDeaths": 42,
+    "missingInjuries": 52,
+    "pairedIncidents": 598,
+    "pairedDeaths": 155
+  },
+  "1971": {
+    "incidents": 471,
+    "deaths": 173,
+    "injuries": "82",
+    "missingDeaths": 64,
+    "missingInjuries": 145,
+    "pairedIncidents": 326,
+    "pairedDeaths": 37
+  },
+  "1972": {
+    "incidents": 568,
+    "deaths": 566,
+    "injuries": "409",
+    "missingDeaths": 44,
+    "missingInjuries": 327,
+    "pairedIncidents": 241,
+    "pairedDeaths": 193
+  },
+  "1973": {
+    "incidents": 473,
+    "deaths": 370,
+    "injuries": "495",
+    "missingDeaths": 49,
+    "missingInjuries": 229,
+    "pairedIncidents": 244,
+    "pairedDeaths": 126
+  },
+  "1974": {
+    "incidents": 581,
+    "deaths": 539,
+    "injuries": "865",
+    "missingDeaths": 58,
+    "missingInjuries": 229,
+    "pairedIncidents": 347,
+    "pairedDeaths": 270
+  },
+  "1975": {
+    "incidents": 740,
+    "deaths": 617,
+    "injuries": "617",
+    "missingDeaths": 153,
+    "missingInjuries": 340,
+    "pairedIncidents": 395,
+    "pairedDeaths": 206
+  },
+  "1976": {
+    "incidents": 923,
+    "deaths": 674,
+    "injuries": "756",
+    "missingDeaths": 109,
+    "missingInjuries": 303,
+    "pairedIncidents": 618,
+    "pairedDeaths": 406
+  },
+  "1977": {
+    "incidents": 1319,
+    "deaths": 456,
+    "injuries": "518",
+    "missingDeaths": 130,
+    "missingInjuries": 215,
+    "pairedIncidents": 1100,
+    "pairedDeaths": 360
+  },
+  "1978": {
+    "incidents": 1526,
+    "deaths": 1459,
+    "injuries": "1600",
+    "missingDeaths": 153,
+    "missingInjuries": 195,
+    "pairedIncidents": 1297,
+    "pairedDeaths": 1169
+  },
+  "1979": {
+    "incidents": 2662,
+    "deaths": 2100,
+    "injuries": "2506",
+    "missingDeaths": 405,
+    "missingInjuries": 462,
+    "pairedIncidents": 2198,
+    "pairedDeaths": 1905
+  },
+  "1980": {
+    "incidents": 2662,
+    "deaths": 4400,
+    "injuries": "3645",
+    "missingDeaths": 451,
+    "missingInjuries": 512,
+    "pairedIncidents": 2121,
+    "pairedDeaths": 3952
+  },
+  "1981": {
+    "incidents": 2586,
+    "deaths": 4851,
+    "injuries": "3337",
+    "missingDeaths": 658,
+    "missingInjuries": 703,
+    "pairedIncidents": 1879,
+    "pairedDeaths": 4775
+  },
+  "1982": {
+    "incidents": 2544,
+    "deaths": 5136,
+    "injuries": "3342",
+    "missingDeaths": 802,
+    "missingInjuries": 878,
+    "pairedIncidents": 1655,
+    "pairedDeaths": 4200
+  },
+  "1983": {
+    "incidents": 2870,
+    "deaths": 9444,
+    "injuries": "4047",
+    "missingDeaths": 896,
+    "missingInjuries": 1041,
+    "pairedIncidents": 1806,
+    "pairedDeaths": 7310
+  },
+  "1984": {
+    "incidents": 3495,
+    "deaths": 10450,
+    "injuries": "5291",
+    "missingDeaths": 690,
+    "missingInjuries": 720,
+    "pairedIncidents": 2769,
+    "pairedDeaths": 10258
+  },
+  "1985": {
+    "incidents": 2915,
+    "deaths": 7094,
+    "injuries": "5130",
+    "missingDeaths": 440,
+    "missingInjuries": 486,
+    "pairedIncidents": 2423,
+    "pairedDeaths": 6888
+  },
+  "1986": {
+    "incidents": 2860,
+    "deaths": 4976,
+    "injuries": "5814",
+    "missingDeaths": 379,
+    "missingInjuries": 433,
+    "pairedIncidents": 2420,
+    "pairedDeaths": 4755
+  },
+  "1987": {
+    "incidents": 3183,
+    "deaths": 6482,
+    "injuries": "5775",
+    "missingDeaths": 94,
+    "missingInjuries": 144,
+    "pairedIncidents": 3036,
+    "pairedDeaths": 6369
+  },
+  "1988": {
+    "incidents": 3721,
+    "deaths": 7208,
+    "injuries": "6960",
+    "missingDeaths": 32,
+    "missingInjuries": 49,
+    "pairedIncidents": 3657,
+    "pairedDeaths": 7139
+  },
+  "1989": {
+    "incidents": 4324,
+    "deaths": 8152,
+    "injuries": "5539",
+    "missingDeaths": 34,
+    "missingInjuries": 34,
+    "pairedIncidents": 4283,
+    "pairedDeaths": 8098
+  },
+  "1990": {
+    "incidents": 3887,
+    "deaths": 7148,
+    "injuries": "6128",
+    "missingDeaths": 6,
+    "missingInjuries": 20,
+    "pairedIncidents": 3867,
+    "pairedDeaths": 7133
+  },
+  "1991": {
+    "incidents": 4683,
+    "deaths": 8429,
+    "injuries": "7591",
+    "missingDeaths": 104,
+    "missingInjuries": 96,
+    "pairedIncidents": 4574,
+    "pairedDeaths": 8416
+  },
+  "1992": {
+    "incidents": 5071,
+    "deaths": 9742,
+    "injuries": "9915",
+    "missingDeaths": 23,
+    "missingInjuries": 35,
+    "pairedIncidents": 5034,
+    "pairedDeaths": 9696
+  },
+  "1993": null,
+  "1994": {
+    "incidents": 3456,
+    "deaths": 7690,
+    "injuries": "7569",
+    "missingDeaths": 88,
+    "missingInjuries": 119,
+    "pairedIncidents": 3297,
+    "pairedDeaths": 7459
+  },
+  "1995": {
+    "incidents": 3081,
+    "deaths": 6103,
+    "injuries": "14292",
+    "missingDeaths": 5,
+    "missingInjuries": 21,
+    "pairedIncidents": 3058,
+    "pairedDeaths": 5942
+  },
+  "1996": {
+    "incidents": 3058,
+    "deaths": 6966,
+    "injuries": "10795",
+    "missingDeaths": 57,
+    "missingInjuries": 110,
+    "pairedIncidents": 2935,
+    "pairedDeaths": 6668
+  },
+  "1997": {
+    "incidents": 3197,
+    "deaths": 10924,
+    "injuries": "9072",
+    "missingDeaths": 67,
+    "missingInjuries": 181,
+    "pairedIncidents": 2994,
+    "pairedDeaths": 10483
+  },
+  "1998": {
+    "incidents": 934,
+    "deaths": 4688,
+    "injuries": "8183",
+    "missingDeaths": 63,
+    "missingInjuries": 143,
+    "pairedIncidents": 782,
+    "pairedDeaths": 2638
+  },
+  "1999": {
+    "incidents": 1395,
+    "deaths": 3393,
+    "injuries": "5341",
+    "missingDeaths": 50,
+    "missingInjuries": 109,
+    "pairedIncidents": 1281,
+    "pairedDeaths": 2569
+  },
+  "2000": {
+    "incidents": 1814,
+    "deaths": 4403,
+    "injuries": "5869",
+    "missingDeaths": 57,
+    "missingInjuries": 160,
+    "pairedIncidents": 1644,
+    "pairedDeaths": 3355
+  },
+  "2001": {
+    "incidents": 1906,
+    "deaths": 7729,
+    "injuries": "22774",
+    "missingDeaths": 21,
+    "missingInjuries": 108,
+    "pairedIncidents": 1797,
+    "pairedDeaths": 6891
+  },
+  "2002": {
+    "incidents": 1333,
+    "deaths": 4805,
+    "injuries": "7162",
+    "missingDeaths": 12,
+    "missingInjuries": 86,
+    "pairedIncidents": 1246,
+    "pairedDeaths": 3195
+  },
+  "2003": {
+    "incidents": 1278,
+    "deaths": 3317,
+    "injuries": "7384",
+    "missingDeaths": 20,
+    "missingInjuries": 103,
+    "pairedIncidents": 1174,
+    "pairedDeaths": 2746
+  },
+  "2004": {
+    "incidents": 1166,
+    "deaths": 5743,
+    "injuries": "12022",
+    "missingDeaths": 15,
+    "missingInjuries": 116,
+    "pairedIncidents": 1050,
+    "pairedDeaths": 4889
+  },
+  "2005": {
+    "incidents": 2017,
+    "deaths": 6331,
+    "injuries": "12784",
+    "missingDeaths": 18,
+    "missingInjuries": 146,
+    "pairedIncidents": 1871,
+    "pairedDeaths": 5474
+  },
+  "2006": {
+    "incidents": 2758,
+    "deaths": 9380,
+    "injuries": "15550",
+    "missingDeaths": 85,
+    "missingInjuries": 213,
+    "pairedIncidents": 2541,
+    "pairedDeaths": 8197
+  },
+  "2007": {
+    "incidents": 3242,
+    "deaths": 12824,
+    "injuries": "22524",
+    "missingDeaths": 44,
+    "missingInjuries": 249,
+    "pairedIncidents": 2993,
+    "pairedDeaths": 11204
+  },
+  "2008": {
+    "incidents": 4805,
+    "deaths": 9157,
+    "injuries": "18998",
+    "missingDeaths": 65,
+    "missingInjuries": 176,
+    "pairedIncidents": 4628,
+    "pairedDeaths": 8598
+  },
+  "2009": {
+    "incidents": 4721,
+    "deaths": 9273,
+    "injuries": "19138",
+    "missingDeaths": 18,
+    "missingInjuries": 95,
+    "pairedIncidents": 4622,
+    "pairedDeaths": 8074
+  },
+  "2010": {
+    "incidents": 4826,
+    "deaths": 7827,
+    "injuries": "15947",
+    "missingDeaths": 5,
+    "missingInjuries": 29,
+    "pairedIncidents": 4796,
+    "pairedDeaths": 7704
+  },
+  "2011": {
+    "incidents": 5076,
+    "deaths": 8246,
+    "injuries": "14659",
+    "missingDeaths": 28,
+    "missingInjuries": 100,
+    "pairedIncidents": 4971,
+    "pairedDeaths": 7922
+  },
+  "2012": {
+    "incidents": 8522,
+    "deaths": 15497,
+    "injuries": "25445.0",
+    "missingDeaths": 208,
+    "missingInjuries": 357,
+    "pairedIncidents": 8144,
+    "pairedDeaths": 13970
+  },
+  "2013": {
+    "incidents": 12036,
+    "deaths": 22273,
+    "injuries": "37688",
+    "missingDeaths": 351,
+    "missingInjuries": 582,
+    "pairedIncidents": 11436,
+    "pairedDeaths": 20007
+  },
+  "2014": {
+    "incidents": 16903,
+    "deaths": 44490,
+    "injuries": "41128",
+    "missingDeaths": 1022,
+    "missingInjuries": 1867,
+    "pairedIncidents": 14997,
+    "pairedDeaths": 27822
+  },
+  "2015": {
+    "incidents": 14965,
+    "deaths": 38853,
+    "injuries": "44043",
+    "missingDeaths": 805,
+    "missingInjuries": 1484,
+    "pairedIncidents": 13443,
+    "pairedDeaths": 28912
+  },
+  "2016": {
+    "incidents": 13587,
+    "deaths": 34871,
+    "injuries": "40001",
+    "missingDeaths": 778,
+    "missingInjuries": 1150,
+    "pairedIncidents": 12352,
+    "pairedDeaths": 29403
+  },
+  "2017": {
+    "incidents": 10900,
+    "deaths": 26445,
+    "injuries": "24927",
+    "missingDeaths": 615,
+    "missingInjuries": 959,
+    "pairedIncidents": 9877,
+    "pairedDeaths": 23336
+  }
+}

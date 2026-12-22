@@ -1,6 +1,6 @@
 % Standalone IEEEtran manuscript. All figures, tables and references are embedded.
 % Compile with Tectonic or run pdfLaTeX twice. No external data files are needed.
-\documentclass[conference,letterpaper]{IEEEtran}
+\documentclass[journal,letterpaper]{IEEEtran}
 \usepackage[OT1]{fontenc}
 \usepackage{amsmath,cite,booktabs,graphicx,xcolor}
 \usepackage[hidelinks]{hyperref}
@@ -13,18 +13,15 @@
 \setlength{\emergencystretch}{1em}
 \begin{document}
 \title{\papertitle}
-\author{\IEEEauthorblockN{Muhammad Irfan}
-\IEEEauthorblockA{BS Software Engineering\\Air University}}
+\author{Muhammad Irfan\thanks{Muhammad Irfan is with the BS Software Engineering program, Air University, Islamabad, Pakistan.}}
+\markboth{IEEE Transactions on Computational Social Systems, Manuscript}{Irfan: Global Terrorism Dynamics}
 \maketitle
-\pagestyle{plain}
-\thispagestyle{plain}
-
 \begin{abstract}
-This study compares the geographic distribution of changes in incident frequency and reported deaths using 181,691 records in the 1970--2017 Global Terrorism Database across 12 regions and 47 observed years. Annual incidents fell from 16,903 in 2014 to 10,900 in 2017. The Middle East and North Africa and South Asia together accounted for 78.74\% of the net decline in incidents and 55.17\% of the decline in reported deaths. The direction of change depended on the comparison period. The three years following 2014 contained 5.31\% more incidents than the three years ending in 2014. Fatalities were concentrated in a small share of incidents. Among records with a known death count, 5.36\% reported at least ten deaths and accounted for 57.21\% of reported fatalities. Requiring both death and injury counts excluded 60,594 recorded deaths and shifted the year with the highest fatality total from 2014 to 2016. The incident peak remained in 2014 under every selection rule examined. These results distinguish changes in incident frequency from changes in reported severity and show why each casualty measure needs its own denominator.
+Historical comparisons of terrorist incidents often depend on which records have complete casualty counts. We examine 181,691 incidents across 12 regions and 47 observed years in the 1970--2017 Global Terrorism Database. Annual incidents fell from 16,903 in 2014 to 10,900 in 2017. The Middle East and North Africa and South Asia accounted for 78.74\% of that decline. Yet the three years following 2014 contained 5.31\% more incidents than the three years ending in 2014. Requiring both death and injury counts excluded 60,594 reported deaths and shifted the fatality peak from 2014 to 2016. We then tested whether the same restriction altered agreement between a random forest and recorded group labels. Among 11,704 held-out incidents drawn from 32 frequently recorded groups, accuracy was 95.41\% overall, 95.15\% with complete casualty counts, and 97.03\% with incomplete counts. Changes in the composition of these subsets may explain the difference. Removing incomplete records substantially changed the historical fatality series while changing overall classification accuracy by only 0.26 percentage points. These findings support reporting a separate denominator for each historical outcome and classification task.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Global Terrorism Database, incident frequency, regional concentration, fatalities, missing data, sensitivity analysis
+Global Terrorism Database, incident frequency, regional concentration, fatalities, missing data, random forests, sensitivity analysis
 \end{IEEEkeywords}
 
 \section{Introduction}
@@ -34,15 +31,18 @@ The distinction between incident counts and reported deaths is particularly impo
 
 The GTD provides an opportunity to measure these effects directly. It combines reports of domestic and transnational incidents over several decades, records geographic classifications, and distinguishes between different casualty fields \cite{intro,book}. Its coverage also creates limits. The original incident records for 1993 were lost, and changes in collection affected the range of reports available to coders \cite{faq,jensen}. Annual totals therefore describe a particular archive. Any account of longer-run change must address both the events it contains and the way the archive was assembled.
 
-This paper studies the July 2018 distribution as a fixed historical record. Three questions guide the analysis.
+This paper studies the July 2018 distribution as a fixed historical record. Four questions guide the analysis.
 
 \begin{enumerate}
 \item How did the regional distribution of recorded incidents change between 1970 and 2017, and which regions account for the decline from the 2014 peak?
 \item How do changes in reported deaths divide between changes in the number of incidents with known outcomes and changes in deaths per such incident?
 \item Which findings persist when the analysis changes the comparison period, excludes records flagged as doubtful, or requires complete casualty information?
+\item Does the same completeness rule change how closely a classifier reproduces recorded group labels on a fixed test set?
 \end{enumerate}
 
 The analysis connects each question to a comparison that can be checked from published aggregates. First, it allocates the global change to the 12 GTD regions and compares that allocation with adjacent three-year windows. Second, it separates the number of observations contributing to the death total from the mean of those observations. Third, it traces the difference between two fatality series to records with known deaths and missing injuries. This last comparison identifies exactly how many reported deaths a common data preparation decision removes, without estimating any unreported value.
+
+The fourth comparison holds the fitted classifier and its test split fixed while varying the records used for scoring. A change in the sum of reported deaths weights each omitted incident by its death count. A change in accuracy weights each omitted prediction equally.
 
 A central result is that the choice of denominator has different consequences for different outcomes. The number of incidents reaches its maximum in the same year under four selection rules. The maximum number of deaths changes year under one of them. This contrast provides a concrete test of whether a conclusion about the timing of a peak can be transferred from one outcome to another.
 
@@ -73,6 +73,9 @@ Following the distinction between a target quantity and its estimator discussed 
 
 These strands of research suggest a common empirical test. If changes in regional composition, extreme observations, and missing outcomes all matter, a convincing account of the peak should identify which conclusions change under each comparison. The following sections make those comparisons on a single release, so revisions between database versions cannot account for the differences.
 
+
+\subsection{Classification of recorded groups}
+Abdalsalam et al.~\cite{baseline} combined text representations and structured features with a bidirectional gated recurrent network and self-attention. They reported 98.68\% accuracy for 36 organizations. Our study uses a different population and a structured random forest \cite{breiman}. Differences in labels, features, sampling, and preprocessing preclude ranking the two systems by their headline accuracies.
 
 \section{Data and Methodology}
 \subsection{Study population}
@@ -154,8 +157,19 @@ The lower endpoint treats every unavailable outcome as nonfatal. The upper endpo
 
 Four populations are examined separately. The baseline contains every event. A second selection removes only rows with \texttt{doubtterr} equal to 1. A third keeps only rows coded 0, excluding values coded $-9$ and a single blank as well. The fourth requires both casualty fields irrespective of the doubt indicator. Each selection starts from the full release.
 
-\subsection{Implementation and verification}
-The project dashboard uses an Angular interface and a Flask service for annual counts, geographic summaries, and casualty totals. Docker Compose runs the services with the local file mounted read-only. The CI/CD workflow in GitHub Actions builds both images, runs seven API tests, and compares responses with a four-record synthetic fixture. The fixture exercises a missing year, a regional zero, unavailable outcomes, and a fractional injury count. It checks the software without distributing the restricted source file.
+\subsection{Retrospective classification protocol}
+We remove missing and unknown group names, then retain the 32 labels that each occur at least 500 times. This gives 58,520 records. We define the eligible set on the full archive before splitting, so this is a closed-set experiment. A stratified split with seed 42 assigns 46,816 records to training and 11,704 to testing. The 19 predictors comprise year, month, day, coordinates, country, region, location specificity, vicinity, duration and multiple-event indicators, success and suicide indicators, primary attack type, target type and subtype, target nationality, and weapon type and subtype. Neither casualty field enters the model.
+
+The original pipeline treats codes $-9$ and $-99$ as missing throughout the predictor matrix. It replaces missing calendar and coordinate values with training medians and missing categorical entries with training modes. This convention can discard genuine coordinates equal to the sentinel values. One-hot encoding ignores previously unseen categories. Each of 200 trees uses class weights balanced on its bootstrap sample, with a minimum leaf size of one and forest seed 42. A constant prediction of the most frequent training label supplies a comparison on the same test cases.
+
+For each test subset, accuracy is the fraction of its records for which the predicted label equals the archived label. We also average class-specific precision, recall, and F1 over labels, assigning zero to undefined class scores. We split test predictions by the availability of both casualty counts after training. An empty subset has no score.
+
+\subsection{System Architecture, DevOps Pipeline \& Reproducibility}
+An Angular client sends year and region selections through an Nginx proxy to a PHP API. PHP validates requests, manages sessions, and stores each user's comparisons in SQLite. A Flask service reads the authorized archive, constructs annual summaries, fits the forest, and scores the selected portion of the held-out set. The browser receives aggregate counts and scores. A saved analysis includes both calculations, recomputed by the server.
+
+Docker Compose connects three versioned images over a private bridge. Only the web entry point publishes a host port. The CSV is mounted read-only. The CI/CD checks in GitHub Actions isolate PHP syntax, static analysis, and unit tests from frontend type checks, tests, and the production build. A combined workflow starts the stack and tests origin restrictions, registration, sign-in, inference, saved records, and account isolation. A browser test verifies displayed results. A failed integration job prevents release eligibility. Ansible installs and verifies curl in all three containers. A second run checks that none requires further changes. Cloud deployment was deferred, so no AWS EC2 performance measurements are available.
+
+The automated tests use eight fictional rows with two labels and a reduced frequency threshold. A separate four-row fixture tests the aggregation code. Neither supplies evidence for the historical estimates. Reproduction requires the July 2018 file and the same row order, split, preprocessing, and software versions.
 
 The extended analysis reads the original CSV separately from the dashboard. One implementation groups selected columns in a data frame by year, period, region, country label, and primary classification. A second uses a streaming CSV reader, independent counters, and decimal arithmetic for injuries. The two calculations agree across all groups on incident counts, death and injury sums, missing counts for both outcomes, positive fatality counts, and the number of events and reported deaths at or above the ten-death threshold. The identifier check covers every row. These checks make the transformations behind the results explicit \cite{repro}.
 
@@ -1175,7 +1189,34 @@ The peak in reported deaths is more sensitive. Both doubt-based restrictions pre
 The comparisons do not establish which definition best captures every research purpose. Restricting a sample by the doubt indicator addresses uncertainty about whether an event fits a classification. Restricting it by outcome availability addresses whether a calculation has the required fields. The two decisions answer different questions and should be reported independently.
 
 
+\section{Classification Under Alternative Reporting Rules}
+The classifier reproduced 11,167 of 11,704 archived test labels. The most frequent training label accounted for 12.78\% of test cases. Macro precision was 94.37\%, macro recall was 91.97\%, and macro F1 was 92.87\%. The difference between overall accuracy and macro F1 matters because each label contributes equally to the latter measure regardless of support.
+
+\begin{table}[!tb]
+\centering
+\caption{Held-out agreement by casualty reporting status}\label{tab:forest}
+\footnotesize
+\begin{tabular}{lrrr}
+\toprule
+Evaluation set & Records & Correct & Accuracy \\
+\midrule
+All eligible test cases & 11,704 & 11,167 & 95.41\% \\
+Both fields observed & 10,088 & 9,599 & 95.15\% \\
+One or both unavailable & 1,616 & 1,568 & 97.03\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:forest} separates the change in the overall score from the contrast between groups. Of 537 errors, 489 occurred among complete records and 48 among incomplete ones. Accuracy differed by 1.88 percentage points between these two sets. Incomplete records made up only 13.81\% of the test set, so excluding them reduced the overall score by 0.26 percentage points. The two differences answer distinct questions.
+
+A simple identity explains the smaller change. Let $q$ be the fraction of incomplete test records, and let $a_c$ and $a_i$ denote accuracy for complete and incomplete records. Overall accuracy minus complete-record accuracy is $q(a_i-a_c)$. The fraction removed limits how far the score can move. By contrast, one omitted incident can remove many reported deaths from the historical series.
+
+The descriptive study retains all incident labels, including unknown ones. Only 58,520 of the 181,691 records enter the classification experiment. The high agreement within this subset provides no estimate of accuracy for an unknown group or a group with few records. The difference between reporting strata could reflect the mix of years, locations, or labels within them.
+
 \section{Discussion}
+\subsection{What the two populations reveal}
+A completeness restriction would remove 14.71\% of reported deaths while leaving classification accuracy close to its unrestricted value. The modest change in the score could therefore conceal a large loss of historical information if it were the only diagnostic used to justify filtering. Reporting the number of cases and the sum of observed outcomes alongside model metrics makes that loss visible.
+
 \subsection{What the decline describes}
 The data support a geographically concentrated decline in incident frequency after the 2014 maximum. The three consecutive annual reductions make the result more informative than an isolated comparison between a high and a low year. Nine regions contribute to the fall, but MENA and South Asia alone supply nearly four fifths of it. The breadth of the decline and the concentration of its magnitude are compatible findings.
 
@@ -1198,6 +1239,8 @@ Prior research on severity has examined how infrequent, large events shape the d
 Research on reporting bias concerns events that become visible to a data collection system \cite{bias2,bias}. The present comparisons address a later question about which measurements survive once an incident enters that system. These stages need different forms of evidence. Restoring a death count from an otherwise incomplete row is possible from the archive itself. Estimating the number of entirely unobserved events would require external evidence or explicit modeling assumptions.
 
 \section{Limitations and Further Research}
+The random split can place related incidents from the same place and period on both sides of the split. Geographic and temporal patterns can therefore support high agreement even when a model would transfer poorly to a new period. A time-blocked evaluation and an experiment withholding entire locations would test different questions. The archived labels themselves may reflect uncertain attribution. Agreement with them cannot establish responsibility, forecast future events, or justify decisions about individuals.
+
 The analysis describes a fixed release ending in 2017. Its results cannot characterize subsequent years, and later releases can revise historical observations. Combining a recent annual count from a revised edition with the earlier totals reported here would confound calendar change with database revision. A useful extension would align event identifiers across two authorized releases and classify differences into additions, removals, and revisions to outcome fields.
 
 The boundaries of the regional categories also constrain the analysis. A broad region can combine countries with opposite trends, as the South Asia comparison illustrates. The effective number of regions depends on how the categories are defined. Dividing a large region into smaller units can raise the effective count even when every incident stays in the same physical location. Comparisons in this study hold the coding scheme fixed. A separate analysis could repeat the concentration calculation at country level after reconciling historical boundaries.
@@ -1214,6 +1257,8 @@ From 2014 to 2017 the GTD recorded 6,003 fewer incidents, with MENA and South As
 The distribution of reported deaths explains why changes in event frequency alone cannot summarize the human consequences in these records. Incidents reporting at least ten deaths accounted for 57.21\% of recorded deaths and 64.93\% of the decline in deaths between the endpoints. Most of the endpoint reduction was associated with fewer records reporting a death count, whereas most of the increase across windows was associated with a higher mean.
 
 The most consequential selection decision was whether an injury count was required to report a known death count. That requirement excluded 60,594 recorded deaths and moved the fatality peak from 2014 to 2016. A defensible comparison should state its time window, report how many observations contribute to each outcome, and retain a known casualty figure whenever the research question permits it.
+
+The random forest recovered 95.41\% of held-out labels among 32 frequently recorded groups. Requiring both casualty fields reduced that score by only 0.26 percentage points. A stable score can coexist with a shifted historical peak because the two analyses weight omitted records differently.
 
 \appendix[Annual Aggregates and Verification]
 Table~\ref{tab:annual} gives the annual components of the analysis. For each observed year, subtracting the missing death count from the incident count recovers $K_D$. Dividing fatal events by $K_D$ recovers the proportion with a positive count. Dividing reported deaths by the same denominator gives the mean. The effective number of regions must be computed from regional shares before rounding and cannot be recovered by averaging the displayed annual values.
@@ -1294,7 +1339,7 @@ OpenAI ChatGPT (Codex) assisted with drafting and revising all sections, writing
 
 
 \clearpage
-\IEEEtriggeratref{18}
+\IEEEtriggeratref{19}
 
 \begin{thebibliography}{99}
 \bibitem{release} National Consortium for the Study of Terrorism and Responses to Terrorism (START), \emph{Global Terrorism Database, 1970--2017}, July 2018 distribution, University of Maryland, College Park, MD, USA, 2018. \href{https://www.start.umd.edu/data-tools/GTD}{Dataset information}.
@@ -1352,6 +1397,10 @@ OpenAI ChatGPT (Codex) assisted with drafting and revising all sections, writing
 \bibitem{stats} I. Lundberg, R. Johnson, and B. M. Stewart, ``What Is Your Estimand? Defining the Target Quantity Connects Statistical Evidence to Theory,'' \emph{American Sociological Review}, vol. 86, no. 3, pp. 532--565, 2021. \href{https://doi.org/10.1177/00031224211004187}{doi: \nolinkurl{10.1177/00031224211004187}}.
 
 \bibitem{manski} C. F. Manski, \emph{Partial Identification of Probability Distributions}. New York, NY, USA: Springer, 2003. \href{https://doi.org/10.1007/b97478}{doi: 10.1007/b97478}.
+
+\bibitem{baseline} M. Abdalsalam, C. Li, A. Dahou, and N. Kryvinska, ``Terrorism group prediction using feature combination and BiGRU with self-attention mechanism,'' \emph{PeerJ Computer Science}, vol. 10, Art. no. e2252, 2024. \href{https://doi.org/10.7717/peerj-cs.2252}{doi: \nolinkurl{10.7717/peerj-cs.2252}}.
+
+\bibitem{breiman} L. Breiman, ``Random forests,'' \emph{Machine Learning}, vol. 45, pp. 5--32, 2001. \href{https://doi.org/10.1023/A:1010933404324}{doi: \nolinkurl{10.1023/A:1010933404324}}.
 
 \bibitem{div} M. O. Hill, ``Diversity and Evenness: A Unifying Notation and Its Consequences,'' \emph{Ecology}, vol. 54, no. 2, pp. 427--432, 1973. \href{https://doi.org/10.2307/1934352}{doi: \nolinkurl{10.2307/1934352}}.
 

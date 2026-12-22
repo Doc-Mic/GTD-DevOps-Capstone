@@ -1,0 +1,27 @@
+{
+  "synthetic": false,
+  "train": 46816,
+  "holdout": 11704,
+  "classes": 32,
+  "features": 19,
+  "trees": 200,
+  "all": {
+    "count": 11704,
+    "correct": 11167,
+    "accuracy": 0.9541182501708817
+  },
+  "paired": {
+    "count": 10088,
+    "correct": 9599,
+    "accuracy": 0.9515265662172878
+  },
+  "incomplete": {
+    "count": 1616,
+    "correct": 1568,
+    "accuracy": 0.9702970297029703
+  },
+  "majorityAccuracy": 0.12781954887218044,
+  "macroF1": 0.9287195943965956,
+  "macroPrecision": 0.9437269985302197,
+  "macroRecall": 0.919747366503788
+}

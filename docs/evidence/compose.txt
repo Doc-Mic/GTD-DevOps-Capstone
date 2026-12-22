@@ -1,3 +1,4 @@
-backend-php running healthy
-frontend running healthy
-ml-service running healthy
+NAME                         IMAGE                STATUS                    PORTS
+gtd-capstone-backend-php-1   gtd-api:1.1.0        Up 53 seconds (healthy)   80/tcp
+gtd-capstone-frontend-1      gtd-ui:1.1.0         Up 47 seconds (healthy)   127.0.0.1:8080->80/tcp
+gtd-capstone-ml-service-1    gtd-research:1.1.0   Up 2 minutes (healthy)    5000/tcp

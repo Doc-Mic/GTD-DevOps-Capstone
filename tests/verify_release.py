@@ -1,7 +1,7 @@
 """Read-only aggregate checks for the locally mounted July 2018 GTD file."""
 import json
 import os
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 base = os.getenv('BASE_URL', 'http://127.0.0.1:8080')
 
@@ -25,3 +25,16 @@ assert get('dashboard?startYear=2014&endYear=2014')['comparison']['excludedDeath
 assert get('dashboard?startYear=2010&endYear=2017&region=South%20Asia')['totals']['incidents'] == 29186
 print('PASS: July 2018 release, all totals, 1993 gap, 2014 comparison and South Asia filter.')
 print(json.dumps(comp, indent=2))
+
+request = Request(
+    base + '/api/evaluate', data=json.dumps(comp['filters']).encode(),
+    headers={'Content-Type': 'application/json'})
+with urlopen(request, timeout=25) as response:
+    model = json.load(response)
+assert not model['synthetic']
+assert (model['classes'], model['train'], model['holdout']) == (32, 46816, 11704)
+for key, n, hits in [('all',11704,11167), ('paired',10088,9599), ('incomplete',1616,1568)]:
+    assert model[key] == {'correct': hits, 'count': n, 'accuracy': hits / n}
+assert round(model['macroF1'], 6) == 0.928720
+print('PASS: 19-feature Random Forest and both reporting strata.')
+print(json.dumps(model, indent=2))
