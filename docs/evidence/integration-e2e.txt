@@ -1,0 +1,32 @@
+✓ main Full stack E2E · 50985884872
+Triggered via push about 3 minutes ago
+
+JOBS
+✓ integration in 3m14s (ID 157404692507)
+  ✓ Set up job
+  ✓ Run actions/checkout@v6
+  ✓ Run actions/setup-python@v6
+  ✓ Launch the complete application
+  ✓ Verify research calculations
+  ✓ Verify PHP, Angular host, sessions and saved comparisons
+  ✓ Exercise the Angular application in Chromium
+  ✓ Run actions/upload-artifact@v6
+  ✓ Verify container configuration twice
+  ✓ Run actions/upload-artifact@v6
+  ✓ Capture service status
+  - Diagnose failures
+  ✓ Stop this runner's stack
+  ✓ Post Run actions/setup-python@v6
+  ✓ Post Run actions/checkout@v6
+  ✓ Complete job
+✓ deployment-gate in 4s (ID 157406360735)
+  ✓ Set up job
+  ✓ Record tested revision
+  ✓ Complete job
+
+ARTIFACTS
+ansible-recaps
+research-comparison
+
+For more information about a job, try: gh run view --job=<job-id>
+View this run on GitHub: https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/50985884872

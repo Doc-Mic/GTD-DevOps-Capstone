@@ -1,33 +1,38 @@
-# Global Terrorism Dynamics
+# Global Terrorism Dynamics: A Data-Driven Analysis of 181,691 Incidents
 
-Explore historical incident counts by region and year, compare casualty reporting rules, and save the results of a selection to a private account. This is a local research application for the Semester VII DevOps capstone.
+[Project report](docs/Capstone_Project_Report.pdf) · [Research paper](paper/IEEE_GTD_Paper.pdf) · [Journal manuscript](paper/Journal_Manuscript.pdf) · [Actions](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions)
 
-[Research manuscript](paper/IEEE_GTD_Paper.pdf) · [LaTeX source](paper/IEEE_GTD_Paper.tex) · [Data contract](dataset/README.md) · [CI runs](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions)
+Explore a historical period, compare casualty reporting rules, evaluate a Random Forest on held-out records and save the results to a private account.
 
-## Research question
+## 1. Research contribution and dataset
+
+The approved project combines the semester Random Forest with a reporting-gap analysis. It asks whether requiring complete casualty data changes the historical picture and the model evaluation to the same extent.
+
+The baseline is M. Abdalsalam, C. Li, A. Dahou and N. Kryvinska, [“Terrorism group prediction using feature combination and BiGRU with self-attention mechanism”](https://doi.org/10.7717/peerj-cs.2252), *PeerJ Computer Science*, 10, e2252, 2024. Their 36-label task differs from this 32-label experiment. We evaluate a structured Random Forest against a majority classifier on the same test rows. Our contribution is the comparison of two reporting rules using a fixed classifier and unchanged test split.
+
+### Historical reporting
 
 How many reported fatalities disappear if an analyst requires both a death count and an injury count for every incident? The reference calculation sums every known death count. The paired calculation sums deaths only when the injury field is also available. The difference consists entirely of recorded values. No missing outcome is estimated.
 
 In the July 2018 GTD release, 181,691 incidents include 411,868 reported deaths. The paired population has 164,817 records and 351,274 deaths. Requiring both fields excludes **60,594 reported deaths (14.71%)**. There are no event-level observations for 1993. The chart preserves the coverage gap. These are historical aggregates, not estimates of current risk.
 
-![Dashboard showing the comparison for the historical release](docs/evidence/historical-dashboard.png)
+### Retrospective classification
 
-## Run locally
+We retained 58,520 events with a known group recorded at least 500 times. We trained 200 trees with 19 structured features on 46,816 incidents and evaluated 11,704 held-out incidents. Casualty fields are excluded from the predictors. The stratified split and forest use seed 42.
 
-Install Docker with Compose. From the repository root run:
+| Scoring population | Correct | Total | Accuracy |
+| --- | ---: | ---: | ---: |
+| All held-out cases | 11,167 | 11,704 | 95.41% |
+| Both outcomes present | 9,599 | 10,088 | 95.15% |
+| At least one outcome missing | 1,568 | 1,616 | 97.03% |
 
-~~~sh
-docker compose up -d --build --wait
-docker compose ps
-~~~
+Macro precision was 94.37%, macro recall 91.97%, macro F1 92.87% and majority accuracy 12.78%. Requiring both fields reduced accuracy by 0.26 percentage points while removing 14.71% of reported deaths from the wider archive. The test measures agreement with historical labels. Different temporal, geographic and class distributions may explain the gap. It cannot establish responsibility or forecast future events.
 
-Open [localhost:8080](http://localhost:8080). A clean checkout uses the eight fictional records in [dataset/sample.csv](dataset/sample.csv). To try the saved results workflow, select Alpha Region and 2000–2002. Choose **Apply filters**, then **Saved analyses** and **Register**. Use a test email and a unique test password. Save the comparison and sign back in to view its details. Three of four reported deaths are excluded in this synthetic selection.
+[Field dictionary and preprocessing](dataset/README.md) · [Annual aggregate data](dataset/annual.json) · [Holdout results](dataset/holdout.json)
 
-For the historical release, copy .env.example to .env, point GTD_DATA_FILE at an authorized local file outside the repository and change DATASET_LABEL to the release name. Run the same Compose command again. Never commit the licensed file, extracts, secrets, credentials or model binaries. [START terms](https://www.start.umd.edu/gtd-download) apply. Use only the fictional sample in CI. The synthetic sample is a test fixture, not a subset of the original records.
+![Historical model and coverage results served through PHP](docs/evidence/model.png)
 
-Stop with docker compose down. The accounts volume persists between restarts. Only the frontend binds a host port, on loopback by default. Changing that port also requires updating APP_ORIGINS.
-
-## Architecture
+## 2. Architecture
 
 ~~~mermaid
 flowchart LR
@@ -36,6 +41,8 @@ flowchart LR
   PHP -->|user sessions and results| DB[(SQLite volume)]
   PHP -->|internal HTTP| Python[Flask research service]
   CSV[Read-only CSV] --> Python
+  Python --> RF[19-feature Random Forest]
+  Python --> Totals[Annual and regional aggregates]
 ~~~
 
 The PHP API validates filters, restricts origins, handles registration, authentication and saved results, and computes the difference between the two reporting rules. The Flask service groups the source records by year and region. The browser receives aggregate data. Saved results are recalculated server-side and restricted to their owner. The API returns the last 50 entries for the signed-in account.
@@ -46,10 +53,60 @@ The PHP API validates filters, restricts origins, handles registration, authenti
 | GET /api/dashboard | Full dashboard, or provide startYear, endYear and optional region |
 | POST /api/register, /api/login, /api/logout | Create and manage a session |
 | GET /api/session | Current account |
-| POST /api/results | Save an analysis from year and region inputs |
+| POST /api/evaluate | Submit startYear, endYear and region to score the selected historical holdout |
+| POST /api/results | Recompute and save both analyses from year and region inputs |
 | GET /api/results, /api/results/{id} | Browse and open personal results |
 
-## Verification
+The browser submits the selected year range and region. The internal service retrieves the corresponding held-out feature vectors and calls the fitted classifier. No raw incident, group assignment or trained binary leaves the service. SQLite persists aggregate records in the accounts volume.
+
+## 3. Local setup and Docker Compose
+
+### Quick start
+
+Install Docker with Compose. From the repository root run:
+
+~~~sh
+docker compose up -d --build --wait --wait-timeout 420
+docker compose ps
+~~~
+
+The three images use version 1.1.0. The default Compose project is gtd-capstone. The first startup fits the forest, so allow several minutes on the full release. Open [localhost:8080](http://localhost:8080). A clean checkout uses the eight fictional records in [dataset/sample.csv](dataset/sample.csv). Choose **Evaluate selection** to score the two fictional holdout records. To try the saved results workflow, select Alpha Region and 2000–2002. Choose **Apply filters**, then **Saved analyses** and **Register**. Use a test email and a unique test password. Save the comparison and sign back in to view its details. Three of four reported deaths are excluded in this synthetic selection.
+
+For the historical release, copy .env.example to .env, point GTD_DATA_FILE at an authorized local file outside the repository and change DATASET_LABEL to the release name. Run the same Compose command again. Never commit the licensed file, extracts, secrets, credentials or model binaries. [START terms](https://www.start.umd.edu/gtd-download) apply. Use only the fictional sample in CI. The synthetic sample is a test fixture, not a subset of the original records.
+
+Stop with docker compose down. The accounts volume persists between restarts. Only the frontend binds a host port, on loopback by default. Changing that port also requires updating APP_ORIGINS.
+
+### Local development without Docker
+
+Use Python 3.12, PHP 8.3 with PDO SQLite, Composer 2 and Node 26. Run the following from the repository root in three separate POSIX terminals. In PowerShell, set the same environment variables using $env:NAME before launching each process.
+
+~~~sh
+# Terminal 1
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r ml-service/requirements.txt
+GTD_CSV_PATH="$PWD/dataset/sample.csv" python ml-service/app.py
+~~~
+
+~~~sh
+# Terminal 2
+cd backend-php
+composer install
+RESEARCH_URL=http://127.0.0.1:5000 DB_FILE="$PWD/local.sqlite" \
+  APP_ORIGINS=http://localhost:4200,http://127.0.0.1:4200 \
+  php -S 127.0.0.1:8080 -t public public/index.php
+~~~
+
+~~~sh
+# Terminal 3
+cd frontend
+npm ci
+npm start
+~~~
+
+Open [localhost:4200](http://localhost:4200). Angular proxies /api to PHP on port 8080. Stop the Compose stack first to free that port. For Compose defaults, see [.env.example](.env.example). Keep SECURE_COOKIES=false for local HTTP and enable it with HTTPS. FOREST_JOBS bounds training concurrency.
+
+### Verification
 
 Use Python 3.11 or newer. The first two tests require the **synthetic** stack and create disposable accounts in its database. Run them against a test environment.
 
@@ -66,15 +123,31 @@ For a **licensed historical** stack, run python tests/verify_release.py instead.
 - [Local container health](docs/evidence/compose.txt)
 - [Browser test with synthetic records](docs/evidence/comparison.png)
 
-### Independent and combined workflows
+## 4. Independent and combined workflows
 
 - [PHP CI](.github/workflows/backend-ci.yml) runs for backend-php changes. Composer validation, syntax checks, PHPStan, PHPUnit and a source archive.
 - [Angular CI](.github/workflows/frontend-ci.yml) runs for frontend changes. Clean dependency install, TypeScript checks, unit tests and a production build.
 - [Full stack E2E](.github/workflows/integration-e2e.yml) starts all services, exercises Python tests, checks session and account isolation, and runs a Chromium user journey. The release eligibility job requires successful integration. It does not deploy to AWS.
 
-Development branches start from develop. Review changes on feature branches before promotion to main.
+Development uses feature branches, develop and main. The two path filters isolate service-specific failures. The integration job tests all three tiers and its dependent deployment gate cannot run after a failed assertion. No cloud release job is enabled.
 
-### Ansible
+The following captures show the official GitHub CLI output for the same main revision, 265c8f6. Each title links to the hosted log. The terminal text is also archived for accessibility.
+
+### [PHP backend CI](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/50985884615)
+
+![GitHub CLI output for PHP](docs/evidence/backend-ci.png)
+
+### [Angular frontend CI](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/50985884718)
+
+![GitHub CLI output for Angular](docs/evidence/frontend-ci.png)
+
+### [Full stack E2E](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/50985884872)
+
+![GitHub CLI output for combined E2E](docs/evidence/integration-e2e.png)
+
+[Live dashboard screenshot](docs/evidence/historical-dashboard.png) · [PHP health response](docs/evidence/php.png) · [Hosted browser test](docs/evidence/comparison.png)
+
+## 5. Ansible and AWS status
 
 On a Linux control node with Docker access, Ansible and the community.docker collection, target the running default Compose project. The playbook uses raw commands for the minimal images and checks curl on all three containers.
 
@@ -86,16 +159,17 @@ ansible-playbook -i ansible/inventory.ini ansible/install_monitoring.yml
 
 The second recap should show changed=0, unreachable=0 and failed=0 for each container. A container recreation discards runtime package installations, so reapply after rebuilding.
 
-## Research and deployment status
+[First execution](docs/evidence/first-run.txt) · [Second execution](docs/evidence/second-run.txt) · [Recaps](docs/evidence/ansible.txt)
 
-The paper is the 16-page IEEE conference draft from the earlier two-service dashboard. Its implementation section describes that earlier version. The current three-service architecture and verification are documented above.
+**AWS EC2 is deferred.** No cloud infrastructure, public IP, security group or hosting measurements are claimed. The verified endpoint is local. The current Flask server is for local and CI use. A public release would require production serving, TLS and access controls.
 
-The earlier semester project cites [Abdalsalam et al. (2024)](https://doi.org/10.7717/peerj-cs.2252) and adapts a Random Forest comparator. That experiment has a different research objective from the descriptive comparison here. Confirm the approved semester contribution before combining experiments or making novelty claims.
+## 6. Manuscript and citation
 
-Remaining work includes the approved research integration, cloud deployment and evidence, the target journal template and a dedicated reproducibility section. Use a production WSGI server, TLS, secure cookies, appropriate access controls and a restricted security group before any public release. No EC2 endpoint is configured.
-## Verified development runs
+Muhammad Irfan, “Global Terrorism Dynamics: A Data-Driven Analysis of 181,691 Incidents,” unpublished manuscript prepared for *IEEE Transactions on Computational Social Systems*, 2026.
 
-- [PHP backend](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/50982164810) and [Angular frontend](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/50982165026) at 9f31dac.
-- [Full stack browser test and Ansible checks](https://github.com/Doc-Mic/GTD-DevOps-Capstone/actions/runs/50982518660) at 6967153. The hosted runner used the fictional sample. [Two playbook recaps](docs/evidence/ansible.txt) show that all three containers passed the second run without changes.
+- [Journal PDF](paper/Journal_Manuscript.pdf) and [journal LaTeX](paper/Journal_Manuscript.tex) · 12 pages, 34 references, IEEEtran journal format.
+- [Extended course PDF](paper/IEEE_GTD_Paper.pdf) and [extended LaTeX](paper/IEEE_GTD_Paper.tex) · 17 pages, 36 references, additional figures and annual appendix.
+- [Overleaf project ZIP](paper/Overleaf_GTD.zip) and [separate footnote and caption sheets](paper/Submission_Sheets.pdf). Upload the ZIP as a new project and compile main.tex twice with pdfLaTeX. Both editions embed their graphics and references. The archived PDFs were compiled locally with Tectonic. Pagination can vary by engine.
+- [Journal author instructions](https://www.ieeesmc.org/publications/transactions-on-computational-social-systems/information-for-authors/) describe a normal ten-page paper with up to two chargeable additional pages. The paper has not been submitted.
 
-The first hosted browser setup failed on Ubuntu 26.04. The successful workflow uses Ubuntu 24.04 with Python 3.12 and Playwright 1.58.0.
+The methodology subsection “System Architecture, DevOps Pipeline & Reproducibility” explains how application tests and historical validation differ.
