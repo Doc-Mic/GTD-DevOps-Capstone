@@ -14,6 +14,16 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Validate the EC2 variant and its production server
+        env:
+          PUBLIC_IP: "192.0.2.1"
+        run: |
+          set -euo pipefail
+          bash -n deploy/ec2/first-boot.sh
+          bash -n deploy/ec2/publish.sh
+          docker compose -f compose.yaml -f compose.ec2.yaml config --quiet
+          docker compose -f compose.yaml -f compose.ec2.yaml build ml-service
+          docker compose -f compose.yaml -f compose.ec2.yaml run --rm --no-deps -T ml-service gunicorn --no-control-socket --check-config 'app:create_app()'
       - name: Launch the complete application
         run: docker compose up -d --build --wait --wait-timeout 120
       - name: Verify research calculations
@@ -59,4 +69,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Record tested revision
-        run: echo "Integration passed for $GITHUB_SHA. No cloud release configured." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Integration passed for $GITHUB_SHA. Eligible for manual EC2 deployment." >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,20 @@
+# Always pair with compose.yaml. Nginx on the host handles TLS.
+services:
+  ml-service:
+    build:
+      target: public_wsgi
+    image: gtd-research-wsgi:${VERSION:-1.1.0}
+    restart: unless-stopped
+    healthcheck:
+      start_period: 600s
+    security_opt:
+      - no-new-privileges:true
+  backend-php:
+    restart: unless-stopped
+    environment:
+      APP_ORIGINS: https://${PUBLIC_IP:?Set PUBLIC_IP to the EC2 address}
+      SECURE_COOKIES: "true"
+  frontend:
+    restart: unless-stopped
+    ports: !override
+      - "127.0.0.1:8080:80"
