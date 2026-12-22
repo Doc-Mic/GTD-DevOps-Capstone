@@ -24,6 +24,7 @@ EOF
 systemctl daemon-reload
 systemctl enable --now gtd-expiry.timer
 systemctl is-active gtd-expiry.timer
+echo "GTD-HOST-KEY $(cat /etc/ssh/ssh_host_ed25519_key.pub)" > /dev/console
 if [ ! -f /gtd.swap ]; then
     fallocate -l 2G /gtd.swap
     chmod 600 /gtd.swap
@@ -33,7 +34,7 @@ if [ ! -f /gtd.swap ]; then
 fi
 export DEBIAN_FRONTEND=noninteractive
 apt-get -o Acquire::Retries=4 update
-apt-get -o Acquire::Retries=4 install -y --no-install-recommends docker.io docker-compose-v2 nginx python3-venv ca-certificates curl
+apt-get -o Acquire::Retries=4 install -y --no-install-recommends docker.io docker-compose-v2 docker-buildx nginx python3-venv ca-certificates curl
 systemctl enable --now docker
 python3 -m venv /opt/gtd-tools
 /opt/gtd-tools/bin/pip install 'ansible-core>=2.18,<2.21' 'certbot>=5.4,<7'

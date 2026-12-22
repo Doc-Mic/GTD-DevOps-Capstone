@@ -2,6 +2,7 @@
 .env.*
 !.env.example
 *.csv
+*.csv.gz
 !dataset/sample.csv
 !ml-service/tests/fixtures/synthetic.csv
 *.joblib
